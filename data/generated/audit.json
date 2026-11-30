@@ -1,7 +1,7 @@
 {
   "_generated": "Machine-written by tools/write_audit.py in CI from tool output. NEVER hand-edited. A value with no measurement is ABSENT, so /audit renders '\u2014 AT DEPLOY' rather than a plausible-looking number.",
-  "as_of": "2026-11-23T15:26:48Z",
-  "as_of_display": "2026-11-23 20:56 IST",
+  "as_of": "2026-11-30T16:16:40Z",
+  "as_of_display": "2026-11-30 21:46 IST",
   "detail": {
     "axe": {
       "pages": {
@@ -834,7 +834,7 @@
             "performance": {
               "median": 100,
               "runs": [
-                89,
+                99,
                 100,
                 100
               ]
@@ -1140,7 +1140,7 @@
               "runs": [
                 100,
                 100,
-                99
+                98
               ]
             },
             "seo": {
@@ -1165,14 +1165,14 @@
           "failed_audits": [
             {
               "category": "performance",
-              "id": "largest-contentful-paint",
+              "id": "first-contentful-paint",
               "score": 0.99,
-              "title": "Largest Contentful Paint"
+              "title": "First Contentful Paint"
             },
             {
               "category": "performance",
               "id": "total-blocking-time",
-              "score": 0.63,
+              "score": 0.96,
               "title": "Total Blocking Time"
             },
             {
@@ -1182,95 +1182,31 @@
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
-                  "wastedBytes": 31075
+                  "wastedBytes": 31059.416666666664
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
-                  "wastedBytes": 29902.583333333332
+                  "wastedBytes": 29899.833333333332
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-SemiBold.woff2",
-                  "wastedBytes": 21340
+                  "wastedBytes": 21337.25
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
-                  "wastedBytes": 18569.833333333332
+                  "wastedBytes": 18545.083333333332
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Regular.woff2",
-                  "wastedBytes": 18535.916666666664
+                  "wastedBytes": 18517.583333333332
                 }
               ],
               "score": 0,
               "title": "Use efficient cache lifetimes"
-            },
-            {
-              "category": "performance",
-              "id": "dom-size-insight",
-              "items": [
-                {
-                  "statistic": "Total elements",
-                  "value": {
-                    "granularity": 1,
-                    "type": "numeric",
-                    "value": 309
-                  }
-                },
-                {
-                  "node": {
-                    "boundingRect": {
-                      "bottom": 4324,
-                      "height": 619,
-                      "left": 0,
-                      "right": 412,
-                      "top": 3705,
-                      "width": 412
-                    },
-                    "lhId": "page-2-SECTION",
-                    "nodeLabel": "03 / 04\n20:50:41 IST\nHYDERABAD, INDIA\nFINDING-BRIDGE \u2014 Tests: 356 passed, 1 ski\u2026",
-                    "path": "1,HTML,1,BODY,2,MAIN,2,SECTION",
-                    "selector": "body > main#main > section.truth-strip",
-                    "snippet": "<section class=\"truth-strip\">",
-                    "type": "node"
-                  },
-                  "statistic": "Most children",
-                  "value": {
-                    "granularity": 1,
-                    "type": "numeric",
-                    "value": 12
-                  }
-                },
-                {
-                  "node": {
-                    "boundingRect": {
-                      "bottom": 0,
-                      "height": 0,
-                      "left": 0,
-                      "right": 0,
-                      "top": 0,
-                      "width": 0
-                    },
-                    "lhId": "page-3-path",
-                    "nodeLabel": "div.evidence-list > span.metric > svg.mark > path",
-                    "path": "1,HTML,1,BODY,2,MAIN,1,SECTION,1,ARTICLE,5,DIV,1,DIV,0,SPAN,0,svg,0,path",
-                    "selector": "div.evidence-list > span.metric > svg.mark > path",
-                    "snippet": "<path d=\"M1.6 6.3 4.5 9.2 10.4 3.3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"square\">",
-                    "type": "node"
-                  },
-                  "statistic": "DOM depth",
-                  "value": {
-                    "granularity": 1,
-                    "type": "numeric",
-                    "value": 9
-                  }
-                }
-              ],
-              "score": 0,
-              "title": "Optimize DOM size"
             },
             {
               "category": "performance",
@@ -1283,11 +1219,11 @@
               "id": "render-blocking-insight",
               "items": [
                 {
-                  "totalBytes": 6210,
+                  "totalBytes": 6208,
                   "url": "https://mohdsaifhussain.github.io/css/site.css"
                 },
                 {
-                  "totalBytes": 748,
+                  "totalBytes": 751,
                   "url": "https://mohdsaifhussain.github.io/js/theme-init.js"
                 }
               ],
@@ -1296,14 +1232,8 @@
             },
             {
               "category": "performance",
-              "id": "interactive",
-              "score": 0.99,
-              "title": "Time to Interactive"
-            },
-            {
-              "category": "performance",
               "id": "max-potential-fid",
-              "score": 0.25,
+              "score": 0.74,
               "title": "Max Potential First Input Delay"
             },
             {
@@ -1317,9 +1247,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 33900,
+                  "totalBytes": 33883,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
-                  "wastedBytes": 31075
+                  "wastedBytes": 31059.416666666664
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1328,9 +1258,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 32621,
+                  "totalBytes": 32618,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
-                  "wastedBytes": 29902.583333333332
+                  "wastedBytes": 29899.833333333332
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1339,9 +1269,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 23280,
+                  "totalBytes": 23277,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-SemiBold.woff2",
-                  "wastedBytes": 21340
+                  "wastedBytes": 21337.25
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1350,9 +1280,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 20258,
+                  "totalBytes": 20231,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
-                  "wastedBytes": 18569.833333333332
+                  "wastedBytes": 18545.083333333332
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1361,69 +1291,69 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 20221,
+                  "totalBytes": 20201,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Regular.woff2",
-                  "wastedBytes": 18535.916666666664
+                  "wastedBytes": 18517.583333333332
                 }
               ],
               "score": 0.5,
               "title": "Serve static assets with an efficient cache policy"
             }
           ],
-          "lcp_ms": 1643.92,
-          "performance": 89,
+          "lcp_ms": 1460.412,
+          "performance": 99,
           "profile": "mobile",
           "seo": 100,
-          "tbt_ms": 451.0000000000001,
-          "transfer_bytes": 149804,
+          "tbt_ms": 127.00000000000011,
+          "transfer_bytes": 149692,
           "url": "https://mohdsaifhussain.github.io/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1524.953,
+          "lcp_ms": 1369.887,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 149580,
+          "transfer_bytes": 149548,
           "url": "https://mohdsaifhussain.github.io/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1526.108,
+          "lcp_ms": 1370.854,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 149777,
+          "transfer_bytes": 149552,
           "url": "https://mohdsaifhussain.github.io/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1444.675,
+          "lcp_ms": 1444.7355,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
-          "tbt_ms": 2,
-          "transfer_bytes": 162365,
+          "tbt_ms": 0,
+          "transfer_bytes": 162375,
           "url": "https://mohdsaifhussain.github.io/projects/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1727.762,
+          "lcp_ms": 1509.1535,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 162310,
+          "transfer_bytes": 162286,
           "url": "https://mohdsaifhussain.github.io/projects/"
         },
         {
@@ -1433,15 +1363,9 @@
           "failed_audits": [
             {
               "category": "performance",
-              "id": "first-contentful-paint",
-              "score": 0.98,
-              "title": "First Contentful Paint"
-            },
-            {
-              "category": "performance",
-              "id": "largest-contentful-paint",
-              "score": 0.98,
-              "title": "Largest Contentful Paint"
+              "id": "total-blocking-time",
+              "score": 0.93,
+              "title": "Total Blocking Time"
             },
             {
               "category": "performance",
@@ -1450,27 +1374,27 @@
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
-                  "wastedBytes": 31213.416666666664
+                  "wastedBytes": 31050.25
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
-                  "wastedBytes": 29893.416666666664
+                  "wastedBytes": 30027.25
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-SemiBold.woff2",
-                  "wastedBytes": 21318.916666666664
+                  "wastedBytes": 21335.416666666664
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
-                  "wastedBytes": 18590.916666666664
+                  "wastedBytes": 18571.666666666664
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Regular.woff2",
-                  "wastedBytes": 18556.083333333332
+                  "wastedBytes": 18538.666666666664
                 }
               ],
               "score": 0,
@@ -1487,16 +1411,22 @@
               "id": "render-blocking-insight",
               "items": [
                 {
-                  "totalBytes": 902,
+                  "totalBytes": 796,
                   "url": "https://mohdsaifhussain.github.io/js/theme-init.js"
                 },
                 {
-                  "totalBytes": 6030,
+                  "totalBytes": 5983,
                   "url": "https://mohdsaifhussain.github.io/css/site.css"
                 }
               ],
               "score": 0.5,
               "title": "Render blocking requests"
+            },
+            {
+              "category": "performance",
+              "id": "max-potential-fid",
+              "score": 0.61,
+              "title": "Max Potential First Input Delay"
             },
             {
               "category": "performance",
@@ -1509,9 +1439,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 34051,
+                  "totalBytes": 33873,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
-                  "wastedBytes": 31213.416666666664
+                  "wastedBytes": 31050.25
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1520,9 +1450,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 32611,
+                  "totalBytes": 32757,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
-                  "wastedBytes": 29893.416666666664
+                  "wastedBytes": 30027.25
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1531,9 +1461,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 23257,
+                  "totalBytes": 23275,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-SemiBold.woff2",
-                  "wastedBytes": 21318.916666666664
+                  "wastedBytes": 21335.416666666664
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1542,9 +1472,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 20281,
+                  "totalBytes": 20260,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
-                  "wastedBytes": 18590.916666666664
+                  "wastedBytes": 18571.666666666664
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1553,9 +1483,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 20243,
+                  "totalBytes": 20224,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Regular.woff2",
-                  "wastedBytes": 18556.083333333332
+                  "wastedBytes": 18538.666666666664
                 }
               ],
               "score": 0.5,
@@ -1626,300 +1556,300 @@
               "title": "Avoid an excessive DOM size"
             }
           ],
-          "lcp_ms": 1802.675,
-          "performance": 99,
+          "lcp_ms": 1509.338,
+          "performance": 98,
           "profile": "mobile",
           "seo": 100,
-          "tbt_ms": 0,
-          "transfer_bytes": 162311,
+          "tbt_ms": 165,
+          "transfer_bytes": 162289,
           "url": "https://mohdsaifhussain.github.io/projects/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1353.8315,
+          "lcp_ms": 1204.741,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 111330,
+          "transfer_bytes": 111256,
           "url": "https://mohdsaifhussain.github.io/experience/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1352.107,
+          "lcp_ms": 1205.392,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 111294,
+          "transfer_bytes": 111300,
           "url": "https://mohdsaifhussain.github.io/experience/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1354.5255,
+          "lcp_ms": 1206.49,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 111314,
+          "transfer_bytes": 111268,
           "url": "https://mohdsaifhussain.github.io/experience/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1500.858,
+          "lcp_ms": 1206.966,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 143783,
+          "transfer_bytes": 143736,
           "url": "https://mohdsaifhussain.github.io/certifications/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1502.608,
+          "lcp_ms": 1204.982,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 143757,
+          "transfer_bytes": 143721,
           "url": "https://mohdsaifhussain.github.io/certifications/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1503.0810000000001,
+          "lcp_ms": 1202.231,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 143757,
+          "transfer_bytes": 143716,
           "url": "https://mohdsaifhussain.github.io/certifications/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1350.9589999999998,
+          "lcp_ms": 1205.288,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 117389,
+          "transfer_bytes": 117341,
           "url": "https://mohdsaifhussain.github.io/audit/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1351.1995,
+          "lcp_ms": 1204.824,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 117418,
+          "transfer_bytes": 117379,
           "url": "https://mohdsaifhussain.github.io/audit/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1351.6405,
+          "lcp_ms": 1204.9265,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 117382,
+          "transfer_bytes": 117381,
           "url": "https://mohdsaifhussain.github.io/audit/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 362.429,
+          "lcp_ms": 287.688,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 149804,
+          "transfer_bytes": 149665,
           "url": "https://mohdsaifhussain.github.io/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 367.66700000000003,
+          "lcp_ms": 370.043,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 149764,
+          "transfer_bytes": 149761,
           "url": "https://mohdsaifhussain.github.io/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 368.764,
+          "lcp_ms": 290.171,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 149778,
+          "transfer_bytes": 149734,
           "url": "https://mohdsaifhussain.github.io/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 360.9205,
+          "lcp_ms": 324.776,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 162527,
+          "transfer_bytes": 162295,
           "url": "https://mohdsaifhussain.github.io/projects/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 361.5885,
+          "lcp_ms": 375.48400000000004,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 162413,
+          "transfer_bytes": 162287,
           "url": "https://mohdsaifhussain.github.io/projects/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 362.2955,
+          "lcp_ms": 328.65549999999996,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 162347,
+          "transfer_bytes": 162299,
           "url": "https://mohdsaifhussain.github.io/projects/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 284.8165,
+          "lcp_ms": 323.5935,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 111347,
+          "transfer_bytes": 111258,
           "url": "https://mohdsaifhussain.github.io/experience/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 324.233,
+          "lcp_ms": 285.1585,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 111315,
+          "transfer_bytes": 111263,
           "url": "https://mohdsaifhussain.github.io/experience/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 322.621,
+          "lcp_ms": 326.58000000000004,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 111318,
+          "transfer_bytes": 111264,
           "url": "https://mohdsaifhussain.github.io/experience/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 361.999,
+          "lcp_ms": 284.53999999999996,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 143771,
+          "transfer_bytes": 143718,
           "url": "https://mohdsaifhussain.github.io/certifications/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 362.36699999999996,
+          "lcp_ms": 285.61,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 143778,
+          "transfer_bytes": 143713,
           "url": "https://mohdsaifhussain.github.io/certifications/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 360.86,
+          "lcp_ms": 283.837,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 143773,
+          "transfer_bytes": 143728,
           "url": "https://mohdsaifhussain.github.io/certifications/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 323.5385,
+          "lcp_ms": 326.251,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 117375,
+          "transfer_bytes": 117336,
           "url": "https://mohdsaifhussain.github.io/audit/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 322.197,
+          "lcp_ms": 324.13,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 117389,
+          "transfer_bytes": 117350,
           "url": "https://mohdsaifhussain.github.io/audit/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 324.84749999999997,
+          "lcp_ms": 324.2855,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 117391,
+          "transfer_bytes": 117340,
           "url": "https://mohdsaifhussain.github.io/audit/"
         }
       ],
@@ -1940,8 +1870,8 @@
   },
   "gates": {
     "_generated": "Machine-written by tools/gate_status.py from real gate exit codes. NEVER hand-edited. A row with no producer is absent here and renders its declared basis on /audit, never a verification mark.",
-    "as_of": "2026-11-23T15:26:48Z",
-    "commit": "9d8ae45d0ec6b2d7a6190297fb9766737d9e4e0f",
+    "as_of": "2026-11-30T16:16:40Z",
+    "commit": "01238929327b7dfbcdf488a2c663f8dc199bbf29",
     "results": {
       "anchored": {
         "conditions": "C-27, C-35",
@@ -1988,9 +1918,9 @@
     "axe": "0 violations",
     "cls": "0.000 (worst median)",
     "contrast": "dark: AA met; 7:1 met in full \u00b7 light: AA met; 7:1 met in full \u00b7 dark-hc: AA met; 7:1 met in full \u00b7 light-hc: AA met; 7:1 met in full",
-    "lcp": "1.73 s (worst median)",
+    "lcp": "1.51 s (worst median)",
     "lighthouse": "100 / 100 / 100 / 100",
-    "transfer": "149,778 B",
+    "transfer": "149,734 B",
     "validator": "0 errors"
   },
   "measured_against": "https://mohdsaifhussain.github.io (published origin)"
