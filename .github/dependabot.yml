@@ -50,10 +50,8 @@ updates:
     # half and each red for it (#4/#5, then #9/#10). Grouped, one release is one
     # PR. The names are exactly as Dependabot reported them in those PRs; a
     # third codeql-action path added to a workflow would need adding here.
-    # NOT YET VERIFIED: how dependabot/fetch-metadata reports update-type for a
-    # grouped PR (its README and the options reference are silent, read
-    # 2026-09-16). The auto-merge workflow's default verdict is hold, so the
-    # failure mode is a grouped PR held for the owner, not one merged blind.
+    # The auto-merge policy checks each changed pin against its upstream tag,
+    # including both members of a group.
     groups:
       codeql-action:
         patterns:
