@@ -1,7 +1,7 @@
 # Build and publish to GitHub Pages.  P3.1 / D6.
 #
-# Pages Source is set to "GitHub Actions" (director, 2026-08-06). No suggested
-# workflow template was accepted — this is the only workflow in the repo.
+# Pull requests run the same build and browser checks as main. Only main
+# prepares the Pages artifact, and only the deploy job can publish it.
 #
 # Action versions resolved from their current releases on 2026-08-06, not from
 # memory (doctrine rule 3):
@@ -19,25 +19,28 @@
 name: Build and deploy
 
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
+  pages: read
 
 # Never let two deploys race; do not cancel a run that is mid-publish.
 concurrency:
-  group: pages
-  cancel-in-progress: false
+  group: ${{ github.event_name == 'pull_request' && format('check-pr-{0}', github.event.number) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
         with:
@@ -129,6 +132,9 @@ jobs:
       - name: C-02 — nothing above the fold starts hidden
         run: python tools/browser_audit.py --root _site --above-fold
 
+      - name: Check mobile project widths and release links
+        run: python tools/check_mobile.py
+
       # D-42: THE DEPLOY JOB NEVER WRITES SCORES.
       # It previously ran Lighthouse and the validator against a local test
       # server and wrote audit.json, racing the live-origin job and overwriting
@@ -141,12 +147,19 @@ jobs:
       # checkers and the test suite. Those refuse; they do not publish numbers.
 
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d  # v6.0.0
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: _site
 
   deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages

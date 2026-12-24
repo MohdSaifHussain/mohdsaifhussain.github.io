@@ -189,7 +189,7 @@ nav {
 .record-row dt { min-width: 72px; }
 .record-row dd { margin: 0; display: inline-flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .record-legend { max-width: 72ch; margin-top: 10px; }
-.card-foot .record { min-width: 260px; }
+.card-foot .record { min-width: min(260px, 100%); }
 
 /* P5.8: the case-study section and the outcome block. The outcome is a
    definition list: term left, value right on wide screens, stacked on narrow
@@ -386,9 +386,11 @@ footer { padding: var(--pad-row) var(--gutter) 38px; border-top: var(--rule-mid-
     gap: 10px 14px;
     padding: 20px 0;
   }
-  .numeral { grid-row: 1; align-self: center; }
+  .ledger-row > .numeral { grid-row: 1; align-self: start; }
   .ledger-name { grid-column: 2; }
-  .quote-sm, .ledger-links { grid-column: 1 / -1; }
+  /* The dates need their own row. Auto-placement puts them in the
+     numeral column and squeezes the project name and metrics. */
+  .quote-sm, .ledger-links, .ledger-row > .record { grid-column: 1 / -1; }
   .ledger-links { flex-direction: row; flex-wrap: wrap; gap: 14px; }
 
   /* D-64. A wrapped row of links is a grid of tap targets, and at line-height
@@ -396,7 +398,7 @@ footer { padding: var(--pad-row) var(--gutter) 38px; border-top: var(--rule-mid-
      the 24px Lighthouse and WCAG 2.5.8 ask for. Every link in the two wrapping
      rows gets a 24px minimum box, text centred, so the visible type does not
      change. Mobile only; the desktop column never wraps and is unchanged. */
-  .ledger-links .mono-link, .card-links .mono-link {
+  .ledger-links .mono-link, .card-links .mono-link, .record .anchor {
     display: inline-flex; align-items: center; min-height: 24px;
   }
 
