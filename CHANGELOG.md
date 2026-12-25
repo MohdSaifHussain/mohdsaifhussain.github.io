@@ -14,6 +14,33 @@ somewhere in this repository. Where a condition is unmet it says so.
 
 ### Added
 
+- Five interactive 3D sculptures with keyboard rotation, pause, replay,
+  reduced motion and a local image fallback. The Audit sculpture completes
+  the knot when the reader returns the engraved MSH plate.
+- Background WebGL rendering on browsers with worker canvas support.
+  The renderer uses the same geometry and lighting on the page when a
+  worker is unavailable. Only opened projects build their map controls.
+- A two-title Audit reader with Urdu and English poetry. Each click
+  reveals a stanza. The author's summaries and four-stage explanations
+  open separately and return to the same stanza. The Urdu typeface is
+  served locally. Only canonical poem links can be shared on the live site.
+  Home, Projects, Experience and Certifications keep the artwork and give
+  their text to the portfolio. Older reading links lead to Audit.
+- A shared project viewer with the original descriptions, evidence links,
+  diagrams and case studies. Home documents how Saif directed Claude Code
+  and used Codex for later revisions.
+- Six architecture diagrams with linked component and full-map views.
+  Inspect a component to see its incoming and outgoing arrows together.
+  Return paths and multiple requests between the same components have
+  separate labels. Each diagram links to the source revision behind it.
+  The research figure and both outcome tables keep their source formats.
+- A privacy and permissions section with hosting disclosures, a contact
+  route, attribution and details about link sharing.
+- Audit shows the dated build revision, LCP, CLS, target verdicts and a
+  summary derived from the defect log. INP and outstanding human checks
+  are explicitly identified. The release verifier rejects stale evidence,
+  missing runs and a mismatched tag.
+
 - **prevalence-kit** (P5.9): the eighth entry and fifth flagship, every field
   quoted from its README at origin/main 6155194. Anchored to release v1.0.0,
   so it renders first under the newest-push order.

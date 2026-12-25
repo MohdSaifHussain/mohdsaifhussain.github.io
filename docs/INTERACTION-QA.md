@@ -1,5 +1,30 @@
 # Interaction QA matrix
 
+## v2.0 preview · 25 December 2026
+
+These are automated Chromium checks of the isolated candidate. The human
+observations further down this page describe the earlier design. They
+remain dated and do not certify the new one.
+
+| Area | Exercise | Preview result |
+|---|---|---|
+| Five pages | Load each scene with motion enabled and compare frames. Pause, rotate with the arrow keys and resume on the four portfolio pages. On Audit, select MSH and complete the knot. | Distinct frames on all five pages. Controls responded. |
+| Reader | Open both titles from the index and reveal every stanza. Restart, press Escape and check focus. | The nine Urdu stanzas and seven English stanzas match their source. Focus returns to the reading link. |
+| Reader actions | Open both notes from each poem. Use both return links. Try Escape, print and the local share panel. | Current stanza retained. Printing hides verse and notes. No share targets or write controls are active in the local file. |
+| Architecture | Inspect each component of six diagrams, compare both lists and the highlighted arrows with the source SVG, switch views, select a neighbour, go back, reset and zoom. | All 57 components and 60 directed connections agreed. Parallel requests retained their own labels. The map and lists fit their containers at 320, 390, 768, 920 and 1320 px, with the full map horizontally scrollable. |
+| Portfolio records | Compare the rendered descriptions and roles to the previous build. Open every record. Check filters, search, clear, zoom, close, back, forward and reload. | The nine project and case-study records and six roles retain their wording. A refreshed GitHub date affects ordering. |
+| Alternatives | Use reduced motion, unavailable WebGL and disabled scripting. | Reduced motion starts settled. Each fallback image loads. The native Audit fragment exposes the entire poem with scripting off. All project records are available. |
+| Accessibility | Test axe, CSP and console reports in dark and light, then axe before and after the reader reveal. | No violations reported by those checks. The theme and contrast choices survive same-tab navigation. |
+| Reader layout | Check widths for the index, both expanded poems and four notes in dark, light, high contrast and emulated forced colours. | All 252 combinations passed. |
+
+The layout sizes were 320×700, 360×780, 390×844, 414×896, 768×1024,
+1024×768, 1280×800, 1440×900 and 1920×1080. The separate mobile gate
+opened records and checked link targets at 320, 375, 390, 900 and 1280 px.
+These were emulated viewports. Manual NVDA, physical-device testing, a
+hardware frame-rate trace and the owner's visual review remain pending.
+
+## Previous design
+
 **The frozen project rule (handoff §6):** *no animation or overlay may block or overlap any interactive element in any state.*
 
 That rule exists because the committed design was rebuilt after an earlier version's evidence layer covered the links column. This matrix is how the rule stops being a sentence and becomes something checkable, component by component, state by state.

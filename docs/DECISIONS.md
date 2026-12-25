@@ -235,3 +235,58 @@ The build checks the original project wording on both pages. The browser gate
 opens the evidence and tests link targets, every record and the poem ending.
 Published measurements retain their dates and are still written only by the
 existing live measurement workflow.
+
+## v2.0 · One place to read Yet I Did
+
+On 25 December 2026 the owner asked to keep all five sculptures, collect the
+poem on Audit, measure before making changes and review the result before any
+commit or push. This supersedes the five separate reading views above.
+
+- Keep the five original page addresses. The sculptures still tell the story
+  through assembly, interlocking parts, six career milestones, an unfinished
+  rosette and the return of the signed plate. The shorter introductions give
+  the professional records more space. No project or résumé text was rewritten.
+- `data/story.json` retains the artwork descriptions. `data/poems.json`
+  holds the two works and their reading notes, rendered only on Audit.
+  Keep their spelling, punctuation, case, stanza order and line breaks.
+  The index is `#poems`. The plate or the next button reveals one stanza.
+  The return link resumes the same stanza. With scripts disabled, native
+  fragments expose the entire poem and notes. With scripts enabled the old
+  `#poem` bookmarks lead to the new index.
+- Use self-hosted Noto Nastaliq Urdu 3.009 at weight 400. Source from
+  [Google Fonts](https://github.com/google/fonts/tree/main/ofl/notonastaliqurdu)
+  with SHA-256 `98a4787f34eb6fde57fb9a1121a8f216301196ab0da98ea110cad581be8abcbd`.
+  FontTools kept U+0600–06FF, space, ZWNJ, ZWJ and all layout features
+  in WOFF2. The SIL licence accompanies the subset. Tests cover the full
+  set of Urdu characters and presence of shaping tables.
+- Share only a canonical link from the published origin. No local file
+  picker, analytics, social embeds, likes, comments or counters. A writable
+  repository token cannot be kept private in browser code.
+- Both introductory paragraphs belong at the beginning of their respective
+  summaries. The explanation views start with the four stages. Regression
+  tests check the placement and order against the unchanged source fields.
+- A3.7 uses a component and its incoming and outgoing arrows. The same
+  directed edges drive the map and both lists. Navigation follows a selected
+  neighbour. Back returns to the previous selection. Neither action asserts
+  a reverse edge. The full map remains readable without JavaScript. See
+  [architecture sources and interpretation](ARCHITECTURE-MAPS.md).
+  STEP-13 continues to cover the separate research chart.
+- A3.8 applies to the introduction, viewer and Audit reader. A3.9 retains the
+  scenes. Limit queued graphics work and reduce mesh density on small canvases.
+  The CSS gate cannot attest to WebGL frame rate. A sustained 60 fps on
+  mid-tier hardware remains unverified. See the interaction record for scope.
+- Preserve the exact charter colophon in the footer and link it to the build
+  record on Audit. The build record and Home also credit the Codex upgrades.
+- Report dated measurements with the tested source revision. Use the raw
+  worst medians for target decisions, including values that round to a target
+  for display. Show the unavailable INP explicitly. The defect count covers
+  distinct numbered entries in `docs/DEFECTS.md`, including D-30. It is a
+  historical count, independent of open GitHub issues.
+- C-30 applies to every release. The deployment has to precede measurement.
+  Release verification now checks the source revision, the full measurement
+  matrix and the checked-out tag. The generated report can land in the
+  following bot commit. A failure unrelated to the altered HTML cannot satisfy
+  the negative control.
+
+See [the v2.0 contract](decisions/STEP-14-V2-PORTFOLIO.md) and
+[the release protocol](RELEASE.md).

@@ -6,6 +6,9 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+from xml.etree import ElementTree
+
+import pytest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -44,3 +47,69 @@ def test_overlap_checker_refuses_a_collision():
     d.emit_node("a"); d.emit_node("b")
     d.edge("a", "b", "a label that sits on beta", label_at=(250, 70))
     assert any("overlaps" in p for p in d.check())
+
+
+def test_all_connections_have_two_named_endpoints():
+    for make in gen_diagrams.DIAGRAMS:
+        doc = ElementTree.fromstring(make().svg())
+        ids = [item.attrib["data-part"] for item in doc.findall(".//*[@data-part]")]
+        assert len(ids) == len(set(ids))
+        edges = [g for g in doc if "d-edge" in g.get("class", "").split()]
+        assert edges
+        for edge in edges:
+            for key in ("data-from", "data-to"):
+                assert edge.attrib[key] in ids
+
+
+def test_coordinate_port_without_reference_is_rejected():
+    d = gen_diagrams.Diagram("x", "x", 400, 200)
+    with pytest.raises(ValueError, match="Coordinate ports"):
+        d.edge((1, 1), (2, 2))
+
+
+def test_connections_preserve_source_directions_and_parallel_requests():
+    """Guard the cases where a linear tour gave a misleading interpretation."""
+    models = {diagram.name: diagram for diagram in (make() for make in gen_diagrams.DIAGRAMS)}
+
+    def connections(project, endpoint, incoming=False):
+        return [(b, msg) if not incoming else (a, msg)
+                for a, b, msg in models[project].connections
+                if (b if incoming else a) == endpoint]
+
+    def peers(project, endpoint, incoming=False):
+        return {node for node, _ in connections(project, endpoint, incoming)}
+
+    assert peers("finding-bridge", "I", True) == {"T", "G"}
+    assert peers("finding-bridge", "I") == {"P", "S"}
+    assert peers("finding-bridge", "S") == {"X"}
+    assert peers("finding-bridge", "L") == {"M", "SA", "TR", "F"}
+    assert peers("ts-sentry", "V") == {"G", "R"}
+    assert peers("ts-sentry", "G") == {"L", "RJ"}
+    assert peers("ts-sentry", "L", True) == {"G", "RJ", "R"}
+    assert not peers("ts-sentry", "X", True) and not peers("ts-sentry", "X")
+    assert [(a,b) for a,b,_ in models["delivery-engine"].connections] == [
+        ("A","planner"), ("planner","executor"), ("executor","D")]
+    assert peers("analystkit", "src") == {"guards"}
+    assert peers("analystkit", "guards") == {"eng"}
+    assert peers("analystkit", "model", True) == {"hash"}
+    assert peers("opskit", "change", True) == {"weekly", "trend"}
+    assert peers("opskit", "change") == {"days", "driver"}
+    assert peers("opskit", "l2", True) == {"l1"}
+    assert peers("opskit", "quality") == set()
+    assert peers("opskit", "custom") == set()
+    assert connections("switchyard", "client") == [
+        ("gw","POST /v1/chat/completions"), ("gw","POST /v1/jobs"), ("gw","GET /v1/jobs/{job_id}")]
+    assert len(connections("switchyard", "client", True)) == 3
+    for node in ("gw", "worker"):
+        assert peers("switchyard", node) & peers("switchyard", node, True) >= {"ollama","redis"}
+    assert peers("switchyard", "otel", True) == {"gw","worker"}
+    assert peers("switchyard", "argo") == {"cluster"}
+
+
+def test_connections_refuse_an_unresolved_or_repeated_map_edge():
+    d = gen_diagrams.switchyard()
+    d.connections.append(d.connections[0])
+    d.connections.append(("gw", "unknown", "Missing destination"))
+    report = d.check()
+    assert any("duplicate connection" in item for item in report)
+    assert any("missing endpoint" in item for item in report)

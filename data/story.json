@@ -1,44 +1,17 @@
 {
   "home": {
-    "lines": [
-      "I set out to build.",
-      "How? I do not know",
-      "To code and build, I could not move",
-      "yet I did"
-    ],
     "poster": "Layered gold knot"
   },
   "projects": {
-    "lines": [
-      "It was great, yet",
-      "was not set",
-      "For I cannot tell or read the libraries"
-    ],
     "poster": "Interlocking pieces of a gold loop"
   },
   "experience": {
-    "lines": [
-      "So I viewed the AI feed",
-      "built upon my E X P",
-      "To code and build, I could not move",
-      "yet I did"
-    ],
     "poster": "Six bright markers on a folded gold ribbon"
   },
   "certifications": {
-    "lines": [
-      "lots of courses to be studied"
-    ],
     "poster": "Gold rosette with a space left open"
   },
   "audit": {
-    "lines": [
-      "EUREKA! as i read it twice"
-    ],
-    "poster": "A plate engraved MSH is suspended beside an open silver knot",
-    "ending": [
-      "To code and build, I could not move",
-      "Yet I did"
-    ]
+    "poster": "A plate engraved MSH is suspended beside an open silver knot"
   }
 }

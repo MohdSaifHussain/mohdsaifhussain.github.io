@@ -1,0 +1,85 @@
+{% macro display_title(work) -%}
+  {% if work.urdu %}<bdi lang="ur" dir="rtl">{{ work.urdu }}</bdi><span class="title-dot"> · </span>{% endif %}{{ work.title }}
+{%- endmacro %}
+{% macro back(work) -%}
+  <a class="back-poem" href="#{{ work.id }}">{{ glyph('right') }} Go back to poem</a>
+{%- endmacro %}
+<section id="poems" class="library reader-view" tabindex="-1" aria-labelledby="library-title">
+  <div class="folio mono">Selected writing <span class="hairline"></span></div>
+  <h2 id="library-title">Poems</h2>
+  <div class="shelf-links">
+    {% for work in poems %}
+    <a href="#{{ work.id }}">
+      <span class="mono">{{ '%02d' | format(loop.index) }}</span>
+      <em>{{ display_title(work) }}</em>
+      <small>{{ work.language }}</small>{{ glyph('right') }}
+    </a>
+    {% endfor %}
+  </div>
+  <p class="rights">{{ poems[0].rights }}</p>
+  <a class="rights" href="#privacy">Privacy &amp; permissions {{ glyph('arrow') }}</a>
+</section>
+{% for work in poems %}
+<section class="poetry reader-view" id="{{ work.id }}" aria-labelledby="{{ work.id }}-title" tabindex="-1">
+  <div class="reader-bar">
+    <a href="#poems">{{ glyph('right') }} All poems</a>
+    <span class="mono progress" aria-live="polite"></span>
+  </div>
+  <h2 id="{{ work.id }}-title">{{ display_title(work) }}</h2>
+  <div class="note-actions">
+    <a href="#{{ work.id }}-meaning"><span>Meaning &amp; explanation{% if work.audience %}<small>{{ work.audience }}</small>{% endif %}</span>{{ glyph('right') }}</a>
+    <a href="#{{ work.id }}-summary">Summary {{ glyph('right') }}</a>
+  </div>
+  <div class="verses protected" lang="{{ work.lang }}" dir="{{ work.dir }}" translate="no" id="{{ work.id }}-text">
+    {% for stanza in work.stanzas %}
+    <div class="lines" tabindex="-1"><p>{{ stanza }}</p></div>
+    {% endfor %}
+  </div>
+  <div class="reader-paging" hidden>
+    <button class="advance" type="button" aria-controls="{{ work.id }}-text"><span>Next stanza</span> {{ glyph('right') }}</button>
+    <button class="restart" type="button" hidden>{{ glyph('reset') }} Start again</button>
+    <button class="share-open" type="button" aria-controls="{{ work.id }}-share" aria-expanded="false">{{ glyph('arrow') }} Share</button>
+  </div>
+  <div class="reader-panel" id="{{ work.id }}-share" hidden>
+    <p>This poem belongs to {{ profile.name }}. Please credit the author and share only the link.</p>
+    <p class="offline">Sharing is off in this local preview.</p>
+    <button class="share-link" type="button" hidden>Copy public link</button>
+    <button class="share-app" type="button" hidden>Share via device {{ glyph('arrow') }}</button>
+  </div>
+  <p class="reader-message" role="status"></p>
+  <div class="signature-block"><p>{{ work.byline }}</p><p class="rights">{{ work.rights }}</p></div>
+  <p class="rights">Please don’t copy, screenshot, record or republish these poems. <a href="#privacy">Permissions</a></p>
+  <a class="reader-return" href="#poems">All poems {{ glyph('right') }}</a>
+</section>
+{% for kind in ['meaning', 'summary'] %}
+<section id="{{ work.id }}-{{ kind }}" class="reader-view poem-note" tabindex="-1" data-book="{{ work.id }}" aria-labelledby="{{ work.id }}-{{ kind }}-title">
+  <div class="reader-bar">{{ back(work) }}<a href="#poems">All poems</a></div>
+  <h2 id="{{ work.id }}-{{ kind }}-title">{{ display_title(work) }}</h2>
+  <div class="protected annotations" translate="no">
+  {% if kind == "meaning" %}
+    <h3 class="mono">THE 4-STAGE ARC &amp; STANZA-BY-STANZA EXPLANATION</h3>
+    {% if work.audience %}<p class="audience">{{ work.audience }}</p>{% endif %}
+    {% for stage in work.stages %}
+    <details class="stage"{% if loop.first %} open{% endif %}>
+      <summary>{{ stage.heading }}</summary>
+      <p>{{ stage.note }}</p>
+      <blockquote>{{ stage.excerpt }}</blockquote>
+      <p class="term">Explanation:</p>
+      <p>{{ stage.explanation }}</p>
+      {% if stage.words is defined %}
+      <p class="term">Key Words:</p>
+      <ul>{% for word in stage.words %}<li>{{ word }}</li>{% endfor %}</ul>
+      {% endif %}
+    </details>
+    {% endfor %}
+  {% else %}
+    <h3 class="mono">SUMMARY</h3>
+    <p class="introduction">{{ work.introduction }}</p>
+    <p class="abstract">{{ work.summary }}</p>
+  {% endif %}
+  </div>
+  <div class="after-notes">{{ back(work) }}</div>
+  <p class="rights">{{ work.rights }}</p>
+</section>
+{% endfor %}
+{% endfor %}

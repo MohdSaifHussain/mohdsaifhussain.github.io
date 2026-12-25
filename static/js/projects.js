@@ -74,6 +74,7 @@
     $("#reading").textContent = name;
     $(".previous").disabled = $(".next").disabled = choices().length < 2;
     if (!viewer.open) viewer.showModal();
+    sheet.dispatchEvent(new Event("show-sheet", { bubbles: true }));
     if (!reduced.matches && sheet.animate) {
       sheet.animate(
         [
@@ -140,6 +141,7 @@
   };
   viewer.onkeydown = (e) => {
     if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || e.target.closest(".diagram-scroll")) return;
+    if (e.target.closest(".flow, .flow-nav, .flow-tabs")) return;
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       e.preventDefault();
       if (!e.target.closest(".viewbar")) $(".close").focus({ preventScroll: true });
@@ -177,7 +179,7 @@
             { opacity: 0.3, transform: "translateY(16px)" },
             { opacity: 1, transform: "none" },
           ],
-          { duration: 540 },
+          { duration: 360 },
         );
         target.querySelectorAll(".etch > *").forEach((line, i) => {
           line.animate(
@@ -185,7 +187,7 @@
               { opacity: 0, transform: "scale(.75)" },
               { opacity: 1, transform: "none" },
             ],
-            { delay: i * 22, duration: 750, fill: "backwards" },
+            { delay: i * 22, duration: 400, fill: "backwards" },
           );
         });
       }

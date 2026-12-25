@@ -27,7 +27,7 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8")     # defect D-13: cp1252 console
 sys.stderr.reconfigure(encoding="utf-8")
 
-from tools import portfolio_art
+from tools import audit_evidence, portfolio_art
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, TemplateNotFound  # noqa: E402
 from markupsafe import Markup  # noqa: E402
 
@@ -38,7 +38,7 @@ STATIC = ROOT / "static"
 ASSETS = ROOT / "assets"
 OUT = ROOT / "_site"
 
-DATA_FILES = ["profile", "projects", "experience", "certifications", "story"]
+DATA_FILES = ["profile", "projects", "experience", "certifications", "story", "poems"]
 
 BASE_URL = "https://mohdsaifhussain.github.io"
 
@@ -435,7 +435,7 @@ CSS_COMMENT = re.compile(r"/\*.*?\*/", re.S)
 
 
 def build_css() -> tuple[int, int]:
-    """One stylesheet, comments stripped.  O-8 / P3.5.
+    """Build the shared sheet, plus the diagram and reader styles where needed.
 
     Two identified LCP causes, both addressed here:
       - `render-blocking-resources`: tokens.css and site.css were two blocking
@@ -453,14 +453,20 @@ def build_css() -> tuple[int, int]:
     """
     tokens = (STATIC / "css" / "tokens.css").read_text(encoding="utf-8")
     site = (STATIC / "css" / "site.css").read_text(encoding="utf-8")
-    raw = tokens + "\n" + site
-    out = CSS_COMMENT.sub("", raw)
-    out = re.sub(r"\s*\n\s*", "\n", out)
-    out = re.sub(r"\n{2,}", "\n", out).strip() + "\n"
-    dest = OUT / "css" / "site.css"
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(out, encoding="utf-8", newline="\n")
-    return len(raw.encode()), len(out.encode())
+    # Keep the source under the existing colour, token and motion gates.
+    # Splitting at explicit boundaries preserves the authored cascade order.
+    common, features = site.split("/* @bundle maps */")
+    maps, reader = features.split("/* @bundle reader */")
+    dest = OUT / "css"
+    dest.mkdir(parents=True, exist_ok=True)
+    sizes = []
+    for name, raw in (("site", tokens + "\n" + common), ("maps", maps), ("reader", reader)):
+        out = CSS_COMMENT.sub("", raw)
+        out = re.sub(r"\s*\n\s*", "\n", out)
+        out = re.sub(r"\n{2,}", "\n", out).strip() + "\n"
+        (dest / f"{name}.css").write_text(out, encoding="utf-8", newline="\n")
+        sizes.append(len(out.encode()))
+    return len(tokens.encode()) + len(site.encode()), sum(sizes)
 
 
 def copy_static() -> None:
@@ -468,6 +474,14 @@ def copy_static() -> None:
         if src.name == "css":
             continue          # the stylesheet is BUILT, not copied
         shutil.copytree(src, dest)
+    # These scripts are independent closures. Keep the small render-blocking
+    # theme initializer and the dual-purpose WebGL worker separate.
+    scripts = OUT / "js"
+    common = ("theme", "story", "clock")
+    for name, parts in (("interface", common), ("viewer", (*common, "projects", "diagram"))):
+        code = "\n;\n".join((STATIC / "js" / f"{part}.js").read_text(encoding="utf-8")
+                            for part in parts)
+        (scripts / f"{name}.js").write_text(code, encoding="utf-8", newline="\n")
     shutil.copy2(STATIC / "site.webmanifest", OUT / "site.webmanifest")
 
 
@@ -607,6 +621,7 @@ def build() -> int:
     illustrations = {p["id"]: Markup(portfolio_art.icon(p["id"])) for p in entries}
     ctx_common = {
         "story": data["story"],
+        "poems": data["poems"],
         "illustrations": illustrations,
         "dial": Markup(portfolio_art.instrument()),
         "stars": Markup(portfolio_art.stars()),
@@ -646,6 +661,9 @@ def build() -> int:
         # above, never from data, so marking it safe introduces no injection path.
         "csp": Markup(csp_value()),
         "audit_spec": audit_spec,
+        "verdicts": audit_evidence.verdicts(measured_doc.get("detail") or {}),
+        "defects": audit_evidence.defect_ids(
+            (ROOT / "docs/DEFECTS.md").read_text(encoding="utf-8")),
         "limitations": audit_spec["a4_limitations"],
         "resolved": audit_spec.get("a4_resolved", []),
         # CI writes measured values into data/generated/audit.json. Absent on
@@ -701,8 +719,8 @@ def build() -> int:
                       "dateModified": p["_pushed_iso"]}}
             for i, p in enumerate(entries, 1)],
     }
-    ctx_common["person_jsonld"] = Markup(json.dumps(person_ld, indent=2))
-    ctx_common["projects_jsonld"] = Markup(json.dumps(projects_ld, indent=2))
+    ctx_common["person_jsonld"] = Markup(json.dumps(person_ld, separators=(",", ":")))
+    ctx_common["projects_jsonld"] = Markup(json.dumps(projects_ld, separators=(",", ":")))
 
     facts = {
         "headline": data["profile"]["headline"],
@@ -723,6 +741,9 @@ def build() -> int:
             canonical=BASE_URL + url_path,
             base_url=BASE_URL,
             **ctx_common)
+        # Keep one line break between tags. Leave text, inline spaces and
+        # preformatted stanzas exactly as authored.
+        html = re.sub(r">[ \t]*\n[ \t\n]+<", ">\n<", html)
         problems += gate_inline(html, out_rel)
         problems += gate_mark_drift(html, out_rel)
         problems += gate_mark_drift_paths(html, out_rel)

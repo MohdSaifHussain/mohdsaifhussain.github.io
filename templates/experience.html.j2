@@ -7,6 +7,7 @@
 {% block content %}
 <div data-view="{{ chapter }}" class="frame history">
 <section class="section section--table">
+  <h2 class="sr">Employment history</h2>
   <div class="xp-head">
     <span class="mono-label">NO.</span>
     <span class="mono-label">PERIOD</span>
@@ -19,7 +20,7 @@
     <span class="numeral-sm">{{ '%02d' % loop.index }}</span>
     <span class="mono-meta">{{ role.period | upper }}</span>
     <div class="xp-role">
-      <span class="display-xs">{{ role.title }}</span>
+      <h3 class="display-xs">{{ role.title }}</h3>
       <span class="mono-meta">{{ role.company | upper }} · {{ role.location | upper }}</span>
     </div>
     <ul class="xp-receipts">

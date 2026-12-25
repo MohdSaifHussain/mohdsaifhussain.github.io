@@ -50,18 +50,41 @@
          itself is the head row: label left, zoom controls right. #}
       <figcaption class="diagram-head">
         <span class="mono-label">ARCHITECTURE — FROM THE README</span>
+        <span class="flow-tabs" hidden role="group" aria-label="Diagram view">
+          <button type="button" data-viewer="trace" aria-pressed="true">Connections</button>
+          <button type="button" data-viewer="map" aria-pressed="false">Full map</button>
+        </span>
         <span class="diagram-zoom" role="group" aria-label="Zoom the {{ p.name }} diagram">
           <button type="button" class="d-zoom" data-zoom="out" aria-label="Zoom out">−</button>
           <button type="button" class="d-zoom" data-zoom="in" aria-label="Zoom in">+</button>
           <button type="button" class="d-zoom" data-zoom="reset">RESET</button>
         </span>
       </figcaption>
+      <div class="flow-nav" hidden>
+        <label><span class="mono-meta">Inspect</span>
+          <select aria-label="Inspect a component of {{ p.name }}"></select>
+        </label>
+        <button type="button" data-flow="back" disabled>← Back</button>
+        <button type="button" data-flow="reset">Reset</button>
+      </div>
+      <div class="flow" hidden>
+        <div class="flow-scene">
+          <div class="flow-side incoming"></div>
+          <div class="flow-core" tabindex="-1" aria-live="polite" aria-atomic="true"></div>
+          <div class="flow-side outgoing"></div>
+        </div>
+        <div class="flow-caption"></div>
+      </div>
+      <div class="flow-key" hidden>Choose a component above or select it on the map. Arrows show direction. Gold marks direct connections.</div>
       {# The accessible name carries the project name: six regions named alike are
          one landmark six times to a screen reader, and axe refused the deploy
          for it (D-66). #}
       <div class="diagram-scroll" tabindex="0" role="region" aria-label="{{ p.name }} architecture diagram, scrollable">
         {% include 'diagrams/' ~ p.diagram ~ '.svg.j2' %}
       </div>
+      <p class="flow-source mono-meta">{{ p.diagram_source }}
+        {% for ref in p.diagram_refs %}<a href="{{ p.links.repo }}/blob/{{ ref.path }}" rel="noopener noreferrer" target="_blank">{{ ref.label }} ↗</a>{% endfor %}
+      </p>
     </figure>
     {% endif %}
 

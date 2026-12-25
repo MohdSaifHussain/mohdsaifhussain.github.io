@@ -29,18 +29,21 @@
 <link rel="manifest" href="/site.webmanifest">
 <meta name="theme-color" content="{{ theme_color_dark }}" media="(prefers-color-scheme: dark)">
 <meta name="theme-color" content="{{ theme_color_light }}" media="(prefers-color-scheme: light)">
-{# Fonts are self-hosted and preloaded (C-04). `crossorigin` is required even
-   same-origin: fonts are always fetched in CORS mode.
-   Only the three faces used above the fold on every page are preloaded; the
-   regular mono and semibold faces load normally. O-8: font-display is retained
-   provisionally and measured against Lighthouse at P3.5. #}
+{# Tokens and the shared layout are cached together across all five pages. #}
+<link rel="stylesheet" href="/css/site.css?v=7">
+{% if chapter in ("home","projects") %}
+<link rel="stylesheet" href="/css/maps.css?v=1">
+{% elif chapter == "audit" %}
+<link rel="stylesheet" href="/css/reader.css?v=1">
+{% endif %}
+{# Start the theme and first visible artwork alongside the sheet. #}
+<link rel="preload" href="/js/theme-init.js" as="script" fetchpriority="high">
+<link rel="preload" href="/assets/img/{{ chapter }}.webp" as="image" fetchpriority="high">
 <link rel="preload" href="/assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
+{% if chapter in ("home", "certifications") %}
 <link rel="preload" href="/assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
+{% endif %}
 <link rel="preload" href="/assets/fonts/IBMPlexMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
-{# One stylesheet: tokens + site concatenated at build time, so first
-   paint waits on one round trip rather than two (O-8, LCP path). The
-   sources remain two commented files. #}
-<link rel="stylesheet" href="/css/site.css?v=2">
 {# D-59. The ONLY render-blocking script the site loads, and the only one
    without `defer`. It applies a theme the visitor already chose this visit
    BEFORE first paint; deferred, it would repaint after the page is on screen,
@@ -62,7 +65,7 @@
 </head>
 <body id="top" data-page="{{ chapter }}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="frame" id="poem">
+<header class="frame">
   <nav aria-label="Primary">
     <a href="/" class="signature" aria-label="{{ profile.name }} home">
       <svg viewBox="0 0 92 32" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linejoin="miter" aria-hidden="true">
@@ -79,8 +82,10 @@
       <button type="button" id="contrast" data-contrast-toggle hidden title="High contrast" aria-label="High contrast" aria-pressed="false">{{ glyph('contrast') }}</button>
       <a href="{{ profile.links.github }}" rel="noopener noreferrer">GitHub {{ glyph('arrow') }}</a>
     </div>
+    {% if chapter == "audit" %}
     <span class="reader-byline mono">{{ profile.name }}</span>
-    <a class="reader-close" href="#top">Back to portfolio {{ glyph('close') }}</a>
+    <a class="reader-close" href="#top">Back to Audit {{ glyph('close') }}</a>
+    {% endif %}
   </nav>
 </header>
 <main id="main" tabindex="-1">
@@ -93,6 +98,7 @@
       {% block intro %}{% endblock %}
     </div>
     {% include '_story.html.j2' %}
+    {% block facts %}{% endblock %}
   </section>
   {% block content %}{% endblock %}
 </main>
@@ -100,10 +106,10 @@
   <a href="#top" data-top>Back to top ↑</a>
   <div class="bottom-nav">{% for item in nav %}<a href="{{ item.href }}">{{ item.label.rsplit(" ",1)[1]|title }}</a>{% endfor %}</div>
   <div><a href="{{ profile.links.github }}" rel="noopener noreferrer">GitHub ↗</a><a href="{{ profile.links.linkedin }}" rel="noopener noreferrer">LinkedIn ↗</a></div>
+  <a href="/audit/#privacy">Privacy &amp; permissions</a>
+  <a class="colophon" href="/audit/#method">{{ colophon }}</a>
 </footer>
-<script src="/js/theme.js?v=2" defer></script>
-<script src="/js/sculpture.js" defer></script>
-<script src="/js/story.js" defer></script>
-{% block scripts %}{% endblock %}
+<script src="/js/sculpture.js?v=4" defer></script>
+{% block scripts %}<script src="/js/interface.js?v=1" defer></script>{% endblock %}
 </body>
 </html>

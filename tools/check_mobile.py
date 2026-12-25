@@ -59,20 +59,67 @@ def check(page, base):
                     ):
                         raise SystemExit(f"{label}: incorrect record opened")
                     check_records(panel, label)
+                    if panel.locator(".diagram").count():
+                        flow = panel.locator(".flow")
+                        chooser = panel.locator(".flow-nav select")
+                        start = chooser.input_value()
+                        linked = flow.locator(".flow-link").first
+                        target = linked.get_attribute("data-target")
+                        linked.click()
+                        if chooser.input_value() != target:
+                            raise SystemExit(f"{label}: wrong component selected")
+                        panel.locator('[data-flow="back"]').click()
+                        if chooser.input_value() != start:
+                            raise SystemExit(f"{label}: lost the previous component")
+                        panel.locator('[data-viewer="map"]').click()
+                        if panel.locator(".diagram .selected[data-part]").get_attribute("data-part") != start:
+                            raise SystemExit(f"{label}: map selection drift")
+                        panel.locator('[data-zoom="in"]').click()
+                        panel.locator('[data-zoom="reset"]').click()
+                        panel.locator('[data-viewer="trace"]').click()
                     if panel.evaluate("p => p.scrollWidth > p.clientWidth"):
                         raise SystemExit(f"{label}: project overflow")
                     page.keyboard.press("Escape")
                     page.locator("dialog").wait_for(state="hidden")
-        page.locator(".read").click()
-        page.locator("body.reading").wait_for()
-        if path == "/audit/":
-            if page.locator(".ending:visible").count():
-                raise SystemExit("Audit ending revealed too soon")
-            page.locator("#restore").click()
-            if page.locator(".ending:visible").count() != 2:
-                raise SystemExit("Audit ending unavailable")
-        page.locator(".reader-close").click()
-        page.locator("body:not(.reading)").wait_for()
+            if path != "/audit/":
+                if page.locator(".reader-view, .read, .advance, #engraving").count():
+                    raise SystemExit(f"{label}: poetry outside Audit")
+                continue
+            page.locator(".read").click()
+            page.locator("body.browsing").wait_for()
+            links = page.locator(".shelf-links a")
+            if links.count() != 2:
+                raise SystemExit(f"{label}: wrong collection size")
+            for link in links.all():
+                link.click()
+                reader = page.locator(".poetry:visible")
+                reader.wait_for()
+                if reader.locator(".lines:visible").count() != 1:
+                    raise SystemExit(f"{label}: unexpected opening stanza")
+                reader.locator(".advance").click()
+                for kind in ("meaning", "summary"):
+                    reader.locator(f'.note-actions a[href$="-{kind}"]').click()
+                    notes = page.locator(".poem-note:visible")
+                    notes.wait_for()
+                    if page.evaluate("document.documentElement.scrollWidth > innerWidth"):
+                        raise SystemExit(f"{label}: reading notes overflow")
+                    notes.locator(".reader-bar .back-poem").click()
+                    reader.wait_for()
+                    if reader.locator(".lines:visible").count() != 2:
+                        raise SystemExit(f"{label}: reading position lost")
+                for visible in range(2, reader.locator(".lines").count()):
+                    reader.locator(".advance").click()
+                    if reader.locator(".lines:visible").count() != visible + 1:
+                        raise SystemExit(f"{label}: incorrect stanza count")
+                if page.evaluate("document.documentElement.scrollWidth > innerWidth"):
+                    raise SystemExit(f"{label}: poem overflow")
+                reader.locator(".restart").click()
+                reader.locator(".reader-bar a").click()
+                page.locator("body.browsing").wait_for()
+            page.keyboard.press("Escape")
+            page.locator("body:not(.reading)").wait_for()
+            if not page.locator(".read").evaluate("a => a === document.activeElement"):
+                raise SystemExit(f"{label}: lost reader focus")
         print(f"{path} OK at 320, 375, 390, 900 and 1280px")
 
 

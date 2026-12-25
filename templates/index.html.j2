@@ -15,9 +15,8 @@
         <a class="linkedin" href="{{ profile.links.linkedin }}" rel="noopener noreferrer">LinkedIn {{ glyph('arrow') }}</a>
       </div>
 {% endblock %}
-{% block content %}
-<div data-view="home">
-  <div class="recordstrip frame">
+{% block facts %}
+  <div class="recordstrip">
     <a href="/experience/" class="tenure"><strong>{{ profile.years_experience }}</strong><span class="mono">Years</span></a>
     <div class="firms">{% for employer in profile.headline_employers %}<span>{{ employer }}</span>{% if not loop.last %}<i aria-hidden="true">✦</i>{% endif %}{% endfor %}</div>
     <div class="counts">
@@ -26,6 +25,9 @@
       {% endfor %}
     </div>
   </div>
+{% endblock %}
+{% block content %}
+<div data-view="home">
   <section class="frame front" aria-labelledby="featured">
     <div class="sectionbar">
       <h2 id="featured">Flagship projects<sup class="mono"><span class="sr">ENTRIES {{ '%02d'|format(flagship|length) }}</span><span aria-hidden="true">({{ '%02d'|format(flagship|length) }})</span></sup></h2>
@@ -60,7 +62,7 @@
     <div class="rest">
       {% for item in projects + case_studies if not item.get("flagship") %}
       <article>
-        <a class="open-work" href="/projects/#{{ item.id }}" data-detail="{{ item.id }}" aria-haspopup="dialog"><span>{{ item.name }} {{ glyph('arrow') }}</span></a>
+        <h4><a class="open-work" href="/projects/#{{ item.id }}" data-detail="{{ item.id }}" aria-haspopup="dialog"><span>{{ item.name }} {{ glyph('arrow') }}</span></a></h4>
         <div class="quick">{{ m.primary_metric(item) }}</div>
       </article>
       {% endfor %}
@@ -98,7 +100,6 @@
 </div>
 {% endblock %}
 {% block scripts %}
-<script src="/js/clock.js?v=2" defer></script>
 {# Inert until a visitor opens a record. Links also work without script. #}
 <template id="records">
   {{ sheets(projects, '') }}

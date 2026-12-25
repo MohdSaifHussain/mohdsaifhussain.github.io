@@ -318,7 +318,7 @@
      accepts EITHER a zeroed token OR an animation: none for the selector, and
      insists on one of the two. */
   .xp-row,
-  .receipt-rule, .studio.ready .dial g, .studio.ready .stars,
+  .receipt-rule, .studio.ready .dial>g, .studio.ready .stars,
   h1 span, h1 em, .role, .actions, .lines p, dialog[open],
   dialog[open]::backdrop, .proofmore[open] .morebody,
   .entry { animation: none !important; }

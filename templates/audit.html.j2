@@ -2,7 +2,11 @@
 {% import '_macros.html.j2' as m %}
 {% block intro %}
       <div class="subline">Published site measurements</div>
-      <p class="when">Scores reflect the site on the measurement date. The animation list describes the current build.</p>
+      <p class="when">{% if measured_as_of %}Last measured {{ measured_as_of }}.{% if gates_commit %} Build checks ran on <a class="mono-link" href="https://github.com/MohdSaifHussain/mohdsaifhussain.github.io/commit/{{ gates_commit }}" rel="noopener noreferrer">{{ gates_commit[:7] }}</a>.{% endif %} The animation list describes the current build.{% else %}The first published measurement is pending.{% endif %}</p>
+      <a class="read" href="#poems">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18" aria-hidden="true"><path d="M3 4Q7 3 12 6Q17 3 21 4V19Q17 18 12 21Q7 18 3 19ZM12 6V21"/></svg>
+        Read Poems {{ glyph('right') }}
+      </a>
 {% endblock %}
 {% block content %}
 <div data-view="{{ chapter }}" class="frame report">
@@ -15,8 +19,10 @@
     <a href="#a3"><span>A3</span>Animations</a>
     {% if contrast_rows %}<a href="#a5"><span>A5</span>Contrast</a>{% endif %}
     <a href="#a4"><span>A4</span>Limitations</a>
+    <a href="#method">Build log {{ glyph('right') }}</a>
   </div>
 <section class="section audit-tables">
+  <h2 class="sr">Audit results</h2>
 
   <div class="audit-table" id="a1" tabindex="-1">
     <div class="audit-head audit-head--a1">
@@ -29,7 +35,9 @@
       <span>{{ row.standard }}</span>
       <span class="accent">{{ row.target }}</span>
       {% if measured.get(row.key) %}
-      <span>{{ m.mark_check() }}{{ measured[row.key] }}</span>
+      <span>{% if row.key in verdicts %}{{ m.mark_check() if verdicts[row.key] else m.mark_cross() }}<span class="mono-meta">{{ 'MET' if verdicts[row.key] else 'UNMET' }}</span> · {% endif %}{{ measured[row.key] }}</span>
+      {% elif row.key == 'inp' %}
+      <span class="mono-meta dim">Not measured by navigation tests</span>
       {% else %}
       <span class="mono-meta dim">— AT DEPLOY</span>
       {% endif %}
@@ -149,10 +157,11 @@
      nothing ever had. It now describes what actually happens, and no more. #}
   <p class="mono-meta audit-note">
     {{ '%02d' % (audit_spec.a3_animations | length) }} ANIMATIONS SHIP. THE LIST CHANGES ONLY BY RECORDED RULING, NEVER SILENTLY — ANY UNDECLARED MOTION IS A DEFECT (C-12).
-    A1 IS MEASURED AGAINST THE PUBLISHED ORIGIN. A2 IS THE RECORDED EXIT CODE OF THE NAMED GATE, RUN AGAINST {% if gates_commit %}COMMIT {{ gates_commit[:7] | upper }}{% else %}THE COMMIT UNDER TEST{% endif %}.
-    ROWS THAT REST ON A PERSON HAVING LOOKED SAY SO, WITH THE DATE AND THE RECORD, AND CARRY NO VERIFICATION MARK.
-    NOTHING ON THIS PAGE IS HAND-ENTERED (C-35); “— AT DEPLOY” MEANS NOTHING HAS PRODUCED THAT CELL YET.
-    {% if not measured %}NO CI MEASUREMENT HAS RUN YET: THE MEASURED COLUMNS BELOW ARE HONESTLY EMPTY RATHER THAN OPTIMISTIC.{% endif %}
+    LIGHTHOUSE AND HTML VALIDATION RUN ON THE PUBLISHED SITE.
+    AXE, CONTRAST AND A2 GATES RUN ON THE CHECKED-OUT BUILD{% if gates_commit %} AT {{ gates_commit[:7] | upper }}{% endif %}.
+    THE VERDICTS USE UNROUNDED METRICS. TRANSFER USES DECIMAL KB.
+    DATED HUMAN OBSERVATIONS CARRY NO VERIFICATION MARK.
+    “— AT DEPLOY” MEANS NO RESULT HAS BEEN RECORDED.
   </p>
 
   <div class="audit-table" id="a4" tabindex="-1">
@@ -181,6 +190,24 @@
     {% endfor %}
   </div>
 
+</section>
+<section class="build-note" id="method" tabindex="-1">
+  <h2>How I built this site</h2>
+  <p>I directed Claude Code to build the portfolio and used Codex to improve the layout, animations and release checks.
+    <a href="/#process">See how I worked {{ glyph('right') }}</a></p>
+  <p>Each page draws its sculpture in a background worker when the browser supports it. That leaves the main thread free for scrolling and taps. Other browsers draw the same scene on the page or show a still image if WebGL 2 is unavailable.</p>
+  <p>Each architecture diagram has two views. Full map shows the whole system. Connections reads the same arrows to show what enters and leaves a selected component. Each diagram links to the source revision I used.</p>
+  <p>The <a href="{{ repo }}/blob/main/docs/DEFECTS.md" rel="noopener noreferrer">defect log</a> contains {{ defects | length }} numbered reports, including resolved findings and reports that could not be reproduced.
+    Each entry records what went wrong, how it was found and what happened next.</p>
+  <p><a href="{{ repo }}/blob/main/docs/DECISIONS.md" rel="noopener noreferrer">Design decisions {{ glyph('arrow') }}</a>
+    <a href="{{ repo }}/blob/main/docs/RELEASE.md" rel="noopener noreferrer">Release checks {{ glyph('arrow') }}</a></p>
+</section>
+<section class="build-note" id="privacy" tabindex="-1">
+  <h2>Privacy &amp; permissions</h2>
+  <p>GitHub Pages hosts this site and logs visitor IP addresses for security. This portfolio uses no analytics, advertising pixels or tracking cookies. Theme and contrast choices stay in this tab for the visit.</p>
+  <p>Your place in each poem stays in this page until you reload or leave. When you choose to share a published poem, the reader passes only its link to the app you select. The app’s own privacy policy applies.</p>
+  <p>© {{ profile.name }}. Please share the link and credit the author. No permission is granted to copy, capture, record, republish or claim the poems as your own. Applicable legal exceptions remain in effect.</p>
+  <p><a href="{{ profile.links.linkedin }}" rel="noopener noreferrer">Permissions and privacy enquiries {{ glyph('arrow') }}</a></p>
 </section>
 </div>
 {% endblock %}

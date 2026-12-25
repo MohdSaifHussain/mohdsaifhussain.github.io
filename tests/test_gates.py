@@ -447,18 +447,57 @@ def test_exact_project_wording_in_both_viewers(site):
             assert field(card, "p", "mono-body") == entry["method"]
 
 
-def test_each_page_has_its_own_verse_and_local_art(site):
-    story = build.load_data()["story"]
+def test_local_art_on_every_page_and_collection_only_on_audit(site):
+    from html import unescape
+
+    poems = build.load_data()["poems"]
+    assert [len(work["stanzas"]) for work in poems] == [9, 7]
     for _, path, key, _, _, _ in build.PAGES:
         chapter = "home" if key == "index" else key
         doc = (site / path).read_text(encoding="utf-8")
-        verse = story[chapter]
-        lines = re.findall(r'<p class="[^"]*">(.*?)</p>', doc.split('<div class="lines"')[1].split('</div>')[0])
-        assert lines == verse["lines"] + verse.get("ending", [])
+        assert "Yet I Did" not in doc
+        assert not re.search(r'id="(?:manuscript|appreciate|comment-open|share-open)"', doc)
+        if key == "audit":
+            assert 'href="#poems"' in doc and 'id="library-title"' in doc
+            assert doc.count('class="poetry reader-view"') == len(poems)
+            for work in poems:
+                slug = work["id"]
+                poem = doc.split(f'id="{slug}"', 1)[1].split('</section>', 1)[0]
+                assert f'lang="{work["lang"]}" dir="{work["dir"]}"' in poem
+                lines = re.findall(r'<div class="lines" tabindex="-1"><p>(.*?)</p>', poem, re.S)
+                assert [unescape(item) for item in lines] == work["stanzas"]
+                for kind in ("meaning", "summary"):
+                    assert f'href="#{slug}-{kind}"' in poem
+                    note = doc.split(f'id="{slug}-{kind}"', 1)[1].split('</section>', 1)[0]
+                    assert f'href="#{slug}"' in note
+                    if kind == "summary":
+                        assert work["introduction"] in unescape(note)
+                        assert unescape(note).index(work["introduction"]) < unescape(note).index(work["summary"])
+                        assert work["summary"] in unescape(note)
+                    else:
+                        assert work["introduction"] not in unescape(note)
+                        assert note.count('<details class="stage"') == len(work["stages"]) == 4
+                        for stage in work["stages"]:
+                            chunks = [stage[k] for k in ("heading", "note", "excerpt", "explanation")]
+                            assert all(chunk in unescape(note) for chunk in chunks + stage.get("words", []))
+                assert work["rights"] in poem and work["byline"] in poem
+        else:
+            assert "#poem" not in doc and 'class="reader-view' not in doc
+            assert all(work["title"] not in doc for work in poems)
+        assert build.COLOPHON in doc
         assert f'data-art="{chapter}"' in doc and 'id="sculpture"' in doc
-        assert ('id="restore"' in doc) == (key == "audit")
         assert doc.count('aria-current="page"') == 1
         assert doc.count('aria-current="step"') == 1
+
+
+def test_nastaliq_supports_all_urdu_characters():
+    from fontTools.ttLib import TTFont
+
+    work = build.load_data()["poems"][0]
+    chars = set(work["urdu"] + "".join(work["stanzas"]))
+    with TTFont(ROOT / "assets/fonts/NotoNastaliqUrdu-Regular.woff2") as font:
+        assert {ord(c) for c in chars if not c.isspace()} <= font.getBestCmap().keys()
+        assert {"GPOS", "GSUB"} <= set(font.keys())
 
 
 def test_csp_present_and_strict(site):
@@ -731,7 +770,7 @@ def test_scheduled_workflows_publish_what_they_commit():
 
 # --- P4.1: the v1.1 motion amendment ----------------------------------------
 
-def test_exactly_one_reduced_motion_block_ships():
+def test_exactly_one_reduced_motion_block_ships(site):
     """C-10 says ONE lever. Two blocks is two levers.
 
     Structural as well as contractual: check_animations.reduced_motion_body()
@@ -739,10 +778,18 @@ def test_exactly_one_reduced_motion_block_ships():
     second block anywhere in the served CSS would be invisible to the gate that
     polices this very condition.
     """
-    css = (ROOT / "_site/css/site.css").read_text(encoding="utf-8")
+    css = "\n".join(path.read_text(encoding="utf-8") for path in (site / "css").glob("*.css"))
     assert css.count("prefers-reduced-motion") == 1, (
         f"{css.count('prefers-reduced-motion')} reduced-motion blocks ship; "
         f"C-10's lever must be singular (STEP-08 requirement 3.5)")
+    for page in site.rglob("*.html"):
+        html = page.read_text(encoding="utf-8")
+        sheets = re.findall(r'<link rel="stylesheet" href="(/css/[^"?]+)', html)
+        assert sheets.count("/css/site.css") == 1, page
+        linked = "\n".join((site / name[1:]).read_text(encoding="utf-8") for name in sheets)
+        assert linked.count("prefers-reduced-motion") == 1, page
+        assert (".flow-scene{" in linked) == ('class="diagram-wrap"' in html), page
+        assert ("NotoNastaliqUrdu-Regular.woff2" in linked) == ('id="poems"' in html), page
 
 
 def test_scrubbed_animation_never_publishes_a_millisecond_value():
