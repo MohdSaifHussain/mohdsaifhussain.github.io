@@ -1,6 +1,6 @@
 # STEP-14 · Portfolio v2.0
 
-**Tier** FULL · **Opened** 25 December 2026 · **Status** Preview pending owner review
+**Tier** FULL · **Opened** 25 December 2026 · **Status** Owner approved · Live build verified
 
 ## Scope
 
@@ -9,7 +9,7 @@ owner's two poems on Audit only. Use the original structured content, keep
 source links and update the public measurement record at release. Preserve
 the charter, prior decisions and the original record of human observations.
 
-### Extension under review · 25 December
+### Approved scope · 25 December
 
 Keep the five-page boundary. Audit contains a reading index, two original
 poems, two summaries and both sets of four explanation stages. Keep the
@@ -95,3 +95,36 @@ GitHub Actions measurement supplies the public scorecard.
 The [interaction record](../INTERACTION-QA.md) describes the preview
 checks. The release guard was exercised against the old report and
 correctly returned AUDIT_STALE. Its passing case uses a test fixture.
+
+## Live verification · 25 December 2026
+
+The owner approved publication of the preview and the v2.0 release.
+After [PR #40](https://github.com/MohdSaifHussain/mohdsaifhussain.github.io/pull/40) merged,
+all 45 files on Pages matched the local build of [464c9a7](https://github.com/MohdSaifHussain/mohdsaifhussain.github.io/commit/464c9a74188979126bef5fa2a8577b39c4445d77).
+The [measurement workflow](https://github.com/MohdSaifHussain/mohdsaifhussain.github.io/actions/runs/51800815787)
+ran once against that deployment. The [report commit](https://github.com/MohdSaifHussain/mohdsaifhussain.github.io/commit/e805664ecce72376956126350c75d29642c5b0a9)
+changed only the generated Audit data. We recalculated the ten sets
+of medians from the 30 reports and checked every A1 row on the live page.
+
+GitHub Actions measured the published site at 20:14 IST. The three-run
+mobile performance medians were 99 on Home and Projects and 100 on the
+other three pages. All desktop performance medians were 100. Accessibility,
+Best Practices and SEO each scored 100 across all ten combinations.
+
+A1 marks the perfect-score target and the 1.5 s LCP target as unmet.
+Projects on mobile had the slowest median LCP at 2.10 s. The worst median
+CLS was zero and the larger Home transfer median was 227,017 bytes.
+The live HTML validator found no errors. On the checked-out build, axe
+found no violations, all four palettes passed AA contrast and all six
+gates passed. Navigation runs leave INP unmeasured.
+
+Automated browser checks on the live site covered all five pages at 320,
+375, 390, 900 and 1280 CSS pixels. The checks exercised map navigation and
+zoom, stanza progression and returning from notes. All five sculptures
+rendered in mobile emulation. Reduced motion, the main-thread renderer
+and fallback artwork passed their checks. Manual interaction review, NVDA
+testing and sustained frame rate on a physical phone remain open.
+
+The [v2.0.0 release record](https://github.com/MohdSaifHussain/mohdsaifhussain.github.io/releases/tag/v2.0.0)
+is the reference for the tagged revision and the results of the candidate,
+final and deliberately altered builds.
