@@ -290,3 +290,15 @@ commit or push. This supersedes the five separate reading views above.
 
 See [the v2.0 contract](decisions/STEP-14-V2-PORTFOLIO.md) and
 [the release protocol](RELEASE.md).
+
+## Repository README and AI attribution · 25 December 2026
+
+The owner's request for a README that credits Claude Code and OpenAI
+Codex supersedes decision 4.2.8 for this repository. The [README](../README.md)
+explains how the owner directed the work and links to the live Audit so
+measurements stay in one place.
+
+Starting with this change, credit Codex on commits it helps author using
+GitHub's [co-author trailer](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors)
+and the [Codex identity](https://github.com/codex). Keep earlier commits and
+release tags intact.
