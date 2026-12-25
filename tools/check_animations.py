@@ -67,7 +67,7 @@ ANIMATION = re.compile(r"animation(?:-name)?:\s*([^;}]+)", re.I)
 KEYFRAMES = re.compile(r"@keyframes\s+([\w-]+)", re.I)
 # D-49: an explicit implementation marker. Deliberately not a bare `A3.N`,
 # which occurs throughout ordinary comment prose in both stylesheets.
-SHIPS = re.compile(r"@ships\s+(A3\.\d)", re.I)
+SHIPS = re.compile(r"@ships\s+(A3\.\d+)\b", re.I)
 DECLARATION = re.compile(r"([-\w]+)\s*:\s*[^;{}]+", re.I)
 DURATION = re.compile(r"([\d.]+)\s*(ms|s)\b", re.I)
 CUSTOM_PROP = re.compile(r"var\(\s*(--[\w-]+)", re.I)
@@ -518,12 +518,11 @@ def run() -> int:
 def selftest() -> int:
     ok = True
     print("SELFTEST — both directions of the declared list, plus C-15 rules\n")
+    next_id = max(int(key.split(".")[1]) for key in declared_ids()) + 1
     cases = [
-        # Marker updated to the D-49 convention. The old form was
-        # "/* A3.9 rogue */", which no longer marks anything as shipped — and
-        # this control failing was how that change announced itself.
+        # A3.9 now ships. Always poison the list with an ID beyond its maximum.
         ("an undeclared animation MUST trip",
-         lambda: check_list_agreement("/* @ships A3.9 rogue */ .x{opacity:0}"),
+         lambda: check_list_agreement(f"/* @ships A3.{next_id} rogue */ .x{{opacity:0}}"),
          "UNDECLARED_ANIMATION", True),
         ("@keyframes MUST trip",
          lambda: check_keyframes("@keyframes pulse { from {opacity:0} }"),

@@ -1,70 +1,39 @@
-/* A3.7 — the architecture diagrams on /projects/.  v1.2 / P5.4.
- *
- * POSTING. Arms every .diagram that sits ENTIRELY below the viewport when
- * this runs, then posts each one the first time it reaches the reading edge.
- * A diagram already on screen, every diagram without JS, and every diagram
- * for a visitor who asked for reduced motion is never touched: visible from
- * the first frame. Posting happens once; the observer lets go of it after.
- *
- * ZOOM. Each figure's buttons scale the drawing inside its own scrollable
- * frame by setting the SVG's width. The controls are reserved in the layout
- * and revealed here (visibility), so nothing shifts when they appear.
- *
- * No scroll listener, no wheel listener, nothing that drives or suppresses
- * scrolling (C-14). External file, no inline script (C-18). No library (C-19).
- */
-(function () {
+/* Each record keeps its own zoom. The chart is static. */
+(() => {
   "use strict";
-
-  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ---- posting ---------------------------------------------------------- */
-  if ("IntersectionObserver" in window && !reduced) {
-    var vh = window.innerHeight;
-    var armed = [];
-    Array.prototype.forEach.call(document.querySelectorAll(".diagram"), function (d) {
-      if (d.getBoundingClientRect().top >= vh) {
-        d.classList.add("post-pending");
-        armed.push(d);
-      }
-    });
-    if (armed.length) {
-      var observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) { return; }
-          var d = entry.target;
-          d.classList.add("is-posted");
-          window.setTimeout(function () {
-            d.classList.remove("post-pending", "is-posted");
-          }, 3000);
-          observer.unobserve(d);
-        });
-      }, { rootMargin: "0px 0px -10% 0px", threshold: 0.15 });
-      armed.forEach(function (d) { observer.observe(d); });
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const trace =
+    "IntersectionObserver" in window && !reduced.matches
+      ? new IntersectionObserver((changes) => {
+          for (const { isIntersecting, target } of changes) {
+            if (!isIntersecting) continue;
+            trace.unobserve(target);
+            if (reduced.matches) continue;
+            target.classList.add("post-pending");
+            requestAnimationFrame(() => {
+              target.classList.add("is-posted");
+              setTimeout(() => target.classList.remove("post-pending", "is-posted"), 2500);
+            });
+          }
+        })
+      : null;
+  for (const figure of document.querySelectorAll(".diagram-wrap")) {
+    const svg = figure.querySelector(".diagram");
+    const controls = figure.querySelector(".diagram-zoom");
+    if (!svg || !controls) continue;
+    trace?.observe(svg);
+    let factor = 1;
+    function zoom(action) {
+      factor = action === "reset" ? 1 : Math.min(3, Math.max(1, factor + (action === "in" ? 0.25 : -0.25)));
+      svg.style.minWidth = 1040 * factor + "px";
+      svg.style.width = 100 * factor + "%";
+      controls.querySelector('[data-zoom="in"]').disabled = factor === 3;
+      controls.querySelector('[data-zoom="out"]').disabled = factor === 1;
     }
-  }
-
-  /* ---- zoom -------------------------------------------------------------- */
-  var STEPS = [1, 1.5, 2, 2.5, 3];
-  Array.prototype.forEach.call(document.querySelectorAll(".diagram-wrap"), function (wrap) {
-    var svg = wrap.querySelector(".diagram");
-    var controls = wrap.querySelector(".diagram-zoom");
-    if (!svg || !controls) { return; }
-    var level = 0;
-    function apply() {
-      svg.style.width = (STEPS[level] * 100) + "%";
-      controls.querySelector('[data-zoom="out"]').disabled = level === 0;
-      controls.querySelector('[data-zoom="in"]').disabled = level === STEPS.length - 1;
+    for (const button of controls.querySelectorAll("[data-zoom]")) {
+      button.onclick = () => zoom(button.dataset.zoom);
     }
-    controls.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-zoom]");
-      if (!b) { return; }
-      if (b.dataset.zoom === "in" && level < STEPS.length - 1) { level += 1; }
-      if (b.dataset.zoom === "out" && level > 0) { level -= 1; }
-      if (b.dataset.zoom === "reset") { level = 0; }
-      apply();
-    });
-    apply();
+    zoom("reset");
     controls.classList.add("is-live");
-  });
+  }
 })();

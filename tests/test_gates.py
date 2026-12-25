@@ -413,21 +413,52 @@ def test_animation_list_matches_shipped(site):
     assert r.returncode == 0, r.stdout + r.stderr
 
 
-def test_evidence_layer_never_covers_the_links_column(site):
-    """Requirement 3.3 — the defect the committed design was rebuilt to fix.
-
-    Structural proof: the layer is pointer-events:none AND is bounded to end
-    before the links column. Observed behaviour is the director's at the stop;
-    this asserts the two properties that make it possible.
-    """
-    css = (ROOT / "static/css/site.css").read_text(encoding="utf-8")
-    block = css.split(".evidence {", 1)[1].split("}", 1)[0]
-    assert "pointer-events: none" in block
-    assert "right: calc(220px" in block, "layer must stop short of the 220px links column"
-    assert "left: calc(120px" in block, "layer must start after the 120px numeral column"
-
+def test_flagship_evidence_has_no_overlay_and_each_record_has_a_link(site):
+    """The disclosure replaces the old hover layer. check_mobile also clicks
+    through each disclosure and checks hit targets in the actual browser."""
     html = (site / "index.html").read_text(encoding="utf-8")
-    assert 'class="evidence" aria-hidden="true"' in html
+    rows = re.findall(r'<article class="proof ledger-row".*?</article>', html, re.S)
+    projects = build.load_data()["projects"]["projects"]
+    assert len(rows) == sum(bool(p.get("flagship")) for p in projects) > 0
+    assert 'class="evidence"' not in html
+    for row in rows:
+        links, panel = row.split('<details class="proofmore">')
+        assert '<div class="prooflinks"><a ' in links
+        assert '<summary>Evidence &amp; sources' in panel
+        assert '<dl class="record">' in panel and '<a class="anchor"' in panel
+        assert 'aria-hidden="true"' not in re.search(r'<summary[^>]*>', panel).group()
+
+
+def test_exact_project_wording_in_both_viewers(site):
+    """Every project and case study uses the same original description and method."""
+    import html as entities
+    entries = build.load_data()["projects"]["projects"]
+    for path in ("index.html", "projects/index.html"):
+        text = (site / path).read_text(encoding="utf-8")
+        cards = re.findall(r'<article class="card">(.*?)</article>', text, re.S)
+        assert len(cards) == len(entries) > 0
+        def field(card, tag, cls):
+            match = re.search(rf'<{tag} class="{cls}">(.*?)</{tag}>', card, re.S)
+            return entities.unescape(match.group(1))
+        lookup = {field(card, "h2", "display-md"): card for card in cards}
+        for entry in entries:
+            card = lookup[entry["name"]]
+            assert field(card, "p", "quote") == entry["problem"]
+            assert field(card, "p", "mono-body") == entry["method"]
+
+
+def test_each_page_has_its_own_verse_and_local_art(site):
+    story = build.load_data()["story"]
+    for _, path, key, _, _, _ in build.PAGES:
+        chapter = "home" if key == "index" else key
+        doc = (site / path).read_text(encoding="utf-8")
+        verse = story[chapter]
+        lines = re.findall(r'<p class="[^"]*">(.*?)</p>', doc.split('<div class="lines"')[1].split('</div>')[0])
+        assert lines == verse["lines"] + verse.get("ending", [])
+        assert f'data-art="{chapter}"' in doc and 'id="sculpture"' in doc
+        assert ('id="restore"' in doc) == (key == "audit")
+        assert doc.count('aria-current="page"') == 1
+        assert doc.count('aria-current="step"') == 1
 
 
 def test_csp_present_and_strict(site):

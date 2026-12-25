@@ -1,4 +1,4 @@
-{% import '_macros.html.j2' as m %}<!doctype html>
+{% from '_icons.html.j2' import glyph %}<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -12,10 +12,6 @@
 <meta name="description" content="{{ page_description }}">
 <link rel="canonical" href="{{ canonical }}">
 
-{# C-25: Open Graph + Twitter card with a real image. The image is DRAWN from
-   tokens.css by tools/gen_images.py, so it cannot drift from the site's own
-   palette and mark. It is metadata and is never rendered in-page — which is
-   why C-05 reports MET-not-applicable (A4.5 on /audit). #}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ profile.wordmark }}">
 <meta property="og:title" content="{{ page_title }} — {{ profile.wordmark }}">
@@ -36,15 +32,15 @@
 {# Fonts are self-hosted and preloaded (C-04). `crossorigin` is required even
    same-origin: fonts are always fetched in CORS mode.
    Only the three faces used above the fold on every page are preloaded; the
-   italic and semibold faces load normally. O-8: font-display is retained
+   regular mono and semibold faces load normally. O-8: font-display is retained
    provisionally and measured against Lighthouse at P3.5. #}
 <link rel="preload" href="/assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/IBMPlexMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/IBMPlexMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
 {# One stylesheet: tokens + site concatenated at build time, so first
    paint waits on one round trip rather than two (O-8, LCP path). The
    sources remain two commented files. #}
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/site.css?v=2">
 {# D-59. The ONLY render-blocking script the site loads, and the only one
    without `defer`. It applies a theme the visitor already chose this visit
    BEFORE first paint; deferred, it would repaint after the page is on screen,
@@ -64,73 +60,50 @@
    check_c33.py scans the rendered output. #}
 {% block jsonld %}{% endblock %}
 </head>
-<body>
+<body id="top" data-page="{{ chapter }}">
 <a class="skip" href="#main">Skip to content</a>
-
-<header>
+<header class="frame" id="poem">
   <nav aria-label="Primary">
-    <span class="wordmark">{{ profile.wordmark }}</span>
-    <ul class="nav-list">
+    <a href="/" class="signature" aria-label="{{ profile.name }} home">
+      <svg viewBox="0 0 92 32" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linejoin="miter" aria-hidden="true">
+        <path d="M2 29V4h1l12 19L27 4h1v25 M59 4H44a6 6 0 0 0 0 12h8a6 6 0 0 1 0 12H35 M67 3v26m0-13h22M89 3v26"/>
+      </svg>
+    </a>
+    <div class="menu">
       {% for item in nav %}
-      <li>
-        {%- if item.id == current -%}
-        <span class="nav-link nav-link--current" aria-current="page">{{ item.label }}{{ m.mark_check() }}</span>
-        {%- else -%}
-        <a class="nav-link" href="{{ item.href }}">{{ item.label }}</a>
-        {%- endif -%}
-      </li>
+      <a href="{{ item.href }}" data-nav="{{ 'home' if loop.first else item.id }}" {% if item.id == current %}aria-current="page"{% endif %}><span aria-hidden="true">{{ item.label.rsplit(" ",1)[0] }}</span>{{ item.label.rsplit(" ",1)[1]|title }}</a>
       {% endfor %}
-    </ul>
-    {# P4.2. A CONTROL, not a destination: no 01–04 number prefix, because that
-       scheme means "this is a place you can go" and this is a thing you press.
-       Recorded as reading R-17.
-
-       `hidden` until theme.js removes it — the toggle does nothing without
-       script, and a control that cannot act is a dead affordance and a dead tab
-       stop, which C-07 and the P3.3 tabindex ruling both refuse.
-
-       The label is constant and the STATE lives in aria-pressed, which is the
-       toggle-button pattern; a label that rewrites itself between "Light" and
-       "Dark" is ambiguous about whether it names the current mode or the one
-       you would get. Ref, checked 2026-08-10:
-       https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed #}
-    <span class="display-controls">
-      <button type="button" class="theme-toggle" data-theme-toggle
-              aria-pressed="false" hidden>Light mode</button>
-      {# P5.7. Same pattern: constant label, state in aria-pressed, hidden
-         until theme.js can act. Pressed = every text pair at WCAG 1.4.6 AAA
-         and heavier mono text; the OS "increase contrast" setting turns it on
-         by itself, and this button lets a visitor choose either way. #}
-      <button type="button" class="theme-toggle" data-contrast-toggle
-              aria-pressed="false" hidden>High contrast</button>
-    </span>
+    </div>
+    <div class="utilities">
+      <button type="button" id="light" data-theme-toggle hidden title="Light mode" aria-label="Light mode" aria-pressed="false">{{ glyph('sun') }}</button>
+      <button type="button" id="contrast" data-contrast-toggle hidden title="High contrast" aria-label="High contrast" aria-pressed="false">{{ glyph('contrast') }}</button>
+      <a href="{{ profile.links.github }}" rel="noopener noreferrer">GitHub {{ glyph('arrow') }}</a>
+    </div>
+    <span class="reader-byline mono">{{ profile.name }}</span>
+    <a class="reader-close" href="#top">Back to portfolio {{ glyph('close') }}</a>
   </nav>
 </header>
-
-<main id="main">
-{% block content %}{% endblock %}
-</main>
-
-<footer>
-  <div class="foot-row">
-    <span class="wordmark-foot">{{ profile.wordmark }}</span>
-    <div class="foot-links">
-      <a class="mono-link" href="{{ profile.links.linkedin }}" rel="noopener noreferrer">LINKEDIN</a>
-      <a class="mono-link" href="{{ profile.links.github }}" rel="noopener noreferrer">GITHUB</a>
-      {# P5.2, decision 5.2.1: the visit counter is retired. D-03's dash was the
-         designed state; a dash that looks like a broken counter is not. #}
+<main id="main" tabindex="-1">
+  <section class="hero frame" aria-label="Introduction">
+    <div class="intro{{ ' inside' if current != 'index' }}" data-view="{{ chapter }}">
+      {% if current != 'index' %}
+      <div class="eyebrow mono">{{ nav[position].label.rsplit(' ',1)[0] }} <i></i> {{ profile.name }}</div>
+      <h1>{{ page_title }}</h1>
+      {% endif %}
+      {% block intro %}{% endblock %}
     </div>
-  </div>
-  <p class="colophon">{{ colophon }} <a class="mono-link" href="/audit/">&rarr; /AUDIT</a></p>
+    {% include '_story.html.j2' %}
+  </section>
+  {% block content %}{% endblock %}
+</main>
+<footer class="frame">
+  <a href="#top" data-top>Back to top ↑</a>
+  <div class="bottom-nav">{% for item in nav %}<a href="{{ item.href }}">{{ item.label.rsplit(" ",1)[1]|title }}</a>{% endfor %}</div>
+  <div><a href="{{ profile.links.github }}" rel="noopener noreferrer">GitHub ↗</a><a href="{{ profile.links.linkedin }}" rel="noopener noreferrer">LinkedIn ↗</a></div>
 </footer>
-{# External scripts only (C-18). `defer` so neither blocks rendering (C-04).
-
-   theme.js sits OUTSIDE the block deliberately: index.html.j2 overrides
-   `scripts`, and an override replaces rather than appends, so a theme toggle
-   declared inside the block would silently vanish from the Home page — the one
-   page that overrides it. This is the first script the site loads on all five
-   pages. #}
-<script src="/js/theme.js" defer></script>
+<script src="/js/theme.js?v=2" defer></script>
+<script src="/js/sculpture.js" defer></script>
+<script src="/js/story.js" defer></script>
 {% block scripts %}{% endblock %}
 </body>
 </html>

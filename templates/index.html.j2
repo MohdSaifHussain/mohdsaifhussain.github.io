@@ -1,106 +1,108 @@
 {% extends 'base.html.j2' %}
 {% import '_macros.html.j2' as m %}
-
+{% from '_card.html.j2' import sheets %}
 {% block jsonld %}
 <script type="application/ld+json">{{ person_jsonld }}</script>
 {% endblock %}
-
-{% block scripts %}
-<script src="/js/evidence.js" defer></script>
-<script src="/js/clock.js" defer></script>
+{% block intro %}
+      <div class="location mono" data-clock>{{ glyph('pin') }} {{ profile.location }} <span></span> <span id="ist" data-clock-text>IST</span></div>
+      <h1 id="name"><span>{{ profile.name.rsplit(' ',1)[0] }}</span> <em>{{ profile.name.rsplit(' ',1)[1] }}</em></h1>
+      <p class="role">{{ profile.headline }}</p>
+      <p class="pitch">I started with no coding experience. I directed <strong>Claude Code</strong> to build this portfolio and my projects, then used <strong>Codex</strong> to improve the mobile layout and release checks. I set the requirements, review the evidence and decide what ships.</p>
+      <div class="actions">
+        <a class="primary" href="#process">How I built this {{ glyph('right') }}</a>
+        <a class="linkedin" href="{{ resume }}">{{ glyph('resume') }} Résumé</a>
+        <a class="linkedin" href="{{ profile.links.linkedin }}" rel="noopener noreferrer">LinkedIn {{ glyph('arrow') }}</a>
+      </div>
 {% endblock %}
-
 {% block content %}
-
-{# ---- 01 / 04 IDENTITY (handoff §3, turn 2a) ---------------------------- #}
-<section class="section section--identity">
-  <div class="section-head">
-    <span class="mono-label">01 / 04 — IDENTITY</span>
-    <span class="mono-label">AS OF {{ github.as_of_display }}</span>
-  </div>
-  <h1 class="display-xl">{{ profile.identity_line }}</h1>
-  <div class="rule-strip">
-    <span>{{ profile.headline | upper }}</span>
-    <span class="accent">{{ profile.years_experience }} YEARS — {{ employers | join(' · ') | upper }}</span>
-    <span>{{ profile.location | upper }}</span>
-  </div>
-</section>
-
-{# ---- 02 / 04 FLAGSHIP PROOF ------------------------------------------- #}
-{# The A3.1 evidence-reveal layer is NOT built here. It is an animation, and
-   handoff §5 assigns it to P3.3. Building its markup early would put a layer
-   over these columns before its behaviour has been ruled on. #}
-<section class="section section--ledger">
-  <div class="section-head">
-    <span class="mono-label">02 / 04 — FLAGSHIP PROOF</span>
-    <span class="mono-meta">ENTRIES {{ '%02d' % (flagship | length) }}</span>
-  </div>
-
-  {% for p in flagship %}
-  <article class="ledger-row" data-evidence-row>
-    <span class="numeral">{{ '%02d' % loop.index }}</span>
-
-    <div class="ledger-name">
-      <span class="display-sm">{{ p.name }}</span>
-      {# Every metric renders here. Desktop shows the first three by CSS; narrow
-         viewports show all of them, because the A3.1 layer cannot open without
-         a pointer and nothing may be reachable by hover alone. #}
-      <span class="ledger-meta">
-        {%- if p.get('metrics_pending') -%}
-        {{ m.mark_cross() }}<span class="status--pending">{{ p.get('metrics_pending') | upper }}</span>
-        {%- else -%}
-        {{ m.mark_check() }}{% for metric in p.verified_metrics %}<span class="lm status--verified">{{ metric | upper }}</span>{% endfor %}
-        {%- endif -%}
-      </span>
-    </div>
-
-    <p class="quote-sm">{{ p.problem }}</p>
-
-    <div class="ledger-links">
-      {% for label, url in p.links.items() %}
-      <a class="mono-link" href="{{ url }}" rel="noopener noreferrer">{{ label | replace('_', ' ') | upper }} ↗</a>
+<div data-view="home">
+  <div class="recordstrip frame">
+    <a href="/experience/" class="tenure"><strong>{{ profile.years_experience }}</strong><span class="mono">Years</span></a>
+    <div class="firms">{% for employer in profile.headline_employers %}<span>{{ employer }}</span>{% if not loop.last %}<i aria-hidden="true">✦</i>{% endif %}{% endfor %}</div>
+    <div class="counts">
+      {% for count,url,label in [(projects|length,'/projects/','Projects'),(case_studies|length,'/projects/#cases','Case studies'),(roles|length,'/experience/','Roles')] %}
+      <a href="{{ url }}"><strong>{{ '%02d'|format(count) }}</strong><span class="mono">{{ label }}</span></a>
       {% endfor %}
     </div>
-    {{ m.record(p) }}
-
-    {# A3.1. pointer-events:none, bounded in CSS to the name + problem columns
-       only — the links column above is NEVER covered in any state
-       (requirement 3.3). aria-hidden: it duplicates content already present in
-       the row and on /projects/, so it is a reveal, not a source. #}
-    <div class="evidence" aria-hidden="true">
-      <span class="mono-label accent">VERIFIED EVIDENCE — NO. {{ '%02d' % loop.index }}</span>
-      <div class="evidence-list">
-        {% for metric in p.verified_metrics %}
-        <span class="metric">{{ m.mark_check() }}{{ metric }}</span>
-        {% endfor %}
-      </div>
+  </div>
+  <section class="frame front" aria-labelledby="featured">
+    <div class="sectionbar">
+      <h2 id="featured">Flagship projects<sup class="mono"><span class="sr">ENTRIES {{ '%02d'|format(flagship|length) }}</span><span aria-hidden="true">({{ '%02d'|format(flagship|length) }})</span></sup></h2>
+      <a href="/projects/">All projects &amp; case studies {{ glyph('right') }}</a>
     </div>
-  </article>
-  {% endfor %}
-</section>
-
-{# ---- 03 / 04 TRUTH STRIP ----------------------------------------------
-     The live IST clock is P3.3 (it needs JS). Everything here is static and
-     sourced: each figure is that project's own first stated metric, carrying
-     the version anchor it was stated against and a link to its repo. #}
-<section class="truth-strip">
-  <span class="mono-label accent">03 / 04</span>
-  {# D6. Without JS this reads "SNAPSHOT <stamp>" — true, and visibly a
-     snapshot. The live-indicator dot only appears once clock.js runs, so the
-     dot always means "this is ticking" (requirement 3.7). #}
-  <span class="truth-item" data-clock>
-    {{ m.dot('accent clock-dot') }}
-    {# Time only, not the full date: the date already appears in the identity
-       strip above, and a shorter fallback means less reserved width for the
-       CLS guard below (defect D-31). #}
-    <span class="mono-meta" data-clock-text>SNAPSHOT {{ github.as_of_display.split(' ')[1] }} IST</span>
-  </span>
-  <span class="mono-meta">{{ profile.location | upper }}</span>
-  {% for p in entries if p.verified_metrics %}
-  <span class="truth-item">
-    <span class="mono-meta">{{ p.name | upper }} — {{ p.verified_metrics[0] }}</span>
-    {{ m.anchor(p._anchor) }}
-  </span>
-  {% endfor %}
-</section>
+    <div class="proofhead mono" aria-hidden="true"><span>Project</span><span>Problem</span><span>Verified evidence</span></div>
+    {% for item in flagship %}
+    <article class="proof ledger-row" data-proof>
+      <div class="proofgrid">
+        <h3 class="ledger-name">
+          <a class="open-work" href="/projects/#{{ item.id }}" data-detail="{{ item.id }}" aria-haspopup="dialog">
+            {{ illustrations[item.id] }}<span><span class="display-sm">{{ item.name }}</span> {{ glyph('arrow') }}</span>
+          </a>
+        </h3>
+        <p class="desc">{{ item.problem }}</p>
+        <div class="quick">{{ m.primary_metric(item) }}</div>
+      </div>
+      <div class="prooflinks">{{ m.source_link('repo',item.links.repo) }}<span class="mono-meta">Modified {{ item._pushed_date }}</span></div>
+      <details class="proofmore">
+        <summary>Evidence &amp; sources <span aria-hidden="true"></span></summary>
+        <div class="morebody">
+          <div>
+            <div class="card-links">{% for label,url in item.links.items() %}{{ m.source_link(label,url) }}{% endfor %}</div>
+            {{ m.record(item) }}
+          </div>
+          <div class="metrics">{% for metric in item.verified_metrics[1:] %}<span class="metric">{{ m.mark_check() }}{{ metric }}</span>{% endfor %}</div>
+        </div>
+      </details>
+    </article>
+    {% endfor %}
+    <h3 class="more-title mono">Other projects &amp; case studies</h3>
+    <div class="rest">
+      {% for item in projects + case_studies if not item.get("flagship") %}
+      <article>
+        <a class="open-work" href="/projects/#{{ item.id }}" data-detail="{{ item.id }}" aria-haspopup="dialog"><span>{{ item.name }} {{ glyph('arrow') }}</span></a>
+        <div class="quick">{{ m.primary_metric(item) }}</div>
+      </article>
+      {% endfor %}
+    </div>
+    <div class="endnote"><span class="mono-meta">As of {{ github.as_of_display }}</span><a href="/projects/" class="linkedin">View all {{ entries|length }} entries {{ glyph('right') }}</a></div>
+  </section>
+  <section class="frame process" id="process" aria-labelledby="process-title">
+    <div class="mono accent method-tag">AI-assisted programming</div>
+    <div class="sectionbar"><h2 id="process-title">How I built <em>this</em></h2><a href="{{ repo }}" rel="noopener noreferrer">Site repository {{ glyph('arrow') }}</a></div>
+    <div class="steps">
+      <article>
+        <div class="mono">01 &nbsp; / &nbsp; My role</div>
+        <h3>Direction</h3>
+        <p>I decide what a project should do and what would count as proof. When a draft of this site changed the meaning of my projects, I asked for every description to match the original word for word.</p>
+        <a href="{{ repo }}/blob/main/docs/DECISIONS.md" rel="noopener noreferrer">Read the decision log {{ glyph('arrow') }}</a>
+      </article>
+      <article>
+        <div class="mono">02 &nbsp; / &nbsp; Original build</div>
+        <h3>Claude Code</h3>
+        <p>Claude Code wrote the code under my direction. I reviewed the results at each stage. My Trust and Safety Sentry case study documents how I worked across eight build phases.</p>
+        <a href="/projects/#ts-sentry-case-study" data-detail="ts-sentry-case-study" aria-haspopup="dialog">See the case study {{ glyph('right') }}</a>
+      </article>
+      <article>
+        <div class="mono">03 &nbsp; / &nbsp; Site upgrades</div>
+        <h3>Codex</h3>
+        <p>I used Codex to fix cramped project text on phones and strengthen the checks before publishing. The build for this 3D site checks all {{ entries|length }} entries against the originals.</p>
+        <a href="{{ repo }}/pull/37" rel="noopener noreferrer">Review the mobile and workflow fixes {{ glyph('arrow') }}</a>
+      </article>
+    </div>
+    <div class="principle">
+      <p>{{ profile.identity_line }}</p>
+      <a class="linkedin" href="/audit/">Explore the audit {{ glyph('right') }}</a>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="/js/clock.js?v=2" defer></script>
+{# Inert until a visitor opens a record. Links also work without script. #}
+<template id="records">
+  {{ sheets(projects, '') }}
+  {{ sheets(case_studies, 'CASE STUDY') }}
+</template>
+{% include '_viewer.html.j2' %}
 {% endblock %}

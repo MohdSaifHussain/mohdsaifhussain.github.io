@@ -1,23 +1,11 @@
 {% extends 'base.html.j2' %}
 {% import '_macros.html.j2' as m %}
+{% block intro %}
+      <div class="subline">And completed courses</div>
+      <p class="when">{{ '%02d' % (certifications|length) }} entries · Verified only</p>
+{% endblock %}
 {% block content %}
-
-{# Handoff §3 (3c). The empty state is the DESIGNED state, not a placeholder:
-   obligation O-2 is an open, named debt, and entries appear only when they
-   carry real verification (C-27). Every count here is derived. #}
-
-<section class="section section--head">
-  <div class="section-head">
-    {# R-07 site-wide: h1 matches the nav label ("04 CERTIFICATIONS"). The
-       "& courses" scope moves to the sub-line so the heading and the nav agree. #}
-    <div class="head-stack">
-      <h1 class="display-lg">Certifications</h1>
-      <span class="mono-meta">AND COMPLETED COURSES</span>
-    </div>
-    <span class="mono-meta">{{ '%02d' % (certifications | length) }} ENTRIES · VERIFIED ONLY</span>
-  </div>
-</section>
-
+<div data-view="{{ chapter }}" class="frame credentials">
 {% if certifications %}
 <section class="section tile-grid">
   {% for c in certifications %}
@@ -76,4 +64,5 @@
   </div>
 </section>
 {% endif %}
+</div>
 {% endblock %}

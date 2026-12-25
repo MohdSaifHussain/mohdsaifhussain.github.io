@@ -1,0 +1,59 @@
+{% set key = chapter %}
+{% set verse = story[chapter] %}
+{% set prev = nav[position - 1] %}
+{% set next = nav[(position + 1) % (nav|length)] %}
+    <div class="poetry" aria-label="Yet I Did" role="group">
+      <span role="heading" aria-level="1" class="sr reader-title">Yet I Did</span>
+      <div class="stanza" data-view="{{ key }}">
+        <div class="verse-header">
+          <span class="folio mono"><span class="folio-num">{{ '%02d'|format(position + 1) }} / {{ '%02d'|format(nav|length) }}</span><span class="hairline"></span><span class="verse-title">Yet I did</span><span class="chapter-name">{{ page_title }}</span></span>
+          <a class="read" hidden href="#poem" aria-label="Read poem, Yet I Did, starting with verse {{ position + 1 }}">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="17" height="17" aria-hidden="true"><path d="M3 4Q7 3 12 6Q17 3 21 4V19Q17 18 12 21Q7 18 3 19ZM12 6V21"/></svg> Read poem
+          </a>
+        </div>
+        <div class="lines" {% if key=='audit' %}aria-live="polite"{% endif %}>
+        {% for line in verse.lines + verse.get('ending', []) %}
+          <p class="{{ 'ending ' if loop.index > verse.lines|length else '' }}{{ 'coda' if line in ('yet I did','Yet I did') else '' }}">{{ line }}</p>
+        {% endfor %}
+        </div>
+        {% if key=='audit' %}
+          <button id="restore" type="button">Read the last two lines {{ glyph('right') }}</button>
+        {% endif %}
+        <div class="reader-nav">
+          <a class="verse-prev" aria-label="Previous verse, {{ prev.label.rsplit(' ',1)[1]|title }}" href="{{ prev.href }}#poem">{{ glyph('right') }}</a>
+          <a class="verse-next" href="{{ next.href }}#poem">{{ 'Begin again' if position == nav|length - 1 else next.label.rsplit(' ',1)[1]|title }} {{ glyph('right') }}</a>
+        </div>
+      </div>
+      </div>
+    <div class="studio" role="group" aria-label="Interactive 3D sculpture">
+      <div class="orbit">
+        <svg class="stars" viewBox="0 0 820 660" fill="currentColor" aria-hidden="true">{{ stars }}</svg>
+        <svg class="dial" viewBox="0 0 600 600" stroke="currentColor" stroke-width="1" fill="none" aria-hidden="true">
+          <circle cx="300" cy="300" r="265" stroke-opacity=".24"/>
+          <circle cx="300" cy="300" r="219" stroke-dasharray="1 6" stroke-opacity=".32"/>
+          <g>{{ dial }}</g>
+          <path d="M300 9v20m0 542v20M9 300h20m542 0h20M39 53h14m-7-7v14m501-7h14m-7-7v14M39 547h14m-7-7v14m501-7h14m-7-7v14" stroke-opacity=".8"/>
+        </svg>
+        <img class="poster" data-art="{{ chapter }}" alt="{{ verse.poster }}" src="/assets/img/{{ chapter }}.webp" width="540" height="540" decoding="async">
+        {% if chapter == 'audit' %}
+        <img class="poster" data-art="ending" alt="The knot with the MSH plate returned to its place" src="/assets/img/ending.webp" width="540" height="540" loading="lazy" hidden>
+        {% endif %}
+        <canvas id="sculpture" tabindex="0" role="img" aria-label="3D sculpture. Drag or use the arrow keys to rotate." width="720" height="720"></canvas>
+        <button type="button" id="engraving" aria-label="Return the MSH plate and reveal the last two lines" title="Read the last two lines" hidden></button>
+      </div>
+      <div class="instrument">
+        <div class="beats" role="group" aria-label="Chapters">
+          {% for item in nav %}
+          {% set label = item.label.rsplit(' ',1)[1]|title %}
+          <a href="{{ item.href }}" data-beat="{{ item.href }}" {% if item.id == current %}aria-current="step"{% endif %} title="{{ label }}" aria-label="{{ label }}, verse {{ loop.index }}"></a>
+          {% endfor %}
+        </div>
+        <span class="guidance mono">{{ glyph('rotate') }} Drag to rotate</span>
+        <span class="formname sr" aria-live="polite">Trefoil</span>
+        <div class="motion">
+          <button id="split" aria-pressed="false" aria-label="Separate layers">{{ glyph('split') }}</button>
+          <button id="reset" title="Replay this chapter" aria-label="Replay this chapter">{{ glyph('reset') }}</button>
+          <button id="play" aria-label="Pause animation">{{ glyph('play') }}</button>
+        </div>
+      </div>
+    </div>

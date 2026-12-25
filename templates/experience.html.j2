@@ -1,22 +1,11 @@
 {% extends 'base.html.j2' %}
 {% import '_macros.html.j2' as m %}
+{% block intro %}
+      <div class="subline">{{ '%02d' % (roles | length) }} ROLES, RECEIPTED · {{ profile.years_experience }} YEARS</div>
+      <a class="linkedin" href="{{ resume }}">{{ glyph('resume') }} Web résumé (PDF) {{ glyph('arrow') }}</a>
+{% endblock %}
 {% block content %}
-
-{# R-07, elevated site-wide: every page h1 matches its nav label. The retired
-   heading "Nine years, receipted" also hand-wrote a number ("Nine") that would
-   go stale — contrary to the computed-counts rule. The ledger voice moves to
-   the sub-line, where both figures are derived from data. #}
-
-<section class="section section--head">
-  <div class="section-head">
-    <div class="head-stack">
-      <h1 class="display-lg">Experience</h1>
-      <span class="mono-meta">{{ '%02d' % (roles | length) }} ROLES, RECEIPTED · {{ profile.years_experience }} YEARS</span>
-    </div>
-    <a class="pdf-button" href="/assets/resume/MohdSaifHussain_Resume_Web.pdf">WEB RESUME (PDF) ↓</a>
-  </div>
-</section>
-
+<div data-view="{{ chapter }}" class="frame history">
 <section class="section section--table">
   <div class="xp-head">
     <span class="mono-label">NO.</span>
@@ -57,4 +46,5 @@
     <span class="mono-meta">{{ '%02d' % (roles | length) }} ROLES · CONTACT VIA LINKEDIN ONLY</span>
   </div>
 </section>
+</div>
 {% endblock %}
