@@ -97,3 +97,15 @@
 {{ mark_cross() }}<span class="status status--pending">{{ label }}</span>
 {%- endif -%}
 {%- endmacro %}
+
+{% macro source_link(label,url) -%}
+<a class="mono-link" href="{{ url }}" rel="noopener noreferrer">{{ label | replace('_', ' ') | upper }} ↗</a>
+{%- endmacro %}
+
+{% macro primary_metric(p) -%}
+{% if p.verified_metrics -%}
+<span class="metric">{{ mark_check() }}{{ p.verified_metrics[0] }}</span>
+{% elif p.get('metrics_pending') -%}
+<span class="metric metric--pending">{{ mark_cross() }}{{ p.metrics_pending }}</span>
+{% endif -%}
+{%- endmacro %}

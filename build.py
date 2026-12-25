@@ -27,6 +27,7 @@ import sys
 sys.stdout.reconfigure(encoding="utf-8")     # defect D-13: cp1252 console
 sys.stderr.reconfigure(encoding="utf-8")
 
+from tools import portfolio_art
 from jinja2 import Environment, FileSystemLoader, StrictUndefined, TemplateNotFound  # noqa: E402
 from markupsafe import Markup  # noqa: E402
 
@@ -37,7 +38,7 @@ STATIC = ROOT / "static"
 ASSETS = ROOT / "assets"
 OUT = ROOT / "_site"
 
-DATA_FILES = ["profile", "projects", "experience", "certifications"]
+DATA_FILES = ["profile", "projects", "experience", "certifications", "story"]
 
 BASE_URL = "https://mohdsaifhussain.github.io"
 
@@ -602,7 +603,15 @@ def build() -> int:
     projects = [p for p in entries if not p.get("case_study")]
     case_studies = [p for p in entries if p.get("case_study")]
 
+    # Use a stable illustration for each project even when the weekly push order changes.
+    illustrations = {p["id"]: Markup(portfolio_art.icon(p["id"])) for p in entries}
     ctx_common = {
+        "story": data["story"],
+        "illustrations": illustrations,
+        "dial": Markup(portfolio_art.instrument()),
+        "stars": Markup(portfolio_art.stars()),
+        "repo": data["profile"]["links"]["github"].rstrip("/") + "/mohdsaifhussain.github.io",
+        "resume": "/assets/resume/MohdSaifHussain_Resume_Web.pdf",
         "profile": data["profile"],
         "entries": entries,
         "projects": projects,
@@ -707,6 +716,8 @@ def build() -> int:
         tpl = get_template_or_refuse(env, tpl_name)
         html = tpl.render(
             current=nav_id,
+            chapter="home" if nav_id == "index" else nav_id,
+            position=next(i for i, item in enumerate(NAV) if item["id"] == nav_id),
             page_title=title,
             page_description=desc.format(**facts),
             canonical=BASE_URL + url_path,

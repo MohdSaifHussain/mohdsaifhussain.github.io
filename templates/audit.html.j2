@@ -1,35 +1,24 @@
 {% extends 'base.html.j2' %}
 {% import '_macros.html.j2' as m %}
+{% block intro %}
+      <div class="subline">Published site measurements</div>
+      <p class="when">Scores reflect the site on the measurement date. The animation list describes the current build.</p>
+{% endblock %}
 {% block content %}
-
-{# Handoff §3 (3d), charter C-30. Row LABELS, TARGETS and the declared basis of
-   observation-backed rows come from data/audit-spec.json. Everything else comes
-   from data/generated/audit.json, which CI writes and no one hand-edits (C-35):
-
-     measured{}  Lighthouse, the Nu validator and axe — measured against the
-                 PUBLISHED ORIGIN (tools/write_audit.py)
-     gates{}     the exit codes of the real gates, run against the COMMIT under
-                 test (tools/gate_status.py, added for defect D-48)
-
-   Two different subjects, so they are labelled separately rather than merged.
-   When a value is absent the cell reads "— AT DEPLOY", which is the negative
-   control for this whole pipeline: absence has to be visible, or a pipeline
-   that has quietly stopped producing looks exactly like one that is working.
-   D-48 was precisely that — eight A2 keys no writer had ever produced. #}
-
-<section class="section section--head">
-  <div class="section-head">
-    {# R-07 site-wide: h1 matches the nav label ("A / AUDIT"). #}
-    <h1 class="display-lg">Audit</h1>
-    <span class="mono-meta">
+<div data-view="{{ chapter }}" class="frame report">
+  <div class="report-date mono-meta">
       {%- if measured_as_of %}MEASURED {{ measured_as_of }}{% if measured_against %} AGAINST {{ measured_against | upper }}{% endif %}{% else %}NOT YET MEASURED{% endif -%}
-      · STATS {{ github.as_of_display }}</span>
+      · STATS {{ github.as_of_display }}</div>
+  <div class="auditmenu" role="group" aria-label="Jump to audit section">
+    <a href="#a1"><span>A1</span>Standards</a>
+    <a href="#a2"><span>A2</span>Charter checks</a>
+    <a href="#a3"><span>A3</span>Animations</a>
+    {% if contrast_rows %}<a href="#a5"><span>A5</span>Contrast</a>{% endif %}
+    <a href="#a4"><span>A4</span>Limitations</a>
   </div>
-</section>
-
 <section class="section audit-tables">
 
-  <div class="audit-table">
+  <div class="audit-table" id="a1" tabindex="-1">
     <div class="audit-head audit-head--a1">
       <span class="mono-label">A1</span><span class="mono-label">STANDARDS</span>
       <span class="mono-label">TARGET</span><span class="mono-label">MEASURED</span>
@@ -48,7 +37,7 @@
     {% endfor %}
   </div>
 
-  <div class="audit-table">
+  <div class="audit-table" id="a2" tabindex="-1">
     <div class="audit-head audit-head--a2">
       <span class="mono-label">A2</span><span class="mono-label">CHARTER CHECKS</span>
       <span class="mono-label">CONDITIONS</span><span class="mono-label">STATUS</span>
@@ -89,7 +78,7 @@
     {% endfor %}
   </div>
 
-  <div class="audit-table">
+  <div class="audit-table" id="a3" tabindex="-1">
     <div class="audit-head audit-head--a3">
       <span class="mono-label">A3</span><span class="mono-label">SHIPPED ANIMATIONS</span>
       <span class="mono-label">PROPERTIES</span><span class="mono-label">DURATION</span>
@@ -116,7 +105,7 @@
      Absent until a measurement has produced them — the same rule as every
      other cell on this page. #}
   {% if contrast_rows %}
-  <div class="audit-table">
+  <div class="audit-table" id="a5" tabindex="-1">
     <div class="audit-head audit-head--a5">
       <span class="mono-label">A5</span><span class="mono-label">Theme</span>
       <span class="mono-label">Token</span><span class="mono-label">Hex on bg</span>
@@ -166,7 +155,7 @@
     {% if not measured %}NO CI MEASUREMENT HAS RUN YET: THE MEASURED COLUMNS BELOW ARE HONESTLY EMPTY RATHER THAN OPTIMISTIC.{% endif %}
   </p>
 
-  <div class="audit-table">
+  <div class="audit-table" id="a4" tabindex="-1">
     <div class="audit-head audit-head--a4">
       <span class="mono-label">A4</span><span class="mono-label">KNOWN LIMITATIONS, DECLARED</span>
       <span class="mono-label">REASON</span>
@@ -193,4 +182,5 @@
   </div>
 
 </section>
+</div>
 {% endblock %}

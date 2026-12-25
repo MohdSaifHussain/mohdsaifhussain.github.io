@@ -30,6 +30,7 @@
       return root.getAttribute(attr) || (mq.matches ? onValue : offValue);
     }
     function reflect() {
+      document.dispatchEvent(new Event("palette"));
       button.setAttribute("aria-pressed", current() === onValue ? "true" : "false");
     }
 

@@ -1,0 +1,16 @@
+{% macro glyph(name) -%}
+<svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+{% if name=='arrow' %}<path d="M5 19 19 5M5 5h14v14"/>
+{% elif name=='resume' %}<path d="M6 4h9l4 4v13H6z M14 4v5h5 M9.5 12h6m-6 4h5"/>
+{% elif name=='sun' %}<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>
+{% elif name=='contrast' %}<circle cx="12" cy="12" r="8.5"/><path fill="currentColor" d="M12 3.5a8.5 8.5 0 0 1 0 17Z"/>
+{% elif name=='right' %}<path d="M3 12h18l-7-7m7 7-7 7"/>
+{% elif name=='close' %}<path d="M5 5l14 14M5 19 19 5"/>
+{% elif name=='split' %}<path d="m12 2 10 5-10 5L2 7ZM2 12l10 5 10-5M2 17l10 5 10-5"/>
+{% elif name=='reset' %}<path d="M4 12a8 8 0 1 0 2-5.3L3 10m0-6v6h6"/>
+{% elif name=='rotate' %}<path d="M7 14l3 3-3 3 M10 17C-.5 16-.5 8 10 7 M14 7c10.5.5 10.5 9 0 10m3-13-3 3 3 3"/>
+{% elif name=='pin' %}<path d="M12 22C10 19 4.5 14 4.5 9a7.5 7.5 0 1 1 15 0c0 5-5.5 10-7.5 13Z"/><circle cx="12" cy="9" r="2.5"/>
+{% elif name=='play' %}<path class="pauseicon" stroke-width="3" d="M8 5v14M16 5v14"/><path class="playicon" d="m7 4 12 8-12 8Z" fill="currentColor"/>
+{% endif %}
+</svg>
+{%- endmacro %}
