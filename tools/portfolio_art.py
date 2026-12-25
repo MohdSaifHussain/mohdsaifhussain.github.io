@@ -52,13 +52,18 @@ def icon(project_id):
 
 
 def instrument():
+    """Twelve identical sectors with the original tick lengths and angles."""
     marks = []
-    for j in range(144):
+    for j in range(12):
         length = 10 if j % 12 == 0 else 6 if j % 3 == 0 else 3
         marks.append(
             f'<path d="M300 {29 - length}v{length}" transform="rotate({2.5 * j} 300 300)" stroke-opacity="{0.86 if j % 12 == 0 else 0.36}"/>'
         )
-    return "".join(marks)
+    return (
+        '<defs><g id="dial-sector">' + "".join(marks) + '</g></defs>'
+        + "".join(f'<use href="#dial-sector" transform="rotate({30 * k} 300 300)"/>'
+                  for k in range(12))
+    )
 
 
 # Distant points are decorative. Fixed seed for deterministic rendering.

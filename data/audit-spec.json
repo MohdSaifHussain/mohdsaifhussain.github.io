@@ -31,12 +31,30 @@
       "standard": "Home first-view transfer",
       "target": "≤ 500 KB",
       "key": "transfer"
+    },
+    {
+      "id": "A1.6",
+      "standard": "Largest Contentful Paint (LCP)",
+      "target": "≤ 1.5 s",
+      "key": "lcp"
+    },
+    {
+      "id": "A1.7",
+      "standard": "Cumulative Layout Shift (CLS)",
+      "target": "0.00",
+      "key": "cls"
+    },
+    {
+      "id": "A1.8",
+      "standard": "Interaction to Next Paint (INP)",
+      "target": "≤ 200 ms",
+      "key": "inp"
     }
   ],
   "a2_charter_checks": [
     {
       "id": "A2.1",
-      "check": "CSS motion uses transform and opacity only. Transitions stay within 400ms.",
+      "check": "CSS motion properties, transition limits and reduced-motion controls",
       "key": "motion",
       "conditions": "C-15"
     },
@@ -63,7 +81,7 @@
       "check": "Interaction QA — no hover layer blocks or overlaps another interactive element",
       "key": "interaction_qa",
       "conditions": "handoff §6",
-      "basis": "OBSERVED 2026-08-06 · PREVIOUS DESIGN",
+      "basis": "OBSERVED 2026-08-06 · PREVIOUS DESIGN · CURRENT REVIEW PENDING",
       "basis_note": "A person looked. One slice of this is automated (tools/check_mobile.py), but the claim across every page and state was established by observation, so it is published as an observation with its date rather than as a machine verdict.",
       "evidence_url": "https://github.com/MohdSaifHussain/mohdsaifhussain.github.io/blob/main/docs/INTERACTION-QA.md",
       "evidence_label": "INTERACTION-QA.md"
@@ -79,7 +97,7 @@
       "check": "Complete and coherent with prefers-reduced-motion",
       "key": "reduced_motion",
       "conditions": "C-10",
-      "basis": "GATED + OBSERVED 2026-08-06 · PREVIOUS DESIGN",
+      "basis": "GATED + OBSERVED 2026-08-06 · PREVIOUS DESIGN · CURRENT REVIEW PENDING",
       "basis_note": "The mechanical half is gated: tools/check_animations.py refuses the build (REASON=MOTION_NOT_REDUCED) if any timed transition cannot be switched off under prefers-reduced-motion. Whether the page remains COHERENT with motion off is a human judgement, observed and dated, so this row publishes the observation rather than a machine verdict for the whole claim.",
       "evidence_url": "https://github.com/MohdSaifHussain/mohdsaifhussain.github.io/blob/main/docs/INTERACTION-QA.md",
       "evidence_label": "INTERACTION-QA.md"
@@ -115,7 +133,7 @@
     {
       "id": "A4.5",
       "limitation": "3D rendering depends on WebGL 2",
-      "reason": "If WebGL 2 is unavailable, each page shows a locally hosted WebP still. The poem and final reveal remain available. Rotation and layer controls require 3D support."
+      "reason": "If WebGL 2 is unavailable, each page shows a locally hosted WebP still. Both poems and their reading notes remain available. Rotation and layer controls require 3D support."
     },
     {
       "id": "A4.6",
@@ -130,7 +148,7 @@
     {
       "id": "A4.9",
       "limitation": "Screen-reader verification of the new design is pending on all five pages",
-      "reason": "The previous Home page passed a five-point NVDA review. That review predates this layout, the project viewer and the poem. All five pages still need a screen-reader review alongside the automated accessibility checks."
+      "reason": "The previous Home page passed a five-point NVDA review. That review predates this layout, the project viewer and the poetry reader. All five pages still need a screen-reader review alongside the automated accessibility checks."
     }
   ],
   "_a4_resolved_note": "Limitations that CLOSED. Kept and published rather than deleted: a register showing only what is currently broken teaches nothing about how the posture got here, and silently dropping a declaration is indistinguishable from never having made it. A limit leaves the active list only when it genuinely narrowed, with what closed it recorded.",
@@ -225,18 +243,18 @@
     },
     {
       "id": "A3.7",
-      "animation": "Projects and Home — diagram nodes and edges appear in sequence in the detail viewer",
+      "animation": "Projects and Home — Full map reveals the diagram. Connections highlights incoming and outgoing arrows for one component at a time.",
       "properties": "transform, opacity",
-      "duration": "260ms",
+      "duration": "260–340ms per selection",
       "duration_type": "ms",
       "keyframes": [],
       "answers": "WHAT JUST HAPPENED"
     },
     {
       "id": "A3.8",
-      "animation": "Home introduction, poem lines, project entries and record viewer",
+      "animation": "Home introduction, project entries, detail viewer and Audit stanza reveals",
       "properties": "transform, opacity",
-      "duration": "380–880ms",
+      "duration": "300–400ms",
       "duration_type": "ms",
       "keyframes": [
         "enter",
@@ -248,9 +266,9 @@
     },
     {
       "id": "A3.9",
-      "animation": "Five WebGL chapters, dial and stars. Drag to rotate or pause. Reduced motion starts with the settled form.",
+      "animation": "Five WebGL sculptures, a dial and stars. On Audit, the MSH plate completes the knot. Reduced motion starts settled.",
       "properties": "3D geometry, lighting, transform",
-      "duration": "3,050–5,200ms then idle until paused",
+      "duration": "3.05–5.2 s assembly · Audit return 4.2 s · dial 160 s · stars 8 s · idle until paused",
       "duration_type": "ms",
       "keyframes": [
         "compass",
@@ -259,5 +277,5 @@
       "answers": "WHERE AM I"
     }
   ],
-  "_a3_list_governance": "The five-page Yet I Did release replaces the sliding catalogue with native records and adds the poem and WebGL chapters. See docs/DECISIONS.md. The motion checker compares the declared list to the shipped CSS."
+  "_a3_list_governance": "The five portfolio sculptures share one optional reading view on Audit. See docs/DECISIONS.md for scope and purpose. The motion checker compares the declared list to the shipped CSS."
 }

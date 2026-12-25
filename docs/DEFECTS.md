@@ -16,6 +16,16 @@ cost.
 
 ---
 
+## v2.0 review · 25 December 2026
+
+| # | Defect | Found by | Severity | Disposition |
+|---|---|---|---|---|
+| D-68 | The five-page 3D redesign was served at 6363405 while the Audit results described the previous design. The release verifier checked for three words and accepted an older report. | Owner review and comparison of the deployed build with the recorded gate revision 83fa3f4 | Material | Show the gate revision beside the date. Require a complete measurement and unchanged release inputs since that revision. Refresh after deployment, then verify the bot's rebuild before tagging. |
+| D-69 | A1 gave all recorded values a check mark. LCP and CLS were in the generated data and absent from the table. There was no C-30 summary of this register. | Template review against C-01, C-02 and C-30 | Material | Compare the underlying data to each target, distinguish missing INP, render the two omitted fields and count distinct log records. Test both directions, including rounding boundaries. |
+| D-70 | Loading the mobile Home page moved the poem down when script relocated the facts. Slow graphics runs also reported long main-thread stalls. | Live mobile Lighthouse trace and renderer review | Material | Position facts with CSS, reserve controls and bound the number of outstanding frames. Keep slow samples in the measurement record. Performance on the deployed version still needs a fresh measurement. |
+| D-71 | Several article and section elements lacked headings. | Nu HTML Checker on the five deployed URLs | Minor | Use existing labels and role titles as headings. Use plain containers for empty decoration. Preserve the original project and résumé wording. |
+| D-72 | A 46 px Projects arrow occupied a 42 px grid column at tablet widths. | Bounding-box checks at 768 px in all four display modes | Minor | Allocate the full control width and allow the adjacent text column to shrink. Rechecked the viewport ladder. |
+
 ## P3.1
 
 | # | Defect | Found by | Severity | Disposition |

@@ -1,0 +1,125 @@
+[
+  {
+    "id": "shour",
+    "title": "Shour",
+    "urdu": "شعور",
+    "language": "Urdu",
+    "lang": "ur",
+    "dir": "rtl",
+    "audience": "(For non-Urdu readers)",
+    "introduction": "At its core, this poem is the voice of an unrecognized artist—a poet, singer, or creator—whose talent is dismissed or mocked by people who cannot see its value. The poem moves through a four-stage emotional journey: Complaint, Suffering, Rebellion, and Acceptance.",
+    "stages": [
+      {
+        "heading": "STAGE 1: COMPLAINT (Shikwah / Gila)",
+        "note": "Opening with the sting of being laughed at, and exposing the onlookers' blindness.",
+        "excerpt": "\"Hanste woh mere shuoor par,\nHanste hain woh,\nMere jazba-e-jehd-o-amal par.\n\nBehosh, ghaafil woh.\"",
+        "explanation": "The artist begins by confronting the world's ridicule head-on. They laugh at his mind and his dedication. Yet, instead of shrinking, the artist diagnoses the problem: those who mock him are the ones who are unaware and heedless. They don't laugh because he lacks talent; they laugh because they are blind to it.",
+        "words": [
+          "Hanste — Laughing / mocking",
+          "Shuoor — Awareness, consciousness, intellect, or sensibility",
+          "Jazba-e-jehd-o-amal — Passion for struggle and action (hard work and dedication)",
+          "Behosh — Unconscious, oblivious (used here with a touch of irony against those who think they are wide awake)",
+          "Ghaafil — Heedless, unaware, negligent"
+        ]
+      },
+      {
+        "heading": "STAGE 2: SUFFERING (Dukh / Dard)",
+        "note": "The quiet loneliness and emotional toll of carrying a gift no one recognizes.",
+        "excerpt": "\"Hazeen main,\nGhazal saraai, shauq-o-zauq mera.\n\nQalb-e-zaar liye phirta main anjuman, anjuman.\nShuoor-o-suroor yeh mera.\"",
+        "explanation": "Here, the mask drops and the hurt shows. Carrying a bruised heart from one gathering to the next—surrounded by people who miss the point—is exhausting and isolating. Yet even in his sorrow, the artist cannot separate himself from his craft. His awareness (shuoor) is what hurts him, and it is also the very thing that brings him quiet ecstasy (suroor).",
+        "words": [
+          "Hazeen — Sad, sorrowful, melancholic",
+          "Ghazal saraai — Singing or reciting ghazals (used as a metaphor for any artistic expression)",
+          "Shauq-o-zauq — Passion, fondness, and refined taste",
+          "Qalb-e-zaar — A wounded, weeping, or grieving heart",
+          "Anjuman, anjuman — From gathering to gathering / assembly to assembly",
+          "Suroor — Quiet ecstasy, inner joy, intoxication of the soul"
+        ]
+      },
+      {
+        "heading": "STAGE 3: REBELLION (Baghaawat / Khuddaari)",
+        "note": "Not loud anger, but quiet, unshakeable self-possession and a sharp moral rebuke.",
+        "excerpt": "\"Mukammal-o-kaamil main.\n\nHaaji woh,\nHanste meri hasti par.\"",
+        "explanation": "The artist's rebellion is dignified. Right after calling them oblivious, he declares himself whole and complete—refusing to be diminished by their laughter. Then comes a classic Urdu poetic sting: calling his critics \"Haaji\" (outwardly pious pilgrims). It highlights the irony of people who wear the badge of righteousness on the outside while mocking someone's very existence on the inside.",
+        "words": [
+          "Mukammal-o-kaamil — Complete, whole, and perfected in oneself",
+          "Haaji — Pilgrim (one who has performed Hajj; used here satirically for the outwardly pious/self-righteous)",
+          "Hasti — Existence, being, identity"
+        ]
+      },
+      {
+        "heading": "STAGE 4: ACCEPTANCE (Qubooliyat / Tasleem)",
+        "note": "Letting go of the need for validation and claiming the art purely for oneself.",
+        "excerpt": "\"Hai, bas, yeh aqeedah mera,\nKhuda se na koi shikwah mera.\n\nHanste woh mere shuoor par,\nMukammal-o-kaamil main.\n\nYeh fan,\nHai shauq-o-zauq mera.\"",
+        "explanation": "This is where the poem earns its peace. The speaker moves from having a complaint against people to having no complaint against God at all. He returns to the opening line—they still laugh, and he is still whole—showing that the world hasn't changed, only his peace with it has. The poem closes by claiming the art not for applause, not for critics, but simply as his own joy and devotion.",
+        "words": [
+          "Aqeedah — Belief, creed, core conviction",
+          "Shikwah — Complaint, grievance",
+          "Fan — Art, craft, skill"
+        ]
+      }
+    ],
+    "summary": "This poem is a quiet manifesto for anyone who creates something real in a room that refuses to understand it. Beginning with the sting of mockery, it moves honestly through the loneliness of carrying a wounded heart from gathering to gathering, pushes back with dignified self-worth against self-righteous critics, and finally lands in peace—no grievance with God, no need for approval, just the unwavering conviction that the art itself is enough.",
+    "stanzas": [
+      "ہنستے وہ میرے شعور پر،\nہنستے ہیں وہ،\nمیرے جذبۂ جہد و عمل پر۔",
+      "بہوش، غافل وہ۔",
+      "مکمل و کامل مَیں۔",
+      "حزیں مَیں،\nغزل سرائی، شوق و ذوق میرا۔",
+      "حاجی وہ،\nہنستے میری ہستی پر۔",
+      "قلبِ زار لئے پھرتا مَیں انجمن، انجمن۔\nشعور و سرور یہ میرا۔",
+      "ہے، بس، یہ عقیدہ میرا،\nخدا سے نہ کوئی شکوہ میرا۔",
+      "ہنستے وہ میرے شعور پر،\nمکمل و کامل مَیں۔",
+      "یہ فن،\nہے شوق و ذوق میرا۔"
+    ],
+    "byline": "— Mohd Saif Hussain",
+    "rights": "© 2026 Mohd Saif Hussain. All Rights Reserved."
+  },
+  {
+    "id": "stranger-danger",
+    "title": "Stranger Danger",
+    "urdu": "",
+    "language": "English",
+    "lang": "en",
+    "dir": "ltr",
+    "audience": "",
+    "introduction": "At its core, \"Stranger Danger\" is a lighthearted, self-aware meet-cute told in real time. Instead of a literal warning, the \"danger\" is simply how quickly someone can disarm you with a smile. The poem moves through four playful stages: The Spark, The Short-Circuit, The Banter, and The Landing.",
+    "stages": [
+      {
+        "heading": "STAGE 1: THE SPARK",
+        "note": "A fleeting, effortless moment of mutual attention.",
+        "excerpt": "\"Our eyes met as we walked by,\nI smiled as she said, 'Hi.'\"",
+        "explanation": "Everything begins simply—two strangers crossing paths, a quick glance, a smile, and a casual greeting. The calm, easy rhythm sets up the contrast for how quickly the speaker loses his composure in the very next line."
+      },
+      {
+        "heading": "STAGE 2: THE SHORT-CIRCUIT",
+        "note": "Instant nervousness colliding with over-the-top honesty.",
+        "excerpt": "\"My lips trembled, my throat fumbled, and\nI squeak, 'Hi.'\n\nShe laughed and asked, 'Why?'\n'Your beauty's so cosmic,\nMy vocal cords fried.'\"",
+        "explanation": "All smoothness evaporates. The speaker manages only a squeaked echo of her greeting, and when she calls him out on it, he leans into the moment with exaggerated, cosmic charm. The humor comes from admitting just how completely thrown off he is."
+      },
+      {
+        "heading": "STAGE 3: THE BANTER",
+        "note": "Playful pushback and a quick-witted comeback.",
+        "excerpt": "\"She laughed it off, calling me a cheesy swine,\nWe walked a while, and she asked my sign.\n\nI said, 'The moment we locked eyes.'\"",
+        "explanation": "Rather than letting the poem turn overly sentimental, her teasing (\"cheesy swine\") keeps the tone grounded and breezy. When she asks for his zodiac sign, he flips the word \"sign\" into a romantic punchline—making the whole exchange feel effortless and alive."
+      },
+      {
+        "heading": "STAGE 4: THE LANDING",
+        "note": "The nerves fade into a quiet, daydreaming close.",
+        "excerpt": "\"She giggled and asked, 'Where do I have to be?'\n\n'In your arms, carefree.\nForever to be.'\"",
+        "explanation": "The rhythm softens as the rhyme shifts from sharp \"-y/-ie\" sounds to a gentle \"-ee.\" After all the stammering and jokes, the poem lands on something disarmingly sincere: a simple wish to stay right there in the moment."
+      }
+    ],
+    "summary": "\"Stranger Danger\" flips a classic warning into a charming portrait of instant infatuation. Moving from a passing glance to nervous stammering, self-aware teasing, and a tender closing line, it captures the exact mix of awkwardness, humor, and hope that makes a sudden spark feel unforgettable.",
+    "stanzas": [
+      "Our eyes met as we walked by,\nI smiled as she said, \"Hi.\"",
+      "My lips trembled, my throat fumbled, and\nI squeak, \"Hi.\"",
+      "She laughed and asked, \"Why?\"\n\"Your beauty's so cosmic,\nMy vocal cords fried.\"",
+      "She laughed it off, calling me a cheesy swine,\nWe walked a while, and she asked my sign.",
+      "I said, \"The moment we locked eyes.\"",
+      "She giggled and asked, \"Where do I have to be?\"",
+      "\"In your arms, carefree.\nForever to be.\""
+    ],
+    "byline": "— Mohd Saif Hussain",
+    "rights": "© 2026 Mohd Saif Hussain. All Rights Reserved."
+  }
+]

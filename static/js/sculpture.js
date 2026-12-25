@@ -1,19 +1,15 @@
-/* Parametric kinetic sculptures. All coordinates, surfaces and lighting are generated locally. */
+/* Parametric kinetic sculptures. A single renderer serves worker and window. */
 (() => {
   "use strict";
-  const $ = (s) => document.querySelector(s);
-  const stage = $(".studio"),
-    surface = $("#sculpture");
-  const motion = matchMedia("(prefers-reduced-motion: reduce)");
-  if (!window.IntersectionObserver || !window.ResizeObserver) return;
-  try {
+  const L = [4.3, 4.7, 5.2, 4.7, 3.05];
+  function renderer(surface, chapter, cssWidth) {
     const gl = surface.getContext("webgl2", {
       alpha: true,
       antialias: true,
       powerPreference: "low-power",
       preserveDrawingBuffer: false,
     });
-    if (!gl) return;
+    if (!gl) throw Error("WebGL 2 unavailable");
     const { sin, cos, PI, pow, hypot, abs, min, max, sqrt } = Math,
       tau = 2 * PI;
     const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -339,12 +335,10 @@
       "spread",
     ])
       parameters[key] = gl.getUniformLocation(metal, key);
-    const meshes = [];
     function build(index) {
-      if (meshes[index]) return meshes[index];
       const form = forms[index],
         { path, shape, count } = form,
-        K = 48;
+        K = cssWidth < 420 ? 24 : 40;
       // Arc-length parameterisation keeps the machined gaps even through bends.
       const dist = [0],
         samples = 1800;
@@ -367,8 +361,6 @@
         const Y = add(mul(r, -sin(theta)), mul(b, cos(theta)));
         frames.push({ c, T, X, Y, w, h, power });
       }
-      const vertices = [],
-        triangles = [];
       // A separate bevel and two dark inset faces on every gold lamella.
       const sections = [
         [0.001, -0.31, -1, 0, 0.05],
@@ -380,52 +372,70 @@
         [0.94, 0.31, 1, 0.05, 0.1],
         [0.001, 0.31, 1, 0, 0.05],
       ];
-      frames.forEach(({ c, T, X, Y, w, h, power }, j) => {
-        const first = vertices.length / 14;
+      // All plates on a form use the same exponent. Sample the rim once.
+      const power = frames[0].power;
+      const rim = Array.from({ length: K }, (_, k) => {
+        const q = (tau * k) / K;
+        const x = cos(q), y = sin(q);
+        const s = pow(pow(abs(x), power) + pow(abs(y), power), -1 / power);
+        return [x, y, s, x * pow(abs(x), power - 2), y * pow(abs(y), power - 2)];
+      });
+      // Write directly into the upload buffers. The rosette has 14 absent plates.
+      const plates = count - (index === 3 ? 14 : 0);
+      const vertices = new Float32Array(plates * K * sections.length * 14);
+      // Largest mesh is 190 × 40 × 8 = 60,800 vertices.
+      if (vertices.length / 14 > 65535) throw Error("Mesh exceeds 16-bit index range");
+      const triangles = new Uint16Array(plates * K * (sections.length - 1) * 6);
+      let vertex = 0, element = 0;
+      frames.forEach(({ c, T, X, Y, w, h }, j) => {
+        if (index === 3 && j >= 13 && j < 27) return;
+        const first = vertex / 14;
         for (let k = 0; k < K; k++) {
-          const q = (tau * k) / K;
-          const x = cos(q),
-            y = sin(q);
-          const s = pow(pow(abs(x), power) + pow(abs(y), power), -1 / power);
+          const [x, y, s, nx, ny] = rim[k];
           const delta = add(mul(X, w * x * s), mul(Y, h * y * s));
-          const N = unit(
-            add(mul(X, (x * pow(abs(x), power - 2)) / w), mul(Y, (y * pow(abs(y), power - 2)) / h)),
-          );
+          const N = unit(add(mul(X, nx / w), mul(Y, ny / h)));
           const point = add(c, delta);
           let occ = 0;
           for (let l = 0; l < count; l += 4) {
             if (abs(j - l) * step < 1.45 || (count - abs(j - l)) * step < 1.45) continue;
-            const v = sub(frames[l].c, point),
-              ds = dot(v, v);
-            if (ds < 6)
-              occ = max(occ, max(0, dot(v, N) / sqrt(max(0.001, ds))) * min(0.86, 0.68 / (ds + 0.22)));
+            const other = frames[l].c;
+            const a = other[0] - point[0], b = other[1] - point[1], z = other[2] - point[2];
+            const ds = a * a + b * b + z * z;
+            if (ds < 6) {
+              const facing = (a * N[0] + b * N[1] + z * N[2]) / sqrt(max(0.001, ds));
+              occ = max(occ, max(0, facing) * min(0.86, 0.68 / (ds + 0.22)));
+            }
           }
           for (const [radius, depth, along, outward, tint] of sections) {
-            const p = add(mul(delta, radius), mul(T, step * depth * (index === 0 && j === 43 ? 1.5 : 1)));
-            const normal = add(mul(N, outward), mul(T, along));
-            vertices.push(
-              ...c,
-              ...p,
-              ...normal,
-              tint,
-              (1 - occ) * (0.32 + 0.68 * radius),
-              j / count,
-              x * s * radius,
-              y * s * radius,
-            );
+            const offset = step * depth * (index === 0 && j === 43 ? 1.5 : 1);
+            for (let axis = 0; axis < 3; axis++) {
+              vertices[vertex + axis] = c[axis];
+              vertices[vertex + 3 + axis] = delta[axis] * radius + T[axis] * offset;
+              vertices[vertex + 6 + axis] = N[axis] * outward + T[axis] * along;
+            }
+            vertices[vertex + 9] = tint;
+            vertices[vertex + 10] = (1 - occ) * (0.32 + 0.68 * radius);
+            vertices[vertex + 11] = j / count;
+            vertices[vertex + 12] = x * s * radius;
+            vertices[vertex + 13] = y * s * radius;
+            vertex += 14;
           }
-          if (index === 3 && j >= 13 && j < 27) continue;
           const A = first + k * sections.length,
             B = first + ((k + 1) % K) * sections.length;
           for (let h = 0; h < sections.length - 1; h++) {
-            triangles.push(A + h, B + h, A + h + 1, B + h, B + h + 1, A + h + 1);
+            triangles[element++] = A + h;
+            triangles[element++] = B + h;
+            triangles[element++] = A + h + 1;
+            triangles[element++] = B + h;
+            triangles[element++] = B + h + 1;
+            triangles[element++] = A + h + 1;
           }
         }
       });
       const vao = gl.createVertexArray();
       gl.bindVertexArray(vao);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+      gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
       for (let v = 0; v < 4; v++) {
         gl.enableVertexAttribArray(v);
         gl.vertexAttribPointer(v, 3, gl.FLOAT, false, 56, v * 12);
@@ -433,74 +443,26 @@
       gl.enableVertexAttribArray(4);
       gl.vertexAttribPointer(4, 2, gl.FLOAT, false, 56, 48);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint32Array(triangles), gl.STATIC_DRAW);
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, triangles, gl.STATIC_DRAW);
       gl.bindVertexArray(null);
-      return (meshes[index] = { vao, elements: triangles.length });
+      return { vao, elements: triangles.length };
     }
 
-    const pages = ["home", "projects", "experience", "certifications", "audit"];
-    const labels = [
-      "Scattered silver plates find their places in a continuous gold knot.",
-      "Seven groups of plates slot together to make a twisted loop.",
-      "Light travels along a folded ribbon, illuminating six points for six roles.",
-      "A gold rosette unfolds, leaving an open space for a future credential.",
-      "The knot opens for review. A gold plate with the initials MSH hangs free.",
-    ];
-    const body = document.body,
-      play = $("#play"),
-      split = $("#split"),
-      reset = $("#reset");
-    const restore = $("#restore"),
-      key = $("#engraving"),
-      hint = $(".guidance");
-    const originalHint = Array.from(hint.childNodes);
-    let light = getComputedStyle(document.documentElement).colorScheme === "light";
-    const L = [4.3, 4.7, 5.2, 4.7, 3.05];
-    let chapter = 0,
-      frame = 0,
-      clock = 0,
-      visible = true,
-      last = 0,
-      userPaused = false,
-      playing = !motion.matches;
-    let returning = false,
-      closing = 0,
-      waiting = false,
-      expanded = false,
-      amount = 0;
-    let dx = 0,
-      dy = 0,
-      drag = null,
-      spinX = 0,
-      spinY = 0;
     const ease = (t, a, b) => {
       const f = min(1, max(0, (t - a) / (b - a)));
       return f * f * (3 - 2 * f);
     };
     const uni = (name, v) => gl.uniform1f(parameters[name], v);
-    function refresh() {
-      const info = returning
-        ? "The MSH plate slides back into place. The last two lines appear."
-        : labels[chapter];
-      body.classList.toggle("waiting", waiting);
-      body.classList.toggle("returned", returning);
-      stage.querySelector(".formname").textContent = info;
-      surface.setAttribute("aria-label", info + " Drag or use the arrow keys to turn the sculpture.");
-      key.hidden = !waiting || abs(spinX) + abs(spinY) > 0.02;
-      if (waiting) hint.textContent = "Select MSH";
-      else hint.replaceChildren(...originalHint);
-      play.setAttribute("aria-label", playing ? "Pause animation" : "Play animation");
-      play.title = play.getAttribute("aria-label");
-      play.classList.toggle("paused", !playing || waiting);
-      split.title = expanded ? "Reassemble sculpture" : "Separate layers";
-      split.setAttribute("aria-label", split.title);
-      split.setAttribute("aria-pressed", String(expanded));
-    }
-    function render() {
-      const model = chapter === 4 ? 0 : chapter;
-      const mesh = build(model),
-        shape = forms[model],
-        angles = shape.angles;
+    const model = chapter === 4 ? 0 : chapter;
+    const mesh = build(model);
+    const shape = forms[model], angles = shape.angles;
+    let pending = null;
+    return function render({ sizePx, clock, closing, returning, amount, spinX, spinY, light }) {
+      if (pending) {
+        if (gl.clientWaitSync(pending, 0, 0) === gl.TIMEOUT_EXPIRED) return false;
+        gl.deleteSync(pending);
+      }
+      if (surface.width !== sizePx) surface.width = surface.height = sizePx;
       const t = clock,
         progress = min(1, t / L[chapter]);
       const value = chapter === 1 ? progress : ease(progress, 0, 1);
@@ -533,19 +495,173 @@
       uni("scale", size);
       uni("lightBg", light ? 1 : 0);
       gl.bindVertexArray(mesh.vao);
-      gl.drawElements(gl.TRIANGLES, mesh.elements, gl.UNSIGNED_INT, 0);
+      gl.drawElements(gl.TRIANGLES, mesh.elements, gl.UNSIGNED_SHORT, 0);
       gl.bindVertexArray(null);
+      pending = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      return true;
+    };
+  }
+
+  // A busy GPU must never block the event loop or drop the last paused frame.
+  function submit(draw, state, done) {
+    function attempt() {
+      if (draw(state)) done();
+      else if (self.requestAnimationFrame) self.requestAnimationFrame(attempt);
+      else setTimeout(attempt, 16);
     }
+    attempt();
+  }
+
+  if (typeof document === "undefined") {
+    let draw;
+    self.onmessage = ({ data }) => {
+      if (data.canvas) {
+        try {
+          data.canvas.addEventListener("webglcontextlost", () => self.postMessage("lost"));
+          draw = renderer(data.canvas, data.chapter, data.width);
+          self.postMessage("ready");
+        } catch {
+          self.postMessage("fallback");
+        }
+      } else {
+        submit(draw, data, () => self.postMessage("drawn"));
+      }
+    };
+    return;
+  }
+
+  const $ = (s) => document.querySelector(s);
+  const stage = $(".studio"), original = $("#sculpture");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const { abs, min, max } = Math;
+  if (!stage || !original || !window.IntersectionObserver || !window.ResizeObserver) return;
+  const chapterIndex = ["home", "projects", "experience", "certifications", "audit"].indexOf(document.body.dataset.page);
+  let width;
+  const source = document.currentScript.src;
+
+  // Leave the poster and original canvas untouched until worker WebGL succeeds.
+  // Browsers without worker WebGL use the same mesh and shaders on the page.
+  function local() {
+    let draw;
+    try {
+      draw = renderer(original, chapterIndex, width);
+    } catch {
+      return;
+    }
+    const ui = controls(original, (state) => submit(draw, state, ui.presented));
+    original.addEventListener("webglcontextlost", ui.lost);
+  }
+  function start() {
+    width = stage.querySelector(".orbit").clientWidth;
+    if (!window.Worker || !original.transferControlToOffscreen) return local();
+    let worker, ui;
+    function fallback() {
+      worker?.terminate();
+      if (ui) ui.lost();
+      else local();
+    }
+    try {
+      const canvas = original.cloneNode(false);
+      const offscreen = canvas.transferControlToOffscreen();
+      worker = new Worker(source, { name: "sculpture" });
+      worker.onerror = fallback;
+      worker.onmessage = ({ data }) => {
+        if (data === "ready") {
+          original.replaceWith(canvas);
+          ui = controls(canvas, (state) => worker.postMessage(state));
+        } else if (data === "drawn") ui.presented();
+        else fallback();
+      };
+      worker.postMessage({ canvas: offscreen, chapter: chapterIndex, width }, [offscreen]);
+    } catch {
+      fallback();
+    }
+  }
+  // Give the browser a chance to lay out the introduction and the poster
+  // before sizing a WebGL buffer. Avoid a synchronous layout during parsing.
+  requestAnimationFrame(() => setTimeout(start, 0));
+
+  function controls(surface, send) {
+    const labels = [
+      "Scattered silver plates find their places in a continuous gold knot.",
+      "Seven groups of plates slot together to make a twisted loop.",
+      "Light travels along a folded ribbon, illuminating six points for six roles.",
+      "A gold rosette unfolds, leaving an open space for a future credential.",
+      "The knot opens for review. A gold plate with the initials MSH hangs free.",
+    ];
+    const body = document.body,
+      play = $("#play"),
+      split = $("#split"),
+      reset = $("#reset");
+    const key = $("#engraving"),
+      hint = $(".guidance");
+    const originalHint = Array.from(hint.childNodes);
+    let light = getComputedStyle(document.documentElement).colorScheme === "light";
+    let chapter = 0,
+      frame = 0,
+      clock = 0,
+      visible = true,
+      last = 0,
+      userPaused = false,
+      playing = !motion.matches;
+    let returning = false,
+      closing = 0,
+      waiting = false,
+      expanded = false,
+      amount = 0;
+    let dx = 0,
+      dy = 0,
+      drag = null,
+      spinX = 0,
+      spinY = 0;
+    function refresh() {
+      const info = returning
+        ? "The gold MSH plate is back in place."
+        : labels[chapter];
+      body.classList.toggle("waiting", waiting);
+      body.classList.toggle("returned", returning);
+      stage.querySelector(".formname").textContent = info;
+      surface.setAttribute("aria-label", info + " Drag or use the arrow keys to turn the sculpture.");
+      if (key) key.hidden = !waiting || abs(spinX) + abs(spinY) > 0.02;
+      if (waiting) hint.textContent = "Select MSH";
+      else hint.replaceChildren(...originalHint);
+      play.setAttribute("aria-label", playing ? "Pause animation" : "Play animation");
+      play.title = play.getAttribute("aria-label");
+      play.classList.toggle("paused", !playing || waiting);
+      split.title = expanded ? "Reassemble sculpture" : "Separate layers";
+      split.setAttribute("aria-label", split.title);
+      split.setAttribute("aria-pressed", String(expanded));
+    }
+    const orbit = stage.querySelector(".orbit");
+    let sizePx, busy = false, dirty = false, stopped = false;
     function schedule() {
-      if (!frame && visible && !document.hidden && !gl.isContextLost()) frame = requestAnimationFrame(tick);
+      dirty = true;
+      if (!busy && !frame && visible && !document.hidden && !stopped)
+        frame = requestAnimationFrame(tick);
+    }
+    // An acknowledgement frees exactly one frame. Input and resizes during a
+    // draw coalesce into the latest state instead of building up a queue.
+    function presented() {
+      busy = false;
+      if (stopped) return;
+      if (!stage.classList.contains("ready")) stage.classList.add("ready");
+      if (dirty) schedule();
+    }
+    function lost() {
+      stopped = true;
+      cancelAnimationFrame(frame);
+      stage.classList.remove("ready");
+      if (key) key.hidden = true;
+      document.dispatchEvent(new Event("still-art"));
     }
     function tick(now) {
       frame = 0;
-      if (!visible || document.hidden) {
+      if (!visible || document.hidden || !sizePx || stopped) {
         last = 0;
         return;
       }
-      const dt = last ? min(0.08, (now - last) / 1000) : 0.016;
+      dirty = false;
+      const dt = last ? min(0.25, (now - last) / 1000) : 0.016;
       last = now;
       if (playing && !drag && !waiting) {
         if (returning) closing += dt;
@@ -564,16 +680,15 @@
       }
       amount += (Number(expanded) - amount) * (motion.matches ? 1 : 1 - Math.exp(-7 * dt));
       if (abs(Number(expanded) - amount) < 0.001) amount = Number(expanded);
-      render();
+      busy = true;
+      send({ sizePx, clock, closing, returning, amount, spinX, spinY, light });
       if ((playing && !waiting && !drag) || abs(dx) + abs(dy) > 0.004 || amount !== Number(expanded))
         schedule();
       else last = 0;
     }
     function resize() {
-      const w = Math.round(min(1280, surface.clientWidth * max(1.4, min(2, window.devicePixelRatio || 1))));
-      if (w > 0 && surface.width !== w) {
-        surface.width = surface.height = w;
-      }
+      const ratio = max(1.25, min(1.75, window.devicePixelRatio || 1));
+      sizePx = Math.round(min(1280, orbit.clientWidth * ratio));
       schedule();
     }
     function begin(i, replay = false) {
@@ -586,14 +701,6 @@
       drag = null;
       refresh();
       resize();
-      render();
-      schedule();
-      if (!motion.matches)
-        for (const p of document.querySelectorAll(".stanza:not([hidden]) .lines p:not(.ending)")) {
-          p.getAnimations().forEach((a) => {
-            a.currentTime = 0;
-          });
-        }
     }
     function returnPiece() {
       if (chapter !== 4 || returning) return;
@@ -606,11 +713,9 @@
       last = 0;
       refresh();
       schedule();
-      if (body.classList.contains("reading"))
-        $(".stanza[data-view=audit] .verse-next").focus({ preventScroll: true });
-      else reset.focus({ preventScroll: true });
     }
-    if (restore) key.onclick = restore.onclick = returnPiece;
+    document.addEventListener("return-plate", returnPiece);
+    document.addEventListener("reset-art", () => begin(chapter));
     split.onclick = () => {
       expanded = !expanded;
       refresh();
@@ -655,7 +760,7 @@
         dy = max(-3, min(3, b / dt));
       }
       if (waiting) {
-        key.hidden = true;
+        if (key) key.hidden = true;
         hint.textContent = "Drag to inspect";
       }
       drag.x = e.clientX;
@@ -678,12 +783,12 @@
       if (e.key === "ArrowUp") spinX -= 0.18;
       if (e.key === "ArrowDown") spinX += 0.18;
       if (waiting) {
-        key.hidden = true;
+        if (key) key.hidden = true;
         hint.textContent = "Drag to inspect";
       }
       schedule();
     };
-    new ResizeObserver(resize).observe(surface);
+    new ResizeObserver(resize).observe(orbit);
     // Give mobile readers a chance to see the assembly after the introduction.
     new IntersectionObserver(
       ([entry]) => {
@@ -702,19 +807,10 @@
       light = getComputedStyle(document.documentElement).colorScheme === "light";
       schedule();
     });
-    document.addEventListener("page-art", (e) => begin(pages.indexOf(e.detail)));
-    surface.addEventListener("webglcontextlost", (e) => {
-      e.preventDefault();
-      visible = false;
-      stage.classList.remove("ready");
-      key.hidden = true;
-      document.dispatchEvent(new Event("still-art"));
-    });
 
-    stage.classList.add("ready");
-    begin(pages.indexOf(body.dataset.page));
-  } catch (error) {
-    stage.classList.remove("ready");
-    console.warn("3D unavailable, using chapter artwork.", error);
+    const completed = body.classList.contains("returned");
+    begin(chapterIndex);
+    if (completed) returnPiece();
+    return { presented, lost };
   }
 })();

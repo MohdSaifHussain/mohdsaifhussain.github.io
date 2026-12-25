@@ -22,7 +22,10 @@
         "container": "https://ghcr.io/mohdsaifhussain/delivery-engine"
       },
       "diagram": "delivery-engine",
-      "diagram_source": "README.md:57-82 (The architecture, mermaid flowchart TD) at origin/main 4d40293; node labels are the flowchart's, shortened only by dropping list items that would not fit a node"
+      "diagram_source": "README · Planner, executor and package · 4d40293",
+      "diagram_refs": [
+        {"label": "README", "path": "4d402932194a26e37f46f63dc9164bdf145dc2ee/README.md#L55-L127"}
+      ]
     },
     {
       "id": "delivery-engine-fde",
@@ -115,7 +118,11 @@
         "examples": "https://github.com/MohdSaifHussain/ts-sentry/tree/main/examples"
       },
       "diagram": "ts-sentry",
-      "diagram_source": "README.md:29-47 (mermaid flowchart LR) at origin/main 977d520; node and edge labels verbatim"
+      "diagram_source": "README · Mandate and consequence checks · 977d520",
+      "diagram_refs": [
+        {"label": "README", "path": "977d520ce04df92af397efd0a8a67303c82eb6c9/README.md#L25-L50"},
+        {"label": "Session diagrams", "path": "977d520ce04df92af397efd0a8a67303c82eb6c9/docs/diagrams.md"}
+      ]
     },
     {
       "id": "analystkit",
@@ -133,7 +140,10 @@
         "repo": "https://github.com/MohdSaifHussain/analystkit"
       },
       "diagram": "analystkit",
-      "diagram_source": "README.md:185-208 (Security architecture) at origin/main 3a516af; the three stacked defences, the audit boundary and the AI layer, phrases verbatim"
+      "diagram_source": "README · SQL controls and optional narrative · 3a516af",
+      "diagram_refs": [
+        {"label": "README", "path": "3a516af98229611f55a62cf2288c112648a78c5d/README.md#L185-L208"}
+      ]
     },
     {
       "id": "opskit",
@@ -150,7 +160,12 @@
         "repo": "https://github.com/MohdSaifHussain/OpsKit"
       },
       "diagram": "opskit",
-      "diagram_source": "README.md:130-171 (The sequence; The conditional drill-down) at origin/main 959b352; playbook names, the six steps and the worked drill quoted"
+      "diagram_source": "README · Built-in steps and conditional attribution · 959b352",
+      "diagram_refs": [
+        {"label": "README", "path": "959b352174323076260a7d6b09e0875004bf60a7/README.md#L130-L191"},
+        {"label": "Playbooks", "path": "959b352174323076260a7d6b09e0875004bf60a7/opskit4.py#L749-L765"},
+        {"label": "Drill rules", "path": "959b352174323076260a7d6b09e0875004bf60a7/opskit4.py#L585-L614"}
+      ]
     },
     {
       "id": "switchyard",
@@ -172,7 +187,12 @@
         "showcase": "https://github.com/MohdSaifHussain/switchyard/blob/main/docs/showcase/README.md"
       },
       "diagram": "switchyard",
-      "diagram_source": "docs/showcase/README.md:18-43 (mermaid flowchart TB) at origin/main 560c107; node and edge labels verbatim, HTML breaks dropped"
+      "diagram_source": "README · Direct requests, queued jobs, telemetry and GitOps · 560c107",
+      "diagram_refs": [
+        {"label": "README", "path": "560c107bef8646ea8d4dcfe21e6dbe5846a591df/docs/showcase/README.md#L16-L111"},
+        {"label": "Job API", "path": "560c107bef8646ea8d4dcfe21e6dbe5846a591df/src/switchyard/app.py#L922-L999"},
+        {"label": "Worker", "path": "560c107bef8646ea8d4dcfe21e6dbe5846a591df/src/switchyard/worker.py#L471-L545"}
+      ]
     },
     {
       "id": "finding-bridge",
@@ -198,7 +218,10 @@
         "usage": "https://github.com/MohdSaifHussain/finding-bridge/blob/master/docs/USAGE.md"
       },
       "diagram": "finding-bridge",
-      "diagram_source": "README.md:63-99 (Architecture, mermaid flowchart LR) at origin/master 41a33ed; node and edge labels verbatim"
+      "diagram_source": "README · Sealed content, review and four exports · 41a33ed",
+      "diagram_refs": [
+        {"label": "README", "path": "41a33edab67d827f02209c37c3a1e063aeee1f98/README.md#L42-L102"}
+      ]
     },
     {
       "id": "ts-sentry-case-study",

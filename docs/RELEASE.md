@@ -96,3 +96,32 @@ SHA. Treat the push as permanent.
 
 A candidate that fails is not deleted or quietly replaced. It is the honest
 history of the release, and the next candidate is `-rc.2`.
+
+## 8. Applying the protocol to v2.0
+
+The examples above use the original tags. For version 2.0 substitute
+`v2.0.0-rc.1` and `v2.0.0`. The owner reviews the preview before commit or push.
+Use the [SOP pre-release checks](SOP.md#5-pre-release-checklist) including a
+fresh evidence snapshot. Check all five pages, the optional Audit reader,
+no JavaScript, reduced motion, the WebGL fallback and the mobile checks.
+
+After the approved build reaches Pages, compare the served files with the
+build. Dispatch `measure-live.yml` once. Wait for the measurement commit and
+the deployment that it triggers, then fast-forward the local checkout.
+Check the date, the gate revision, all 30 Lighthouse reports, validator,
+axe, contrast and A1 verdicts on Audit. Report missed targets as measured.
+Only CI writes `data/generated/audit.json`. Local diagnostics remain separate.
+
+Cut the annotated candidate on the verified revision. Check out that
+revision and build before verification. The verifier checks that the tag
+resolves to HEAD, that the measured revision is an ancestor and that release
+inputs have not changed since measurement. The report itself is allowed to
+change. A stale report blocks a release. Only a content mismatch on all
+five deliberately altered pages counts as a successful negative control.
+The command exits zero when the expected failure was observed.
+
+Follow sections 4–7 for both tags. After the final tag passes, publish the
+stable [GitHub Release](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+from that existing tag. Include changes since v1.1.0, the measured record,
+open limitations and the comparison link. Check the public release, final
+tag, Pages deployment and local branch against the same revision.

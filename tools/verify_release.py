@@ -21,6 +21,7 @@ import json
 import pathlib
 import re
 import sys
+import subprocess
 import urllib.error
 import urllib.request
 
@@ -28,6 +29,9 @@ sys.stdout.reconfigure(encoding="utf-8")     # defect D-13
 sys.stderr.reconfigure(encoding="utf-8")
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from tools.audit_evidence import release_problems  # noqa: E402
+
 SITE = ROOT / "_site"
 BASE = "https://mohdsaifhussain.github.io"
 PAGES = ["/", "/projects/", "/experience/", "/certifications/", "/audit/"]
@@ -117,6 +121,11 @@ def verify(alter: bool) -> int:
         if needle not in audit:
             problems.append((reason, f"/audit lacks '{needle}'"))
 
+    # D-68. A report from an earlier design can satisfy every text check.
+    report = ROOT / "data/generated/audit.json"
+    doc = json.loads(report.read_text(encoding="utf-8")) if report.exists() else {}
+    problems.extend(release_problems(doc, ROOT, BASE, PAGES))
+
     # 7. Evidence links resolve
     snap = json.loads((ROOT / "data/generated/github.json").read_text(encoding="utf-8"))
     for name, r in sorted(snap["repos"].items()):
@@ -132,6 +141,9 @@ def verify(alter: bool) -> int:
         print("\nRELEASE VERIFICATION FAILED")
         for reason, detail in problems:
             print(f"  REASON={reason}  {detail}")
+        if alter and (len(problems) != len(PAGES) or
+                      any(reason != "CONTENT_MISMATCH" for reason, _ in problems)):
+            return 2  # unrelated failures do not prove that the control worked
         return 1
 
     print("\nRELEASE VERIFICATION OK — served bytes match this commit, HTTPS "
@@ -151,10 +163,23 @@ def main() -> int:
                     help="verify against a deliberately altered build; MUST fail")
     args = ap.parse_args()
 
+    def commit(ref):
+        r = subprocess.run(["git", "rev-parse", "--verify", ref + "^{commit}"],
+                           cwd=ROOT, text=True, capture_output=True)
+        return r.stdout.strip() if r.returncode == 0 else None
+
+    tag_sha = commit("refs/tags/" + args.tag)
+    if not tag_sha or tag_sha != commit("HEAD"):
+        print("REASON=TAG_MISMATCH  check out the specified release tag before verifying")
+        return 1
+
     if args.negative_control:
         print("NEGATIVE CONTROL — this run MUST report failure.\n"
               "If it passes, the positive verification proved nothing.\n")
         rc = verify(alter=True)
+        if rc == 2:
+            print("NEGATIVE CONTROL INCONCLUSIVE — address the other failures first.")
+            return 1
         if rc == 0:
             print("\nNEGATIVE CONTROL DID NOT FAIL — verification is worthless. "
                   "STOP THE RELEASE.")

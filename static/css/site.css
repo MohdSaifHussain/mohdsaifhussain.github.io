@@ -3,6 +3,7 @@
   src: url('/assets/fonts/InstrumentSerif-Regular.woff2') format('woff2');
   font-weight: 400; font-style: normal; font-display: swap;
 }
+
 @font-face {
   font-family: 'Instrument Serif';
   src: url('/assets/fonts/InstrumentSerif-Italic.woff2') format('woff2');
@@ -213,13 +214,13 @@ figure,.card-foot{padding-top:24px;margin-top:33px;border-top:1px solid var(--ha
   @keyframes compass{to{transform:rotate(360deg)}}
   @keyframes drift{to{transform:translate(-1%,1.5%)}}
   @keyframes dialog-in{from{transform:translateY(35px) scale(.982);opacity:.35}to{transform:none;opacity:1}}
-  h1 span,h1 em{animation:letter .88s var(--ease) backwards}
+  h1 span,h1 em{animation:letter .4s var(--ease) backwards}
   h1 em{animation-delay:.07s}
-  .role,.actions{animation:enter .8s .17s var(--ease) backwards}
+  .role,.actions{animation:enter .38s .1s var(--ease) backwards}
   .actions{animation-delay:.23s}
-  .studio.ready .dial g{animation:compass 160s linear infinite;transform-origin:center}
+  .studio.ready .dial>g{animation:compass 160s linear infinite;transform-origin:center}
   .studio.ready .stars{animation:drift 8s ease-in-out infinite alternate}
-  .studio:has(.paused) .stars,.studio:has(.paused) .dial g{animation-play-state:paused}
+  .studio:has(.paused) .stars,.studio:has(.paused) .dial>g{animation-play-state:paused}
   dialog[open]{animation:dialog-in .38s var(--ease)}
   dialog[open]::backdrop{animation:enter .3s var(--ease)}
 @media(max-width:1120px){
@@ -471,7 +472,14 @@ body:not([data-page=home]) main{padding-bottom:62px}
 .tile-name{font:400 clamp(32px,3vw,50px)/1.16 var(--display);color:var(--body)}
 .tile-foot{border-top:1px solid var(--hair);padding-top:17px}
 .tile-foot .mono-link{color:var(--dim)}
+footer .colophon{flex-basis:100%;font-size:14px;line-height:1.6;color:var(--dim)}
 /* Published audit record */
+.build-note{border-top:1px solid var(--hair);margin-top:48px;padding-top:36px}
+.build-note h2{font:400 clamp(32px,4vw,60px)/1.1 var(--display)}
+.build-note p{max-width:70ch;line-height:1.7;margin-top:16px;color:var(--body)}
+.build-note a{color:var(--accent);display:inline-flex;gap:5px;align-items:center}
+.build-note a:hover{text-decoration:underline}
+.build-note a+a{margin-left:16px}
 .report-date{padding:15px 0;border-block:1px solid var(--hair);line-height:1.65}
 .auditmenu{gap:10px 30px;flex-wrap:wrap;padding-block:17px}
 .auditmenu a{display:flex;align-items:center;gap:10px;padding-block:8px;font-size:15px}
@@ -534,7 +542,7 @@ body:not([data-page=home]) main{padding-bottom:62px}
   .xp-role,.xp-receipts{grid-column:2}
   .xp-close{border-top:1px solid var(--hair);padding-top:20px;margin-top:0}
   .xp-role .display-xs{font-size:38px}
-  .entry{grid-template-columns:28px 58px 1fr 42px;gap:14px 20px}
+  .entry{grid-template-columns:28px 58px minmax(0,1fr) 46px;gap:14px 20px}
   .entry .title{font-size:38px}
   .entry .go{grid-area:1/4}
   .entry .synopsis{grid-area:2 / 3 / 3 / 5}
@@ -567,7 +575,6 @@ body:not([data-page=home]) main{padding-bottom:62px}
   .intro{padding:0}
   #name{font-size:14.1vw;margin:15px 0;line-height:1.08}
   .role{text-wrap:wrap}
-  .intro .recordstrip{width:100%;margin-top:22px}
   .rest{grid-template-columns:1fr}
   .rest article+article{border-top:1px solid var(--hair)}
   .hero .orbit{width:min(82%,375px)}
@@ -703,12 +710,23 @@ body:not([data-page=home]) main{padding-bottom:62px}
   .inside .eyebrow i{width:11px}
   .quick .metric{font-size:14px}
 }
-/* Each verse sits beside the part of the sculpture it describes. */
-body[data-page] .hero {grid-template-columns:minmax(0,56%) minmax(0,44%);grid-template-rows:auto auto;gap:0;align-items:center;padding-block:clamp(30px,3.2vw,56px)}
-body[data-page] .hero .intro{display:block;grid-area:1/1;align-self:end;padding:0 20px 0 0}
-body[data-page] .hero .studio{grid-area:1/2/3/3;align-self:center}
+/* Shared sculpture layout. Space for controls is reserved before WebGL starts. */
+.rest h4{margin:0;font:inherit}
+body[data-page=home] .hero.frame{padding-bottom:0}
+.hero .recordstrip{grid-column:1/-1;margin-top:clamp(30px,3.2vw,56px)}
+@media(max-width:760px){body[data-page=home] .hero.frame{padding-bottom:25px}}
+/* Prevent the site controls moving the rest of the page when script starts. */
+@media(scripting:enabled){
+  .utilities button[hidden]{display:grid!important;visibility:hidden}
+  .tools[hidden]{display:flex!important;visibility:hidden}
+}
+.hero .studio{padding-bottom:53px}
+.hero .studio.ready{padding-bottom:0}
+body[data-page] .hero {grid-template-columns:minmax(0,56%) minmax(0,44%);gap:0;align-items:center;padding-block:clamp(30px,3.2vw,56px)}
+body[data-page] .hero .intro{display:block;grid-area:1/1;align-self:center;padding:0 20px 0 0}
+body[data-page] .hero .studio{grid-area:1/2;align-self:center}
 body[data-page] .hero .orbit{width:min(87%,clamp(370px,53vh,545px))}
-body[data-page]:not([data-page=home]) .hero .orbit {width:min(86%,clamp(310px,30vw,450px))}
+body[data-page]:not([data-page=home]) .hero .orbit {width:min(86%,clamp(295px,26vw,405px))}
 body[data-page] .hero .studio .instrument{display:flex;width:min(100%,454px);gap:6px;margin-top:15px;justify-content:space-between}
 body[data-page] .hero .studio:not(.ready) .instrument{display:none}
 body[data-page] .hero .studio .instrument button{display:grid;height:37px;width:37px;border:1px solid transparent;align-items:center}
@@ -719,101 +737,87 @@ body[data-page] .hero .studio .guidance{display:flex;font-size:10px;letter-spaci
 body[data-page] .hero .inside:has(.when) h1{margin:14px 0}
 .studio .beats{display:flex;align-items:center;gap:0}
 .beats a{display:grid;place-items:center;width:24px;height:38px}
-body:not(.reading) .reader-title{display:none}
 .beats a:before{content:"";height:7px;width:7px;border:1px solid var(--dim);border-radius:50%}
 .beats a:hover:before,.beats a[aria-current]:before{background:var(--accent);border-color:var(--accent)}
 .beats a[aria-current]:before{outline:1px solid var(--accent);outline-offset:3px}
-.poetry{grid-area:2/1;align-self:start;margin-top:25px;width:90%;max-width:620px}
-.verse-header,.folio,.read,.reader-nav,.reader-nav a,.reader-close,#restore{display:flex;align-items:center}
-.verse-header{justify-content:space-between;gap:12px;border-top:1px solid var(--hair);padding:14px 0 10px}
-.folio{color:var(--accent);gap:14px;font-size:11px;letter-spacing:.12em}
-.hairline{background:var(--line);width:28px;height:1px}
-.read,.reader-close{gap:9px;font-size:14px;padding-block:4px;color:var(--body)}
-.read svg,.read:hover,.reader-close:hover{color:var(--accent)}
-.lines{font:400 clamp(25px,1.95vw,32px)/1.17 var(--display);letter-spacing:.005em}
+/* Audit collection. Native fragments keep published work readable without JS. */
+.read,.reader-close,.reader-return,.advance,.folio{display:flex;align-items:center}
+.read,.reader-close,.reader-return{gap:9px;width:fit-content;font-size:15px;min-height:44px;color:var(--body)}
+.read{margin-top:18px;border-block:1px solid var(--hair);padding-block:5px}
+.read em{font:italic 24px var(--display)}
+.read svg,.read:hover,.reader-close:hover,.reader-return:hover,.read em,.reader-return svg{color:var(--accent)}
+.read .glyph{margin-left:12px}
+.reader-view,.reader-byline,.reader-close{display:none}
+body:not(.enhanced) .reader-view:target{display:block;grid-column:1/-1;grid-row:2;padding-top:24px}
+.folio{color:var(--accent);gap:16px;font-size:13px;letter-spacing:.15em;margin:0 0 18px}
+.hairline{background:var(--line);width:80px;height:1px}
+.lines{font:400 clamp(24px,min(2.52vw,3.55vh),36px)/1.16 var(--display);letter-spacing:.002em}
+.lines+.lines{margin-top:.54em}
 .lines p{text-wrap:pretty}
-.lines .coda,.lines .ending:last-child,.stanza[data-view=projects] .lines p:nth-child(2),.stanza[data-view=certifications] .lines p{font-style:italic;color:var(--accent)}
-.lines p:not(.ending) + .ending{margin-top:.64em}
-.lines .ending,.returned #restore,.reader-byline,.reader-close,.chapter-name,.reader-nav{display:none}
-.returned .lines .ending{display:block}
-#restore{padding:8px 16px;border:1px solid var(--accent);border-radius:3px;color:var(--accent);font-size:15px;font-weight:500;gap:18px;margin-top:17px}
-#restore:hover{color:var(--bg);background:var(--accent)}
+.advance{padding:9px 16px;border:1px solid var(--accent);border-radius:3px;color:var(--accent);font-size:15px;font-weight:500;gap:16px;margin-top:18px}
+.advance:hover{color:var(--bg);background:var(--accent)}
+.reader-return{margin-top:16px;border-top:1px solid var(--hair);padding-top:6px}
+.enhanced:not(.complete) .reader-return{display:none}
 #engraving{position:absolute;z-index:4;width:20%;height:18%;top:63%;left:20%;transform:translate(-50%,-50%);border-radius:16%}
 #engraving:hover{outline:1px solid var(--accent);outline-offset:5px}
-body.waiting .studio .dial g,body.waiting .studio .stars{animation-play-state:paused}
-body[data-page=audit].waiting #play{display:none}
+body.waiting .studio .dial>g,body.waiting .studio .stars{animation-play-state:paused}
+/* Keep Replay in place when the plate is waiting for the reader. */
+body[data-page=audit].waiting #play{visibility:hidden}
 body[data-page=audit].waiting .studio .guidance{color:var(--accent)}
 body[data-page=audit].waiting .guidance .glyph{display:none}
-  @keyframes set-line{from{transform:translateY(6px)}to{transform:none;opacity:1}}
-  .lines p{animation:set-line .52s var(--ease) backwards}
-  .lines p:nth-child(2){animation-delay:.13s}
-  .lines p:nth-child(3){animation-delay:.26s}
-  .lines p:nth-child(4){animation-delay:.39s}
-  .returned .lines .ending{animation-delay:.7s}
-  .returned .lines .ending:last-child{animation-delay:1.55s}
-/* The reading view reuses the same sculpture, content and controls. */
-body.reading .intro[data-view],body.reading #main>[data-view],body.reading .utilities,body.reading .menu,body.reading footer,body.reading .read,body.reading .verse-title{display:none!important}
-.reading .reader-close,.reading .reader-nav,.reading .reader-byline,.reading .chapter-name{display:flex}
-.reading nav{gap:20px;border:0}
+@keyframes set-line{from{transform:translateY(6px);opacity:.35}to{transform:none;opacity:1}}
+.lines p{animation:set-line .36s var(--ease) backwards}
+body.reading .intro[data-view],body.reading #main>[data-view],body.reading .utilities,body.reading .menu,body.reading footer{display:none!important}
+.reading .reader-close,.reading .reader-byline{display:flex}
+.reading nav{gap:20px}
 .reading .signature{margin-right:0}
 .reading .reader-byline{margin-right:auto;color:var(--body);font-size:11px}
-body.reading:not([data-page='']) main{padding-bottom:0}
-body.reading[data-page] .hero{min-height:calc(100svh - 90px);grid-template-rows:1fr;grid-template-columns:49% 51%;padding-block:25px 50px}
-body.reading .hero .poetry{grid-area:1/1;width:100%;align-self:center;margin:0;max-width:none}
-body.reading .hero .studio{grid-area:1/2}
-body.reading[data-page] .hero .studio .orbit{width:min(96%,70vh)}
-body.reading .verse-header{border-top:0;padding-top:0;margin-bottom:15px}
-.reading .lines{font-size:clamp(31px,2.99vw,47px);line-height:1.24;letter-spacing:-.008em}
-.reading[data-page=audit]:not(.returned) .verse-next{display:none}
-.reading .folio{font-size:12px}
-.reading .folio:before{content:"Yet I did";margin-right:8px}
-.reading .folio-num{color:var(--dim)}
-.reader-nav{gap:23px;margin-top:38px}
-.reader-nav a{gap:12px;font-size:15px}
-.reader-nav a:hover{color:var(--accent)}
-.reader-nav .glyph{color:var(--accent)}
-.verse-prev{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);justify-content:center}
-.verse-prev svg{transform:rotate(180deg)}
-.verse-next{min-height:42px}
+body.reading[data-page] main{padding-bottom:0}
+body.reading[data-page] .hero{min-height:calc(100svh - 80px);grid-template-columns:50% 50%;padding-block:28px 42px}
+body.reading .hero .reader-view.is-open{display:block;grid-area:1/1;align-self:center}
+body.reading .hero .studio{position:sticky;top:24px}
+body.reading[data-page] .hero .studio .orbit{width:min(92%,67vh)}
+@media(min-width:761px){
+  /* A long poem or a glossary must not push the sculpture below the fold. */
+  body.reading[data-page] .hero .studio{align-self:start;top:max(24px,calc((100svh - min(40.48vw,67vh,640px) - 54px)/2))}
+}
 @media(max-width:1100px){
   body[data-page] .hero .studio .instrument button{width:33px;height:35px}
   body[data-page] .hero .studio .guidance{font-size:9px}
   body[data-page] .hero .studio .orbit{width:91%}
-  .poetry{width:93%;margin-top:20px}
-  .reading .lines{font-size:3.04vw}
-  .reading .lines p{margin-bottom:3px}
+  .reading .lines{font-size:clamp(21px,2.85vw,28px)}
 }
 @media(max-width:760px){
   body[data-page] main .hero.frame,body.reading[data-page] main .hero.frame{grid-template-columns:100%;grid-template-rows:auto;gap:20px;padding-block:26px}
   body[data-page] main .hero.frame .intro{grid-area:auto;padding:0}
   body[data-page] main .hero.frame .intro .when{width:100%;margin-top:8px}
-  body[data-page] main .hero.frame .poetry{grid-area:auto;margin:0;width:100%;max-width:none}
+  body[data-page] main .hero.frame .reader-view{grid-area:auto;margin:0;width:100%;max-width:none}
   body[data-page] main .hero.frame .studio{grid-area:auto;align-self:center}
   body[data-page] main .hero.frame .studio .orbit{width:min(79vw,315px)}
   body[data-page] main .hero.frame .studio .instrument{width:min(100%,362px);margin-top:10px}
   body[data-page] main .hero.frame .inside h1{font-size:clamp(53px,14vw,78px);margin:11px 0}
   body[data-page] main .hero.frame .inside .eyebrow{font-size:10px}
   body[data-page] main .hero.frame .inside .subline{font-size:16px}
-  .verse-header{padding:10px 0 8px}
-  .lines{font-size:clamp(22px,6vw,29px);line-height:1.22}
-  .intro .recordstrip{border-bottom:none;padding-bottom:0;margin-top:16px}
+  .hero .studio:not(.ready){padding-bottom:48px}
+  .read{margin-top:12px}
+  body[data-page=home] main .hero.frame .recordstrip{grid-area:2/1;width:100%;border-bottom:none;padding-bottom:0;margin:0}
+  body[data-page=home] main .hero.frame .studio{grid-row:3}
   .reading nav{gap:10px;padding-top:14px}
   .reading .reader-byline{font-size:9px;letter-spacing:0}
   .reading .signature svg{width:48px}
   .reading .reader-close{font-size:13px;gap:3px}
   .reading .folio{font-size:10px;gap:11px}
-  .reading .verse-header{margin-bottom:5px}
+  .reading .hero .studio{position:static}
   body.reading[data-page] main .hero.frame{min-height:0;gap:15px;padding-top:14px}
   body.reading[data-page] main .hero.frame .studio .orbit{width:min(82vw,44svh,400px)}
-  .reading .lines{font-size:clamp(22px,6.5vw,35px);line-height:1.16}
-  .reader-nav{margin-top:17px}
-  #restore{margin-top:12px}
+  .reading .lines{font-size:clamp(20px,6.06vw,32px);line-height:1.2}
+  .advance{margin-top:12px}
 }
 @media(max-width:370px){
   .folio{gap:7px;font-size:10px}
   .hairline{width:20px}
   body[data-page] .hero .studio .instrument button{width:30px}
-  .lines,.reading .lines{font-size:21px}
+  .lines,.reading .lines{font-size:clamp(19px,6.05vw,22px)}
   .reading .reader-byline{display:none}
   .reading .reader-close{margin-left:auto}
 }
@@ -831,9 +835,7 @@ body.reading .verse-header{border-top:0;padding-top:0;margin-bottom:15px}
   .prooflinks{margin:10px 0 4px}
   .proofmore summary{margin:0;min-height:36px;font-size:15px}
 }
-body:not(.enhanced) #restore, .diagram-zoom:not(.is-live){display:none}
-body:not(.enhanced) .lines .ending{display:block}
-body:not(.reading) .reader-title{display:none}
+.diagram-zoom:not(.is-live){display:none}
 .catalog h2{font:inherit;font-size:13px}
 .anchor,.mono-link{display:inline-flex;align-items:center;min-height:28px}
 .record{min-width:0}
@@ -898,6 +900,7 @@ main   { view-transition-name: page-content; }
 
 @keyframes xp-surface { from { transform: translateY(12px); } }
 @keyframes xp-rule    { from { transform: scaleX(0); } }
+/* @bundle maps */
 /* @ships A3.7 Diagram nodes use the same timed reveal in the detail viewer. */
 .diagram.post-pending > .d-node, .diagram.post-pending > .d-region { opacity: 0; transform: translateY(8px); }
 .diagram.post-pending > .d-edge { opacity: 1; transform: scale(0); }
@@ -946,3 +949,158 @@ main   { view-transition-name: page-content; }
 .diagram.is-posted > :nth-child(39) { transition-delay: calc(var(--motion-draw-step) * 38); }
 .diagram.is-posted > :nth-child(40) { transition-delay: calc(var(--motion-draw-step) * 39); }
 .diagram.is-posted > :nth-child(n+41) { transition-delay: calc(var(--motion-draw-step) * 40); }
+
+/* One SVG graph drives the map and its incoming and outgoing lists. */
+.flow-tabs,.flow-nav,.flow-nav label{display:flex;align-items:center;gap:6px}
+.flow-tabs{padding:4px;background:var(--bg);border:1px solid var(--hair);border-radius:6px}
+.flow-tabs button,.flow-nav button{min-height:39px;border-radius:4px;padding:6px 14px;font-size:14px}
+.flow-tabs [aria-pressed=true]{background:var(--accent);color:var(--bg)}
+.flow-tabs button:hover,.flow-nav button:enabled:hover{outline:1px solid var(--accent)}
+.flow-nav{flex-wrap:wrap;padding:10px 14px;border:1px solid var(--line);border-radius:7px 7px 0 0;background:var(--panel)}
+.flow-nav label{margin-right:auto;gap:14px;min-width:0;max-width:100%}
+.flow-nav select{min-width:0;width:255px;max-width:100%;border:1px solid var(--line);border-radius:4px;padding:9px 8px;font:500 15px var(--sans);color:var(--ink);background:var(--bg)}
+.flow-nav button:disabled{color:var(--dim);cursor:default}
+.flow,.flow-key{border:1px solid var(--line);border-top:0;background:var(--bg)}
+.flow{border-radius:0 0 7px 7px}
+.flow-key{padding:12px 16px;color:var(--body);font-size:14px}
+.flow-scene{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.85fr) minmax(0,1fr);align-items:center;padding:25px 4%;gap:3%;background:radial-gradient(ellipse at 50% 42%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 48%),radial-gradient(var(--hair) .65px,transparent .85px) center/17px 17px}
+.flow-core{display:grid;justify-items:center;gap:9px;align-self:center;text-align:center;color:var(--accent);scroll-margin:86px}
+.flow-core strong{font:400 clamp(26px,2.3vw,36px)/1.08 var(--display);text-wrap:balance}
+.flow-core svg{display:block;fill:none;stroke:currentColor;stroke-width:1.15;width:min(100%,198px);height:auto}
+.flow-core:focus{outline:none}
+.flow-side{display:grid;gap:10px;align-content:center}
+.flow-side>.mono{font-size:11px;color:var(--body);letter-spacing:.115em}
+.flow-link{display:grid;position:relative;grid-template-columns:minmax(0,1fr);text-align:left;border:1px solid var(--line);border-radius:5px;background:var(--panel);padding:12px 16px;gap:4px;min-height:54px;min-width:0;text-wrap:pretty}
+.flow-link:hover,.flow-link:focus-visible{border-color:var(--accent)}
+.flow-name{font-weight:600;line-height:1.35;font-size:16px}
+.flow-action,.no-path{color:var(--body);font-size:14px;line-height:1.4}
+.flow-action+.flow-action{border-top:1px solid var(--hair);padding-top:4px}
+.wire{position:absolute;top:calc(50% - 14px);font:22px/28px var(--sans);color:var(--accent)}
+.incoming .wire{right:-28px}
+.outgoing .wire{left:-28px}
+.flow-caption{padding:17px 4%;border-top:1px solid var(--hair);color:var(--body);font-size:16px;line-height:1.55;background:var(--panel);border-radius:0 0 7px 7px}
+.flow-caption p{max-width:82ch;text-wrap:pretty}
+.flow-caption ul{font-size:14px;padding:0 0 0 18px;margin:10px 0}
+.flow-caption li{margin-bottom:5px}
+.flow-caption li::marker{color:var(--accent)}
+.flow-source{margin-top:15px;line-height:1.8;text-wrap:pretty}
+.flow-source a{display:inline-block;margin-inline-start:10px;min-height:26px;color:var(--accent);text-decoration:underline}
+.d-tip{fill:var(--dim)}
+.enhanced .diagram [data-part],.enhanced .diagram [data-member]{cursor:pointer}
+.diagram .selected .d-line,.diagram .selected .d-boundary,.diagram .selected .d-shape,.diagram .member .d-shape{stroke:var(--accent);stroke-width:2}
+.diagram .selected .d-tip,.diagram .selected .d-edge-label{fill:var(--accent)}
+.diagram .neighbour .d-shape,.diagram [data-part]:hover .d-shape{stroke:var(--accent)}
+.diagram .selected .d-shape,.diagram .member .d-shape{fill:color-mix(in srgb,var(--accent) 11%,var(--panel))}
+.diagram .d-edge-label{paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+@media(max-width:950px){
+ .flow-scene{padding:20px 14px;gap:28px;grid-template-columns:minmax(0,1fr) minmax(130px,.85fr) minmax(0,1fr)}
+ .flow-link{padding:10px}
+}
+@media(max-width:760px){
+ .flow-nav{padding:9px}
+ .flow-nav label{width:100%;gap:9px}
+ .flow-nav select{flex:1;font-size:16px}
+ .flow-nav button{min-height:34px;padding:3px 7px}
+ .flow-nav button:last-child{margin-left:auto}
+ .flow-scene{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding:12px}
+ .flow-core{order:-1;display:flex;justify-content:center;gap:16px;max-width:100%;text-align:left}
+ .flow-core strong{font-size:25px;min-width:0}
+ .flow-core svg{width:88px;flex:none}
+ .flow-side{gap:7px}
+ .flow-link{padding:10px 12px 10px 37px}
+ .flow-side .wire{right:auto;left:11px;font-size:18px}
+ .incoming .wire{top:10px}
+ .incoming .flow-name:before{content:"From ";font-weight:400}
+ .outgoing .flow-name:before{content:"To ";font-weight:400}
+ .flow-caption{font-size:15px}
+ .flow-source a{margin:0 12px 0 0}
+}
+@media(forced-colors:active){
+ .flow-core svg{stroke:CanvasText}
+ .flow-core path,.flow-core ellipse{forced-color-adjust:none;stroke:CanvasText}
+ .flow-tabs [aria-pressed=true]{outline:2px solid Highlight}
+}
+
+/* @bundle reader */
+/* Audit reading room */
+@font-face{
+  font-family:"Noto Nastaliq Urdu";
+  src:url('/assets/fonts/NotoNastaliqUrdu-Regular.woff2') format('woff2');
+  font-style:normal;font-weight:400;font-display:swap
+}
+.reader-view{min-width:0;padding-right:6%;scroll-margin-top:110px}
+.reader-view:focus,.lines:focus{outline:none}
+.reader-view h2{font:400 clamp(42px,4.4vw,65px)/1.08 var(--display);letter-spacing:-.026em;margin:14px 0 22px}
+.library h2{font-size:clamp(58px,6.5vw,98px);margin:0 0 26px}
+.reader-view :lang(ur){font-family:"Noto Nastaliq Urdu","Urdu Typesetting",serif;letter-spacing:normal;font-style:normal}
+.reader-view bdi{display:inline-block;font-size:.74em;line-height:2.15;vertical-align:.12em}
+.title-dot{color:var(--accent);font-size:.62em;vertical-align:.28em}
+.shelf-links{border-top:1px solid var(--line);margin-bottom:24px}
+.shelf-links a{display:flex;align-items:center;gap:clamp(10px,1.65vw,28px);border-bottom:1px solid var(--hair);padding-block:15px;min-height:85px}
+.shelf-links em{font:400 clamp(26px,2.5vw,39px)/1.1 var(--display);margin-right:auto}
+.shelf-links .mono,.shelf-links small,.reader-bar .mono,.shelf-links .glyph{color:var(--accent)}
+.shelf-links small{font:12px var(--mono);letter-spacing:.04em}
+.shelf-links a:hover em,.reader-bar a:hover,.rights a,a.rights:hover,.after-notes a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
+.reader-bar,.reader-bar a,.reader-paging,.reader-paging button,.reader-panel button,.back-poem{display:flex;align-items:center;gap:10px;min-height:44px}
+.reader-bar{justify-content:space-between;color:var(--body);font-size:14px;border-bottom:1px solid var(--hair)}
+.reader-bar a svg,.back-poem svg{transform:rotate(180deg)}
+.note-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin-bottom:24px}
+.note-actions a{display:flex;gap:18px;align-items:center;justify-content:space-between;border:1px solid var(--line);border-radius:4px;min-height:44px;padding:9px 15px;font-size:15px;line-height:1.35}
+.note-actions small{display:block;color:var(--body);margin-top:2px;font-size:13px}
+.note-actions .glyph,.share-open .glyph,.after-notes,.restart{color:var(--accent)}
+.note-actions a:is(:hover,:focus-visible){color:var(--accent);border-color:var(--accent);background:var(--panel)}
+.lines{scroll-margin-top:4rem}
+.lines p,.stage blockquote{white-space:pre-wrap}
+.reading .verses:lang(ur) .lines,.verses:lang(ur) .lines{font-size:clamp(21px,1.86vw,29px);line-height:2.46}
+.verses:lang(ur){padding:4px 12px 4px 6px}
+.verses:lang(ur) .lines+.lines{padding-top:8px;border-top:1px solid var(--hair)}
+.protected{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.reader-paging{margin:22px 0;justify-content:space-between;border-bottom:1px solid var(--hair);padding:0 0 20px}
+.reader-paging .advance{margin:0;gap:15px}
+.share-open{font-size:14px;color:var(--body);padding-inline:8px}
+.rights,.reader-message,.reader-panel p{font:14px/1.55 var(--sans);color:var(--body);margin:4px 0}
+.reader-message:not(:empty){color:var(--accent);padding:4px 0}
+.reader-panel{background:var(--panel);padding:14px 18px;margin-bottom:20px;border-left:2px solid var(--accent)}
+.reader-panel button{display:inline-flex;margin-right:14px;font-size:15px;color:var(--accent)}
+.signature-block{margin:20px 0 10px}
+.signature-block>p:first-child{font:italic 23px/1.4 var(--display)}
+.poem-note{font-size:17px;line-height:1.65}
+.annotations h3{color:var(--accent);margin:0 0 8px;font-size:13px}
+.annotations .audience{font-size:14px;color:var(--body)}
+.annotations .introduction{margin:20px 0}
+.annotations .abstract{margin:20px 0}
+.annotations:has(.abstract) .introduction{font:400 clamp(23px,2.02vw,31px)/1.32 var(--display)}
+.stage{border-top:1px solid var(--line)}
+.stage:last-child{border-bottom:1px solid var(--line)}
+.stage[open]{padding-bottom:26px}
+.stage summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;font:500 14px/1.65 var(--mono);color:var(--ink);padding:16px 0}
+.stage summary::-webkit-details-marker{display:none}
+.stage summary:after{content:"+";color:var(--accent);font-size:21px}
+.stage[open] summary:after{content:"−"}
+.stage[open] summary,.stage summary:hover,.stage .term{color:var(--accent)}
+.stage blockquote{font:italic clamp(23px,2vw,30px)/1.35 var(--display);border-left:2px solid var(--accent);margin:20px 0;padding:2px 0 2px 22px}
+.stage .term{margin:20px 0 6px;font-weight:600}
+.stage ul{margin:10px 0 0;padding-left:22px}
+.stage li{margin:.5em 0}
+.stage li::marker{color:var(--accent)}
+.after-notes{display:flex;align-items:center;margin:16px 0;font-size:15px}
+@media(max-width:760px){
+  .reader-view{padding-right:0}
+  .poem-note{font-size:16px}
+  .reader-view h2{margin:10px 0 14px}
+  .library h2{margin:0 0 22px}
+  .note-actions{margin-bottom:20px;gap:8px}
+  .note-actions a{font-size:14px;padding:8px 10px;gap:8px}
+  .note-actions small{font-size:12px}
+  .verses:lang(ur){padding:4px 6px}
+  .reading .verses:lang(ur) .lines,.verses:lang(ur) .lines{font-size:clamp(19px,5.3vw,24px)}
+  .shelf-links a{padding-block:12px;min-height:72px}
+  .shelf-links small,.progress{font-size:11px}
+}
+@media(max-width:395px),(min-width:761px) and (max-width:915px){
+  .note-actions a{gap:4px;font-size:13px;padding-inline:8px}
+  .note-actions a svg{display:none}
+}
+@media print{
+  body[data-page=audit] :is(.protected,.reader-view h2,.shelf-links,.reader-paging,.reader-panel,.note-actions){display:none!important}
+}
