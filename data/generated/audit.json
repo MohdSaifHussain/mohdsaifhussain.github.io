@@ -1,7 +1,7 @@
 {
   "_generated": "Machine-written by tools/write_audit.py in CI from tool output. NEVER hand-edited. A value with no measurement is ABSENT, so /audit renders '\u2014 AT DEPLOY' rather than a plausible-looking number.",
-  "as_of": "2026-12-25T14:44:19Z",
-  "as_of_display": "2026-12-25 20:14 IST",
+  "as_of": "2026-12-27T01:03:04Z",
+  "as_of_display": "2026-12-27 06:33 IST",
   "detail": {
     "axe": {
       "pages": {
@@ -77,6 +77,24 @@
           "rules_available": 105,
           "theme": "light"
         },
+        "/poetry/ [dark]": {
+          "axe_violations": 0,
+          "background": "rgb(16, 29, 49)",
+          "checks_evaluated": 90,
+          "console_errors": 0,
+          "csp_violations": 0,
+          "rules_available": 105,
+          "theme": "dark"
+        },
+        "/poetry/ [light]": {
+          "axe_violations": 0,
+          "background": "rgb(249, 244, 233)",
+          "checks_evaluated": 90,
+          "console_errors": 0,
+          "csp_violations": 0,
+          "rules_available": 105,
+          "theme": "light"
+        },
         "/projects/ [dark]": {
           "axe_violations": 0,
           "background": "rgb(12, 12, 11)",
@@ -97,12 +115,72 @@
         }
       },
       "rules_loaded": 105,
-      "total_checks_evaluated": 900,
+      "total_checks_evaluated": 1080,
       "total_violations": 0
     },
     "contrast": {
       "_generated": "Machine-written by tools/check_contrast.py, recomputed from the hex values in tokens.css by the WCAG 2.2 relative-luminance formula. Never hand-edited.",
       "rows": [
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-paper",
+          "bg_hex": "#101d31",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-type",
+          "hex": "#f6edd8",
+          "large": false,
+          "px": 16,
+          "ratio": 14.510432946761457,
+          "theme": "dark",
+          "usage": "Poetry titles and stanzas"
+        },
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-paper",
+          "bg_hex": "#101d31",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-second",
+          "hex": "#c1cbd6",
+          "large": false,
+          "px": 12,
+          "ratio": 10.289498402027569,
+          "theme": "dark",
+          "usage": "Poetry byline, language and notes"
+        },
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-paper",
+          "bg_hex": "#101d31",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-wine",
+          "hex": "#f3c482",
+          "large": false,
+          "px": 12,
+          "ratio": 10.489458461408319,
+          "theme": "dark",
+          "usage": "Poetry links and accents"
+        },
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-wine",
+          "bg_hex": "#f3c482",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-paper",
+          "hex": "#101d31",
+          "large": false,
+          "px": 14,
+          "ratio": 10.489458461408319,
+          "theme": "dark",
+          "usage": "Poetry reading buttons"
+        },
         {
           "aa": true,
           "aaa": true,
@@ -267,6 +345,66 @@
           "ratio": 11.586495904509745,
           "theme": "dark",
           "usage": "skip link, PDF button hover (inverted)"
+        },
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-paper",
+          "bg_hex": "#f9f4e9",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-type",
+          "hex": "#272120",
+          "large": false,
+          "px": 16,
+          "ratio": 14.45258841242548,
+          "theme": "light",
+          "usage": "Poetry titles and stanzas"
+        },
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-paper",
+          "bg_hex": "#f9f4e9",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-second",
+          "hex": "#574940",
+          "large": false,
+          "px": 12,
+          "ratio": 7.87109979433799,
+          "theme": "light",
+          "usage": "Poetry byline, language and notes"
+        },
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-paper",
+          "bg_hex": "#f9f4e9",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-wine",
+          "hex": "#822e38",
+          "large": false,
+          "px": 12,
+          "ratio": 7.986781645688705,
+          "theme": "light",
+          "usage": "Poetry links and accents"
+        },
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-wine",
+          "bg_hex": "#822e38",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-paper",
+          "hex": "#f9f4e9",
+          "large": false,
+          "px": 14,
+          "ratio": 7.986781645688705,
+          "theme": "light",
+          "usage": "Poetry reading buttons"
         },
         {
           "aa": true,
@@ -436,6 +574,66 @@
         {
           "aa": true,
           "aaa": true,
+          "bg": "--book-paper",
+          "bg_hex": "#101d31",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-type",
+          "hex": "#f6edd8",
+          "large": false,
+          "px": 16,
+          "ratio": 14.510432946761457,
+          "theme": "dark-hc",
+          "usage": "Poetry titles and stanzas"
+        },
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-paper",
+          "bg_hex": "#101d31",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-second",
+          "hex": "#c1cbd6",
+          "large": false,
+          "px": 12,
+          "ratio": 10.289498402027569,
+          "theme": "dark-hc",
+          "usage": "Poetry byline, language and notes"
+        },
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-paper",
+          "bg_hex": "#101d31",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-wine",
+          "hex": "#f3c482",
+          "large": false,
+          "px": 12,
+          "ratio": 10.489458461408319,
+          "theme": "dark-hc",
+          "usage": "Poetry links and accents"
+        },
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-wine",
+          "bg_hex": "#f3c482",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-paper",
+          "hex": "#101d31",
+          "large": false,
+          "px": 14,
+          "ratio": 10.489458461408319,
+          "theme": "dark-hc",
+          "usage": "Poetry reading buttons"
+        },
+        {
+          "aa": true,
+          "aaa": true,
           "bg": "--bg",
           "bg_hex": "#0c0c0b",
           "bold": false,
@@ -597,6 +795,66 @@
           "ratio": 14.63289186311085,
           "theme": "dark-hc",
           "usage": "skip link, PDF button hover (inverted)"
+        },
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-paper",
+          "bg_hex": "#f9f4e9",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-type",
+          "hex": "#272120",
+          "large": false,
+          "px": 16,
+          "ratio": 14.45258841242548,
+          "theme": "light-hc",
+          "usage": "Poetry titles and stanzas"
+        },
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-paper",
+          "bg_hex": "#f9f4e9",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-second",
+          "hex": "#574940",
+          "large": false,
+          "px": 12,
+          "ratio": 7.87109979433799,
+          "theme": "light-hc",
+          "usage": "Poetry byline, language and notes"
+        },
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-paper",
+          "bg_hex": "#f9f4e9",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-wine",
+          "hex": "#822e38",
+          "large": false,
+          "px": 12,
+          "ratio": 7.986781645688705,
+          "theme": "light-hc",
+          "usage": "Poetry links and accents"
+        },
+        {
+          "aa": true,
+          "aaa": true,
+          "bg": "--book-wine",
+          "bg_hex": "#822e38",
+          "bold": false,
+          "claimed": null,
+          "fg": "--book-paper",
+          "hex": "#f9f4e9",
+          "large": false,
+          "px": 14,
+          "ratio": 7.986781645688705,
+          "theme": "light-hc",
+          "usage": "Poetry reading buttons"
         },
         {
           "aa": true,
@@ -834,7 +1092,7 @@
             "performance": {
               "median": 99,
               "runs": [
-                98,
+                99,
                 99,
                 99
               ]
@@ -1077,6 +1335,82 @@
             }
           },
           "url": "https://mohdsaifhussain.github.io/experience/"
+        },
+        {
+          "profile": "desktop",
+          "samples": {
+            "accessibility": {
+              "median": 100,
+              "runs": [
+                100,
+                100,
+                100
+              ]
+            },
+            "best-practices": {
+              "median": 100,
+              "runs": [
+                100,
+                100,
+                100
+              ]
+            },
+            "performance": {
+              "median": 100,
+              "runs": [
+                100,
+                100,
+                100
+              ]
+            },
+            "seo": {
+              "median": 100,
+              "runs": [
+                100,
+                100,
+                100
+              ]
+            }
+          },
+          "url": "https://mohdsaifhussain.github.io/poetry/"
+        },
+        {
+          "profile": "mobile",
+          "samples": {
+            "accessibility": {
+              "median": 100,
+              "runs": [
+                100,
+                100,
+                100
+              ]
+            },
+            "best-practices": {
+              "median": 100,
+              "runs": [
+                100,
+                100,
+                100
+              ]
+            },
+            "performance": {
+              "median": 91,
+              "runs": [
+                83,
+                91,
+                91
+              ]
+            },
+            "seo": {
+              "median": 100,
+              "runs": [
+                100,
+                100,
+                100
+              ]
+            }
+          },
+          "url": "https://mohdsaifhussain.github.io/poetry/"
         },
         {
           "profile": "desktop",
@@ -1138,8 +1472,8 @@
             "performance": {
               "median": 99,
               "runs": [
-                100,
                 99,
+                100,
                 99
               ]
             },
@@ -1156,7 +1490,7 @@
         }
       ],
       "protocol": "median of 3 runs per page per profile, mobile and desktop, against the published origin; the WORST median across all pages and profiles is published",
-      "run_count": 30,
+      "run_count": 36,
       "runs": [
         {
           "accessibility": 100,
@@ -1166,357 +1500,13 @@
             {
               "category": "performance",
               "id": "first-contentful-paint",
-              "score": 0.98,
+              "score": 0.99,
               "title": "First Contentful Paint"
             },
             {
               "category": "performance",
               "id": "largest-contentful-paint",
-              "score": 0.94,
-              "title": "Largest Contentful Paint"
-            },
-            {
-              "category": "performance",
-              "id": "total-blocking-time",
-              "score": 0.98,
-              "title": "Total Blocking Time"
-            },
-            {
-              "category": "performance",
-              "id": "cache-insight",
-              "items": [
-                {
-                  "cacheLifetimeMs": 600000,
-                  "url": "https://mohdsaifhussain.github.io/assets/img/home.webp",
-                  "wastedBytes": 64100.666666666664
-                },
-                {
-                  "cacheLifetimeMs": 600000,
-                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
-                  "wastedBytes": 31076.833333333332
-                },
-                {
-                  "cacheLifetimeMs": 600000,
-                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
-                  "wastedBytes": 29909
-                },
-                {
-                  "cacheLifetimeMs": 600000,
-                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
-                  "wastedBytes": 18575.333333333332
-                },
-                {
-                  "cacheLifetimeMs": 600000,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
-                  "wastedBytes": 12399.75
-                }
-              ],
-              "score": 0,
-              "title": "Use efficient cache lifetimes"
-            },
-            {
-              "category": "performance",
-              "id": "dom-size-insight",
-              "items": [
-                {
-                  "statistic": "Total elements",
-                  "value": {
-                    "granularity": 1,
-                    "type": "numeric",
-                    "value": 2020
-                  }
-                },
-                {
-                  "node": {
-                    "boundingRect": {
-                      "bottom": 968,
-                      "height": 331,
-                      "left": 23,
-                      "right": 389,
-                      "top": 638,
-                      "width": 365
-                    },
-                    "lhId": "page-4-svg",
-                    "nodeLabel": "section.hero > div.studio > div.orbit > svg.stars",
-                    "path": "1,HTML,1,BODY,2,MAIN,0,SECTION,1,DIV,0,DIV,0,svg",
-                    "selector": "section.hero > div.studio > div.orbit > svg.stars",
-                    "snippet": "<svg class=\"stars\" viewBox=\"0 0 820 660\" fill=\"currentColor\" aria-hidden=\"true\">",
-                    "type": "node"
-                  },
-                  "statistic": "Most children",
-                  "value": {
-                    "granularity": 1,
-                    "type": "numeric",
-                    "value": 217
-                  }
-                },
-                {
-                  "node": {
-                    "boundingRect": {
-                      "bottom": 1667,
-                      "height": 28,
-                      "left": 107,
-                      "right": 169,
-                      "top": 1639,
-                      "width": 62
-                    },
-                    "lhId": "page-5-A",
-                    "nodeLabel": "dl.record > div.record-row > dd > a.anchor",
-                    "path": "1,HTML,1,BODY,2,MAIN,1,DIV,0,SECTION,2,ARTICLE,2,DETAILS,1,DIV,0,DIV,1,DL,0,DIV,1,DD,0,A",
-                    "selector": "dl.record > div.record-row > dd > a.anchor",
-                    "snippet": "<a class=\"anchor\" href=\"https://github.com/MohdSaifHussain/finding-bridge/releases/tag/v1.0.0\" rel=\"noopener noreferrer\">",
-                    "type": "node"
-                  },
-                  "statistic": "DOM depth",
-                  "value": {
-                    "granularity": 1,
-                    "type": "numeric",
-                    "value": 12
-                  }
-                }
-              ],
-              "score": 0,
-              "title": "Optimize DOM size"
-            },
-            {
-              "category": "performance",
-              "id": "image-delivery-insight",
-              "items": [
-                {
-                  "subItems": {
-                    "items": [
-                      {
-                        "reason": "Increasing the image compression factor could improve this image's download size.",
-                        "wastedBytes": 21132
-                      },
-                      {
-                        "reason": "This image file is larger than it needs to be (540x540) for its displayed dimensions (315x315). Use responsive images to reduce the image download size.",
-                        "wastedBytes": 46004
-                      }
-                    ],
-                    "type": "subitems"
-                  },
-                  "totalBytes": 69732,
-                  "url": "https://mohdsaifhussain.github.io/assets/img/home.webp",
-                  "wastedBytes": 53195
-                }
-              ],
-              "score": 0,
-              "title": "Improve image delivery"
-            },
-            {
-              "category": "performance",
-              "id": "network-dependency-tree-insight",
-              "score": 0,
-              "title": "Network dependency tree"
-            },
-            {
-              "category": "performance",
-              "id": "render-blocking-insight",
-              "items": [
-                {
-                  "totalBytes": 2385,
-                  "url": "https://mohdsaifhussain.github.io/css/maps.css?v=1"
-                },
-                {
-                  "totalBytes": 13527,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
-                  "wastedMs": 150
-                }
-              ],
-              "score": 0.5,
-              "title": "Render blocking requests"
-            },
-            {
-              "category": "performance",
-              "id": "interactive",
-              "score": 0.99,
-              "title": "Time to Interactive"
-            },
-            {
-              "category": "performance",
-              "id": "max-potential-fid",
-              "score": 0.83,
-              "title": "Max Potential First Input Delay"
-            },
-            {
-              "category": "performance",
-              "id": "render-blocking-resources",
-              "items": [
-                {
-                  "totalBytes": 13527,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
-                  "wastedMs": 150
-                }
-              ],
-              "score": 0.5,
-              "title": "Eliminate render-blocking resources"
-            },
-            {
-              "category": "performance",
-              "id": "unminified-javascript",
-              "items": [
-                {
-                  "totalBytes": 10350,
-                  "url": "https://mohdsaifhussain.github.io/js/sculpture.js?v=4",
-                  "wastedBytes": 2497,
-                  "wastedPercent": 24.12636838817844
-                },
-                {
-                  "totalBytes": 8442,
-                  "url": "https://mohdsaifhussain.github.io/js/viewer.js?v=1",
-                  "wastedBytes": 2197,
-                  "wastedPercent": 26.02068380026241
-                }
-              ],
-              "score": 0.5,
-              "title": "Minify JavaScript"
-            },
-            {
-              "category": "performance",
-              "id": "uses-long-cache-ttl",
-              "items": [
-                {
-                  "cacheHitProbability": 0.08333333333333333,
-                  "cacheLifetimeMs": 600000,
-                  "debugData": {
-                    "max-age": 600,
-                    "type": "debugdata"
-                  },
-                  "totalBytes": 69928,
-                  "url": "https://mohdsaifhussain.github.io/assets/img/home.webp",
-                  "wastedBytes": 64100.666666666664
-                },
-                {
-                  "cacheHitProbability": 0.08333333333333333,
-                  "cacheLifetimeMs": 600000,
-                  "debugData": {
-                    "max-age": 600,
-                    "type": "debugdata"
-                  },
-                  "totalBytes": 33902,
-                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
-                  "wastedBytes": 31076.833333333332
-                },
-                {
-                  "cacheHitProbability": 0.08333333333333333,
-                  "cacheLifetimeMs": 600000,
-                  "debugData": {
-                    "max-age": 600,
-                    "type": "debugdata"
-                  },
-                  "totalBytes": 32628,
-                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
-                  "wastedBytes": 29909
-                },
-                {
-                  "cacheHitProbability": 0.08333333333333333,
-                  "cacheLifetimeMs": 600000,
-                  "debugData": {
-                    "max-age": 600,
-                    "type": "debugdata"
-                  },
-                  "totalBytes": 20264,
-                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
-                  "wastedBytes": 18575.333333333332
-                },
-                {
-                  "cacheHitProbability": 0.08333333333333333,
-                  "cacheLifetimeMs": 600000,
-                  "debugData": {
-                    "max-age": 600,
-                    "type": "debugdata"
-                  },
-                  "totalBytes": 13527,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
-                  "wastedBytes": 12399.75
-                }
-              ],
-              "score": 0.5,
-              "title": "Serve static assets with an efficient cache policy"
-            },
-            {
-              "category": "performance",
-              "id": "dom-size",
-              "items": [
-                {
-                  "statistic": "Total DOM Elements",
-                  "value": {
-                    "granularity": 1,
-                    "type": "numeric",
-                    "value": 2018
-                  }
-                },
-                {
-                  "node": {
-                    "boundingRect": {
-                      "bottom": 1667,
-                      "height": 28,
-                      "left": 107,
-                      "right": 169,
-                      "top": 1639,
-                      "width": 62
-                    },
-                    "lhId": "1-31-A",
-                    "nodeLabel": "dl.record > div.record-row > dd > a.anchor",
-                    "path": "1,HTML,1,BODY,2,MAIN,1,DIV,0,SECTION,2,ARTICLE,2,DETAILS,1,DIV,0,DIV,1,DL,0,DIV,1,DD,0,A",
-                    "selector": "dl.record > div.record-row > dd > a.anchor",
-                    "snippet": "<a class=\"anchor\" href=\"https://github.com/MohdSaifHussain/finding-bridge/releases/tag/v1.0.0\" rel=\"noopener noreferrer\">",
-                    "type": "node"
-                  },
-                  "statistic": "Maximum DOM Depth",
-                  "value": {
-                    "granularity": 1,
-                    "type": "numeric",
-                    "value": 12
-                  }
-                },
-                {
-                  "node": {
-                    "boundingRect": {
-                      "bottom": 968,
-                      "height": 331,
-                      "left": 23,
-                      "right": 389,
-                      "top": 638,
-                      "width": 365
-                    },
-                    "lhId": "1-123-svg",
-                    "nodeLabel": "section.hero > div.studio > div.orbit > svg.stars",
-                    "path": "1,HTML,1,BODY,2,MAIN,0,SECTION,1,DIV,0,DIV,0,svg",
-                    "selector": "section.hero > div.studio > div.orbit > svg.stars",
-                    "snippet": "<svg class=\"stars\" viewBox=\"0 0 820 660\" fill=\"currentColor\" aria-hidden=\"true\">",
-                    "type": "node"
-                  },
-                  "statistic": "Maximum Child Elements",
-                  "value": {
-                    "granularity": 1,
-                    "type": "numeric",
-                    "value": 217
-                  }
-                }
-              ],
-              "score": 0.5,
-              "title": "Avoid an excessive DOM size"
-            }
-          ],
-          "lcp_ms": 2228.1165,
-          "performance": 98,
-          "profile": "mobile",
-          "seo": 100,
-          "tbt_ms": 100.5,
-          "transfer_bytes": 226731,
-          "url": "https://mohdsaifhussain.github.io/"
-        },
-        {
-          "accessibility": 100,
-          "best-practices": 100,
-          "cls": 0,
-          "failed_audits": [
-            {
-              "category": "performance",
-              "id": "largest-contentful-paint",
-              "score": 0.96,
+              "score": 0.97,
               "title": "Largest Contentful Paint"
             },
             {
@@ -1526,27 +1516,27 @@
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/img/home.webp",
-                  "wastedBytes": 64113.5
+                  "wastedBytes": 64093.33333333333
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
-                  "wastedBytes": 31067.666666666664
+                  "wastedBytes": 31131.833333333332
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
-                  "wastedBytes": 29908.083333333332
+                  "wastedBytes": 29985.083333333332
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
-                  "wastedBytes": 18575.333333333332
+                  "wastedBytes": 18602.833333333332
                 },
                 {
                   "cacheLifetimeMs": 600000,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
-                  "wastedBytes": 12566.583333333332
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
+                  "wastedBytes": 12450.166666666666
                 }
               ],
               "score": 0,
@@ -1589,12 +1579,12 @@
               "id": "render-blocking-insight",
               "items": [
                 {
-                  "totalBytes": 13709,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
-                  "wastedMs": 300
+                  "totalBytes": 13582,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
+                  "wastedMs": 150
                 },
                 {
-                  "totalBytes": 2186,
+                  "totalBytes": 2272,
                   "url": "https://mohdsaifhussain.github.io/css/maps.css?v=1"
                 }
               ],
@@ -1612,8 +1602,8 @@
               "id": "render-blocking-resources",
               "items": [
                 {
-                  "totalBytes": 13709,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
+                  "totalBytes": 13582,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
                   "wastedMs": 150
                 }
               ],
@@ -1625,16 +1615,16 @@
               "id": "unminified-javascript",
               "items": [
                 {
-                  "totalBytes": 10350,
-                  "url": "https://mohdsaifhussain.github.io/js/sculpture.js?v=4",
-                  "wastedBytes": 2497,
-                  "wastedPercent": 24.12636838817844
+                  "totalBytes": 10241,
+                  "url": "https://mohdsaifhussain.github.io/js/viewer.js?v=2",
+                  "wastedBytes": 2692,
+                  "wastedPercent": 26.287170245160485
                 },
                 {
-                  "totalBytes": 8442,
-                  "url": "https://mohdsaifhussain.github.io/js/viewer.js?v=1",
-                  "wastedBytes": 2197,
-                  "wastedPercent": 26.02068380026241
+                  "totalBytes": 10358,
+                  "url": "https://mohdsaifhussain.github.io/js/sculpture.js?v=5",
+                  "wastedBytes": 2505,
+                  "wastedPercent": 24.182146966957095
                 }
               ],
               "score": 0.5,
@@ -1651,9 +1641,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 69942,
+                  "totalBytes": 69920,
                   "url": "https://mohdsaifhussain.github.io/assets/img/home.webp",
-                  "wastedBytes": 64113.5
+                  "wastedBytes": 64093.33333333333
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1662,9 +1652,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 33892,
+                  "totalBytes": 33962,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
-                  "wastedBytes": 31067.666666666664
+                  "wastedBytes": 31131.833333333332
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1673,9 +1663,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 32627,
+                  "totalBytes": 32711,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
-                  "wastedBytes": 29908.083333333332
+                  "wastedBytes": 29985.083333333332
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1684,9 +1674,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 20264,
+                  "totalBytes": 20294,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
-                  "wastedBytes": 18575.333333333332
+                  "wastedBytes": 18602.833333333332
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1695,9 +1685,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 13709,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
-                  "wastedBytes": 12566.583333333332
+                  "totalBytes": 13582,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
+                  "wastedBytes": 12450.166666666666
                 }
               ],
               "score": 0.5,
@@ -1712,20 +1702,20 @@
                   "value": {
                     "granularity": 1,
                     "type": "numeric",
-                    "value": 2018
+                    "value": 2021
                   }
                 },
                 {
                   "node": {
                     "boundingRect": {
-                      "bottom": 1667,
+                      "bottom": 1665,
                       "height": 28,
                       "left": 107,
                       "right": 169,
-                      "top": 1639,
+                      "top": 1637,
                       "width": 62
                     },
-                    "lhId": "1-31-A",
+                    "lhId": "1-32-A",
                     "nodeLabel": "dl.record > div.record-row > dd > a.anchor",
                     "path": "1,HTML,1,BODY,2,MAIN,1,DIV,0,SECTION,2,ARTICLE,2,DETAILS,1,DIV,0,DIV,1,DL,0,DIV,1,DD,0,A",
                     "selector": "dl.record > div.record-row > dd > a.anchor",
@@ -1742,14 +1732,14 @@
                 {
                   "node": {
                     "boundingRect": {
-                      "bottom": 968,
+                      "bottom": 967,
                       "height": 331,
                       "left": 23,
                       "right": 389,
-                      "top": 638,
+                      "top": 636,
                       "width": 365
                     },
-                    "lhId": "1-123-svg",
+                    "lhId": "1-125-svg",
                     "nodeLabel": "section.hero > div.studio > div.orbit > svg.stars",
                     "path": "1,HTML,1,BODY,2,MAIN,0,SECTION,1,DIV,0,DIV,0,svg",
                     "selector": "section.hero > div.studio > div.orbit > svg.stars",
@@ -1768,12 +1758,12 @@
               "title": "Avoid an excessive DOM size"
             }
           ],
-          "lcp_ms": 2043.147,
+          "lcp_ms": 2037.642,
           "performance": 99,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 226710,
+          "transfer_bytes": 228594,
           "url": "https://mohdsaifhussain.github.io/"
         },
         {
@@ -1794,27 +1784,27 @@
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/img/home.webp",
-                  "wastedBytes": 64091.5
+                  "wastedBytes": 64128.166666666664
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
-                  "wastedBytes": 31068.583333333332
+                  "wastedBytes": 31115.333333333332
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
-                  "wastedBytes": 29909
+                  "wastedBytes": 29897.083333333332
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
-                  "wastedBytes": 18566.166666666664
+                  "wastedBytes": 18605.583333333332
                 },
                 {
                   "cacheLifetimeMs": 600000,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
-                  "wastedBytes": 12403.416666666666
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
+                  "wastedBytes": 12476.75
                 }
               ],
               "score": 0,
@@ -1857,12 +1847,12 @@
               "id": "render-blocking-insight",
               "items": [
                 {
-                  "totalBytes": 2187,
+                  "totalBytes": 2312,
                   "url": "https://mohdsaifhussain.github.io/css/maps.css?v=1"
                 },
                 {
-                  "totalBytes": 13531,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
+                  "totalBytes": 13611,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
                   "wastedMs": 300
                 }
               ],
@@ -1880,8 +1870,8 @@
               "id": "render-blocking-resources",
               "items": [
                 {
-                  "totalBytes": 13531,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
+                  "totalBytes": 13611,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
                   "wastedMs": 150
                 }
               ],
@@ -1893,16 +1883,16 @@
               "id": "unminified-javascript",
               "items": [
                 {
-                  "totalBytes": 10350,
-                  "url": "https://mohdsaifhussain.github.io/js/sculpture.js?v=4",
-                  "wastedBytes": 2497,
-                  "wastedPercent": 24.12636838817844
+                  "totalBytes": 10241,
+                  "url": "https://mohdsaifhussain.github.io/js/viewer.js?v=2",
+                  "wastedBytes": 2692,
+                  "wastedPercent": 26.287170245160485
                 },
                 {
-                  "totalBytes": 8442,
-                  "url": "https://mohdsaifhussain.github.io/js/viewer.js?v=1",
-                  "wastedBytes": 2197,
-                  "wastedPercent": 26.02068380026241
+                  "totalBytes": 10358,
+                  "url": "https://mohdsaifhussain.github.io/js/sculpture.js?v=5",
+                  "wastedBytes": 2505,
+                  "wastedPercent": 24.182146966957095
                 }
               ],
               "score": 0.5,
@@ -1919,9 +1909,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 69918,
+                  "totalBytes": 69958,
                   "url": "https://mohdsaifhussain.github.io/assets/img/home.webp",
-                  "wastedBytes": 64091.5
+                  "wastedBytes": 64128.166666666664
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1930,9 +1920,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 33893,
+                  "totalBytes": 33944,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
-                  "wastedBytes": 31068.583333333332
+                  "wastedBytes": 31115.333333333332
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1941,9 +1931,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 32628,
+                  "totalBytes": 32615,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
-                  "wastedBytes": 29909
+                  "wastedBytes": 29897.083333333332
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1952,9 +1942,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 20254,
+                  "totalBytes": 20297,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
-                  "wastedBytes": 18566.166666666664
+                  "wastedBytes": 18605.583333333332
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -1963,9 +1953,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 13531,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
-                  "wastedBytes": 12403.416666666666
+                  "totalBytes": 13611,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
+                  "wastedBytes": 12476.75
                 }
               ],
               "score": 0.5,
@@ -1980,20 +1970,20 @@
                   "value": {
                     "granularity": 1,
                     "type": "numeric",
-                    "value": 2018
+                    "value": 2021
                   }
                 },
                 {
                   "node": {
                     "boundingRect": {
-                      "bottom": 1667,
+                      "bottom": 1665,
                       "height": 28,
                       "left": 107,
                       "right": 169,
-                      "top": 1639,
+                      "top": 1637,
                       "width": 62
                     },
-                    "lhId": "1-31-A",
+                    "lhId": "1-32-A",
                     "nodeLabel": "dl.record > div.record-row > dd > a.anchor",
                     "path": "1,HTML,1,BODY,2,MAIN,1,DIV,0,SECTION,2,ARTICLE,2,DETAILS,1,DIV,0,DIV,1,DL,0,DIV,1,DD,0,A",
                     "selector": "dl.record > div.record-row > dd > a.anchor",
@@ -2010,14 +2000,14 @@
                 {
                   "node": {
                     "boundingRect": {
-                      "bottom": 968,
+                      "bottom": 967,
                       "height": 331,
                       "left": 23,
                       "right": 389,
-                      "top": 638,
+                      "top": 636,
                       "width": 365
                     },
-                    "lhId": "1-123-svg",
+                    "lhId": "1-125-svg",
                     "nodeLabel": "section.hero > div.studio > div.orbit > svg.stars",
                     "path": "1,HTML,1,BODY,2,MAIN,0,SECTION,1,DIV,0,DIV,0,svg",
                     "selector": "section.hero > div.studio > div.orbit > svg.stars",
@@ -2036,24 +2026,560 @@
               "title": "Avoid an excessive DOM size"
             }
           ],
-          "lcp_ms": 2041.0815000000002,
+          "lcp_ms": 1968.8615,
           "performance": 99,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 226712,
+          "transfer_bytes": 228573,
           "url": "https://mohdsaifhussain.github.io/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1784.4859999999999,
+          "failed_audits": [
+            {
+              "category": "performance",
+              "id": "largest-contentful-paint",
+              "score": 0.97,
+              "title": "Largest Contentful Paint"
+            },
+            {
+              "category": "performance",
+              "id": "cache-insight",
+              "items": [
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/home.webp",
+                  "wastedBytes": 64142.83333333333
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
+                  "wastedBytes": 31054.833333333332
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
+                  "wastedBytes": 29947.5
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
+                  "wastedBytes": 18589.083333333332
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
+                  "wastedBytes": 12476.75
+                }
+              ],
+              "score": 0,
+              "title": "Use efficient cache lifetimes"
+            },
+            {
+              "category": "performance",
+              "id": "image-delivery-insight",
+              "items": [
+                {
+                  "subItems": {
+                    "items": [
+                      {
+                        "reason": "Increasing the image compression factor could improve this image's download size.",
+                        "wastedBytes": 21132
+                      },
+                      {
+                        "reason": "This image file is larger than it needs to be (540x540) for its displayed dimensions (315x315). Use responsive images to reduce the image download size.",
+                        "wastedBytes": 46004
+                      }
+                    ],
+                    "type": "subitems"
+                  },
+                  "totalBytes": 69732,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/home.webp",
+                  "wastedBytes": 53195
+                }
+              ],
+              "score": 0,
+              "title": "Improve image delivery"
+            },
+            {
+              "category": "performance",
+              "id": "network-dependency-tree-insight",
+              "score": 0,
+              "title": "Network dependency tree"
+            },
+            {
+              "category": "performance",
+              "id": "render-blocking-insight",
+              "items": [
+                {
+                  "totalBytes": 2311,
+                  "url": "https://mohdsaifhussain.github.io/css/maps.css?v=1"
+                },
+                {
+                  "totalBytes": 13611,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
+                  "wastedMs": 150
+                }
+              ],
+              "score": 0,
+              "title": "Render blocking requests"
+            },
+            {
+              "category": "performance",
+              "id": "interactive",
+              "score": 0.99,
+              "title": "Time to Interactive"
+            },
+            {
+              "category": "performance",
+              "id": "render-blocking-resources",
+              "items": [
+                {
+                  "totalBytes": 13611,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
+                  "wastedMs": 150
+                }
+              ],
+              "score": 0,
+              "title": "Eliminate render-blocking resources"
+            },
+            {
+              "category": "performance",
+              "id": "unminified-javascript",
+              "items": [
+                {
+                  "totalBytes": 10241,
+                  "url": "https://mohdsaifhussain.github.io/js/viewer.js?v=2",
+                  "wastedBytes": 2692,
+                  "wastedPercent": 26.287170245160485
+                },
+                {
+                  "totalBytes": 10358,
+                  "url": "https://mohdsaifhussain.github.io/js/sculpture.js?v=5",
+                  "wastedBytes": 2505,
+                  "wastedPercent": 24.182146966957095
+                }
+              ],
+              "score": 0.5,
+              "title": "Minify JavaScript"
+            },
+            {
+              "category": "performance",
+              "id": "uses-long-cache-ttl",
+              "items": [
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 69974,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/home.webp",
+                  "wastedBytes": 64142.83333333333
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 33878,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
+                  "wastedBytes": 31054.833333333332
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 32670,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
+                  "wastedBytes": 29947.5
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 20279,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
+                  "wastedBytes": 18589.083333333332
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 13611,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
+                  "wastedBytes": 12476.75
+                }
+              ],
+              "score": 0.5,
+              "title": "Serve static assets with an efficient cache policy"
+            },
+            {
+              "category": "performance",
+              "id": "dom-size",
+              "items": [
+                {
+                  "statistic": "Total DOM Elements",
+                  "value": {
+                    "granularity": 1,
+                    "type": "numeric",
+                    "value": 2021
+                  }
+                },
+                {
+                  "node": {
+                    "boundingRect": {
+                      "bottom": 1665,
+                      "height": 28,
+                      "left": 107,
+                      "right": 169,
+                      "top": 1637,
+                      "width": 62
+                    },
+                    "lhId": "1-32-A",
+                    "nodeLabel": "dl.record > div.record-row > dd > a.anchor",
+                    "path": "1,HTML,1,BODY,2,MAIN,1,DIV,0,SECTION,2,ARTICLE,2,DETAILS,1,DIV,0,DIV,1,DL,0,DIV,1,DD,0,A",
+                    "selector": "dl.record > div.record-row > dd > a.anchor",
+                    "snippet": "<a class=\"anchor\" href=\"https://github.com/MohdSaifHussain/finding-bridge/releases/tag/v1.0.0\" rel=\"noopener noreferrer\">",
+                    "type": "node"
+                  },
+                  "statistic": "Maximum DOM Depth",
+                  "value": {
+                    "granularity": 1,
+                    "type": "numeric",
+                    "value": 12
+                  }
+                },
+                {
+                  "node": {
+                    "boundingRect": {
+                      "bottom": 967,
+                      "height": 331,
+                      "left": 23,
+                      "right": 389,
+                      "top": 636,
+                      "width": 365
+                    },
+                    "lhId": "1-125-svg",
+                    "nodeLabel": "section.hero > div.studio > div.orbit > svg.stars",
+                    "path": "1,HTML,1,BODY,2,MAIN,0,SECTION,1,DIV,0,DIV,0,svg",
+                    "selector": "section.hero > div.studio > div.orbit > svg.stars",
+                    "snippet": "<svg class=\"stars\" viewBox=\"0 0 820 660\" fill=\"currentColor\" aria-hidden=\"true\">",
+                    "type": "node"
+                  },
+                  "statistic": "Maximum Child Elements",
+                  "value": {
+                    "granularity": 1,
+                    "type": "numeric",
+                    "value": 217
+                  }
+                }
+              ],
+              "score": 0.5,
+              "title": "Avoid an excessive DOM size"
+            }
+          ],
+          "lcp_ms": 1997.4475,
+          "performance": 99,
+          "profile": "mobile",
+          "seo": 100,
+          "tbt_ms": 0,
+          "transfer_bytes": 228582,
+          "url": "https://mohdsaifhussain.github.io/"
+        },
+        {
+          "accessibility": 100,
+          "best-practices": 100,
+          "cls": 0,
+          "failed_audits": [
+            {
+              "category": "performance",
+              "id": "first-contentful-paint",
+              "score": 0.99,
+              "title": "First Contentful Paint"
+            },
+            {
+              "category": "performance",
+              "id": "largest-contentful-paint",
+              "score": 0.98,
+              "title": "Largest Contentful Paint"
+            },
+            {
+              "category": "performance",
+              "id": "cache-insight",
+              "items": [
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/projects.webp",
+                  "wastedBytes": 61108.666666666664
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
+                  "wastedBytes": 31055.75
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
+                  "wastedBytes": 29995.166666666664
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
+                  "wastedBytes": 18554.25
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Regular.woff2",
+                  "wastedBytes": 18543.25
+                }
+              ],
+              "score": 0,
+              "title": "Use efficient cache lifetimes"
+            },
+            {
+              "category": "performance",
+              "id": "image-delivery-insight",
+              "items": [
+                {
+                  "subItems": {
+                    "items": [
+                      {
+                        "reason": "Increasing the image compression factor could improve this image's download size.",
+                        "wastedBytes": 17828
+                      },
+                      {
+                        "reason": "This image file is larger than it needs to be (540x540) for its displayed dimensions (315x315). Use responsive images to reduce the image download size.",
+                        "wastedBytes": 43824
+                      }
+                    ],
+                    "type": "subitems"
+                  },
+                  "totalBytes": 66428,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/projects.webp",
+                  "wastedBytes": 49891
+                }
+              ],
+              "score": 0,
+              "title": "Improve image delivery"
+            },
+            {
+              "category": "performance",
+              "id": "network-dependency-tree-insight",
+              "score": 0,
+              "title": "Network dependency tree"
+            },
+            {
+              "category": "performance",
+              "id": "render-blocking-insight",
+              "items": [
+                {
+                  "totalBytes": 13643,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
+                  "wastedMs": 300
+                },
+                {
+                  "totalBytes": 2239,
+                  "url": "https://mohdsaifhussain.github.io/css/maps.css?v=1"
+                }
+              ],
+              "score": 0,
+              "title": "Render blocking requests"
+            },
+            {
+              "category": "performance",
+              "id": "render-blocking-resources",
+              "items": [
+                {
+                  "totalBytes": 13643,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
+                  "wastedMs": 150
+                }
+              ],
+              "score": 0,
+              "title": "Eliminate render-blocking resources"
+            },
+            {
+              "category": "performance",
+              "id": "unminified-javascript",
+              "items": [
+                {
+                  "totalBytes": 10241,
+                  "url": "https://mohdsaifhussain.github.io/js/viewer.js?v=2",
+                  "wastedBytes": 2692,
+                  "wastedPercent": 26.287170245160485
+                },
+                {
+                  "totalBytes": 10358,
+                  "url": "https://mohdsaifhussain.github.io/js/sculpture.js?v=5",
+                  "wastedBytes": 2505,
+                  "wastedPercent": 24.182146966957095
+                }
+              ],
+              "score": 0.5,
+              "title": "Minify JavaScript"
+            },
+            {
+              "category": "performance",
+              "id": "uses-long-cache-ttl",
+              "items": [
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 66664,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/projects.webp",
+                  "wastedBytes": 61108.666666666664
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 33879,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
+                  "wastedBytes": 31055.75
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 32722,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
+                  "wastedBytes": 29995.166666666664
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 20241,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
+                  "wastedBytes": 18554.25
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 20229,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Regular.woff2",
+                  "wastedBytes": 18543.25
+                }
+              ],
+              "score": 0.5,
+              "title": "Serve static assets with an efficient cache policy"
+            },
+            {
+              "category": "performance",
+              "id": "dom-size",
+              "items": [
+                {
+                  "statistic": "Total DOM Elements",
+                  "value": {
+                    "granularity": 1,
+                    "type": "numeric",
+                    "value": 1832
+                  }
+                },
+                {
+                  "node": {
+                    "boundingRect": {
+                      "bottom": 0,
+                      "height": 0,
+                      "left": 0,
+                      "right": 0,
+                      "top": 0,
+                      "width": 0
+                    },
+                    "lhId": "1-83-path",
+                    "nodeLabel": "g > defs > g#dial-sector > path",
+                    "path": "1,HTML,1,BODY,2,MAIN,0,SECTION,1,DIV,0,DIV,1,svg,2,g,0,defs,0,g,0,path",
+                    "selector": "g > defs > g#dial-sector > path",
+                    "snippet": "<path d=\"M300 19v10\" transform=\"rotate(0.0 300 300)\" stroke-opacity=\"0.86\">",
+                    "type": "node"
+                  },
+                  "statistic": "Maximum DOM Depth",
+                  "value": {
+                    "granularity": 1,
+                    "type": "numeric",
+                    "value": 10
+                  }
+                },
+                {
+                  "node": {
+                    "boundingRect": {
+                      "bottom": 682,
+                      "height": 331,
+                      "left": 33,
+                      "right": 379,
+                      "top": 351,
+                      "width": 347
+                    },
+                    "lhId": "1-84-svg",
+                    "nodeLabel": "section.hero > div.studio > div.orbit > svg.stars",
+                    "path": "1,HTML,1,BODY,2,MAIN,0,SECTION,1,DIV,0,DIV,0,svg",
+                    "selector": "section.hero > div.studio > div.orbit > svg.stars",
+                    "snippet": "<svg class=\"stars\" viewBox=\"0 0 820 660\" fill=\"currentColor\" aria-hidden=\"true\">",
+                    "type": "node"
+                  },
+                  "statistic": "Maximum Child Elements",
+                  "value": {
+                    "granularity": 1,
+                    "type": "numeric",
+                    "value": 217
+                  }
+                }
+              ],
+              "score": 0.5,
+              "title": "Avoid an excessive DOM size"
+            }
+          ],
+          "lcp_ms": 1818.2730000000001,
+          "performance": 99,
+          "profile": "mobile",
+          "seo": 100,
+          "tbt_ms": 0,
+          "transfer_bytes": 247276,
+          "url": "https://mohdsaifhussain.github.io/projects/"
+        },
+        {
+          "accessibility": 100,
+          "best-practices": 100,
+          "cls": 0,
+          "lcp_ms": 1834.591,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 245141,
+          "transfer_bytes": 192958,
           "url": "https://mohdsaifhussain.github.io/projects/"
         },
         {
@@ -2080,22 +2606,22 @@
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/img/projects.webp",
-                  "wastedBytes": 61078.416666666664
+                  "wastedBytes": 61105.916666666664
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
-                  "wastedBytes": 31075.916666666664
+                  "wastedBytes": 31098.833333333332
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
-                  "wastedBytes": 29912.666666666664
+                  "wastedBytes": 29938.333333333332
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
-                  "wastedBytes": 18725.666666666664
+                  "wastedBytes": 18595.5
                 },
                 {
                   "cacheLifetimeMs": 600000,
@@ -2143,12 +2669,12 @@
               "id": "render-blocking-insight",
               "items": [
                 {
-                  "totalBytes": 2178,
+                  "totalBytes": 2203,
                   "url": "https://mohdsaifhussain.github.io/css/maps.css?v=1"
                 },
                 {
-                  "totalBytes": 13525,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
+                  "totalBytes": 13663,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
                   "wastedMs": 300
                 }
               ],
@@ -2166,8 +2692,8 @@
               "id": "render-blocking-resources",
               "items": [
                 {
-                  "totalBytes": 13525,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
+                  "totalBytes": 13663,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
                   "wastedMs": 150
                 }
               ],
@@ -2179,16 +2705,16 @@
               "id": "unminified-javascript",
               "items": [
                 {
-                  "totalBytes": 10350,
-                  "url": "https://mohdsaifhussain.github.io/js/sculpture.js?v=4",
-                  "wastedBytes": 2497,
-                  "wastedPercent": 24.12636838817844
+                  "totalBytes": 10241,
+                  "url": "https://mohdsaifhussain.github.io/js/viewer.js?v=2",
+                  "wastedBytes": 2692,
+                  "wastedPercent": 26.287170245160485
                 },
                 {
-                  "totalBytes": 8442,
-                  "url": "https://mohdsaifhussain.github.io/js/viewer.js?v=1",
-                  "wastedBytes": 2197,
-                  "wastedPercent": 26.02068380026241
+                  "totalBytes": 10358,
+                  "url": "https://mohdsaifhussain.github.io/js/sculpture.js?v=5",
+                  "wastedBytes": 2505,
+                  "wastedPercent": 24.182146966957095
                 }
               ],
               "score": 0.5,
@@ -2205,9 +2731,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 66631,
+                  "totalBytes": 66661,
                   "url": "https://mohdsaifhussain.github.io/assets/img/projects.webp",
-                  "wastedBytes": 61078.416666666664
+                  "wastedBytes": 61105.916666666664
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -2216,9 +2742,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 33901,
+                  "totalBytes": 33926,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
-                  "wastedBytes": 31075.916666666664
+                  "wastedBytes": 31098.833333333332
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -2227,9 +2753,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 32632,
+                  "totalBytes": 32660,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
-                  "wastedBytes": 29912.666666666664
+                  "wastedBytes": 29938.333333333332
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -2238,9 +2764,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 20428,
+                  "totalBytes": 20286,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
-                  "wastedBytes": 18725.666666666664
+                  "wastedBytes": 18595.5
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -2266,7 +2792,7 @@
                   "value": {
                     "granularity": 1,
                     "type": "numeric",
-                    "value": 1829
+                    "value": 1832
                   }
                 },
                 {
@@ -2279,7 +2805,7 @@
                       "top": 0,
                       "width": 0
                     },
-                    "lhId": "1-81-path",
+                    "lhId": "1-83-path",
                     "nodeLabel": "g > defs > g#dial-sector > path",
                     "path": "1,HTML,1,BODY,2,MAIN,0,SECTION,1,DIV,0,DIV,1,svg,2,g,0,defs,0,g,0,path",
                     "selector": "g > defs > g#dial-sector > path",
@@ -2296,14 +2822,14 @@
                 {
                   "node": {
                     "boundingRect": {
-                      "bottom": 683,
+                      "bottom": 682,
                       "height": 331,
                       "left": 33,
                       "right": 379,
-                      "top": 353,
+                      "top": 351,
                       "width": 347
                     },
-                    "lhId": "1-82-svg",
+                    "lhId": "1-84-svg",
                     "nodeLabel": "section.hero > div.studio > div.orbit > svg.stars",
                     "path": "1,HTML,1,BODY,2,MAIN,0,SECTION,1,DIV,0,DIV,0,svg",
                     "selector": "section.hero > div.studio > div.orbit > svg.stars",
@@ -2322,13 +2848,85 @@
               "title": "Avoid an excessive DOM size"
             }
           ],
-          "lcp_ms": 2102.592,
+          "lcp_ms": 2101.744,
           "performance": 99,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 245112,
+          "transfer_bytes": 247261,
           "url": "https://mohdsaifhussain.github.io/projects/"
+        },
+        {
+          "accessibility": 100,
+          "best-practices": 100,
+          "cls": 0,
+          "lcp_ms": 1652.8025,
+          "performance": 100,
+          "profile": "mobile",
+          "seo": 100,
+          "tbt_ms": 0,
+          "transfer_bytes": 155142,
+          "url": "https://mohdsaifhussain.github.io/experience/"
+        },
+        {
+          "accessibility": 100,
+          "best-practices": 100,
+          "cls": 0,
+          "lcp_ms": 1651.925,
+          "performance": 100,
+          "profile": "mobile",
+          "seo": 100,
+          "tbt_ms": 0,
+          "transfer_bytes": 155145,
+          "url": "https://mohdsaifhussain.github.io/experience/"
+        },
+        {
+          "accessibility": 100,
+          "best-practices": 100,
+          "cls": 0,
+          "lcp_ms": 1605.473,
+          "performance": 100,
+          "profile": "mobile",
+          "seo": 100,
+          "tbt_ms": 0,
+          "transfer_bytes": 155069,
+          "url": "https://mohdsaifhussain.github.io/experience/"
+        },
+        {
+          "accessibility": 100,
+          "best-practices": 100,
+          "cls": 0.0002679428119764603,
+          "lcp_ms": 1811.31,
+          "performance": 100,
+          "profile": "mobile",
+          "seo": 100,
+          "tbt_ms": 0,
+          "transfer_bytes": 192648,
+          "url": "https://mohdsaifhussain.github.io/certifications/"
+        },
+        {
+          "accessibility": 100,
+          "best-practices": 100,
+          "cls": 0,
+          "lcp_ms": 1827.837,
+          "performance": 100,
+          "profile": "mobile",
+          "seo": 100,
+          "tbt_ms": 0,
+          "transfer_bytes": 192629,
+          "url": "https://mohdsaifhussain.github.io/certifications/"
+        },
+        {
+          "accessibility": 100,
+          "best-practices": 100,
+          "cls": 0,
+          "lcp_ms": 1808.865,
+          "performance": 100,
+          "profile": "mobile",
+          "seo": 100,
+          "tbt_ms": 0,
+          "transfer_bytes": 192591,
+          "url": "https://mohdsaifhussain.github.io/certifications/"
         },
         {
           "accessibility": 100,
@@ -2337,15 +2935,15 @@
           "failed_audits": [
             {
               "category": "performance",
-              "id": "first-contentful-paint",
-              "score": 0.98,
-              "title": "First Contentful Paint"
+              "id": "largest-contentful-paint",
+              "score": 0.35,
+              "title": "Largest Contentful Paint"
             },
             {
               "category": "performance",
-              "id": "largest-contentful-paint",
-              "score": 0.96,
-              "title": "Largest Contentful Paint"
+              "id": "total-blocking-time",
+              "score": 0.99,
+              "title": "Total Blocking Time"
             },
             {
               "category": "performance",
@@ -2353,28 +2951,28 @@
               "items": [
                 {
                   "cacheLifetimeMs": 600000,
-                  "url": "https://mohdsaifhussain.github.io/assets/img/projects.webp",
-                  "wastedBytes": 61099.5
+                  "url": "https://mohdsaifhussain.github.io/assets/img/kyoto-day.webp",
+                  "wastedBytes": 341033.9166666666
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/river-day.webp",
+                  "wastedBytes": 252688.3333333333
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/pavilion-day.webp",
+                  "wastedBytes": 185031
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/NotoNastaliqUrdu-Regular.woff2",
+                  "wastedBytes": 110684.75
                 },
                 {
                   "cacheLifetimeMs": 600000,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
-                  "wastedBytes": 31076.833333333332
-                },
-                {
-                  "cacheLifetimeMs": 600000,
-                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
-                  "wastedBytes": 29899.833333333332
-                },
-                {
-                  "cacheLifetimeMs": 600000,
-                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
-                  "wastedBytes": 18554.25
-                },
-                {
-                  "cacheLifetimeMs": 600000,
-                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Regular.woff2",
-                  "wastedBytes": 18532.25
+                  "wastedBytes": 31138.25
                 }
               ],
               "score": 0,
@@ -2382,29 +2980,44 @@
             },
             {
               "category": "performance",
-              "id": "image-delivery-insight",
+              "id": "lcp-discovery-insight",
               "items": [
                 {
-                  "subItems": {
-                    "items": [
-                      {
-                        "reason": "Increasing the image compression factor could improve this image's download size.",
-                        "wastedBytes": 17828
-                      },
-                      {
-                        "reason": "This image file is larger than it needs to be (540x540) for its displayed dimensions (315x315). Use responsive images to reduce the image download size.",
-                        "wastedBytes": 43824
-                      }
-                    ],
-                    "type": "subitems"
+                  "items": {
+                    "eagerlyLoaded": {
+                      "label": "lazy load not applied",
+                      "value": true
+                    },
+                    "priorityHinted": {
+                      "label": "fetchpriority=high should be applied",
+                      "value": false
+                    },
+                    "requestDiscoverable": {
+                      "label": "Request is discoverable in initial document",
+                      "value": false
+                    }
                   },
-                  "totalBytes": 66428,
-                  "url": "https://mohdsaifhussain.github.io/assets/img/projects.webp",
-                  "wastedBytes": 49891
+                  "type": "checklist"
+                },
+                {
+                  "boundingRect": {
+                    "bottom": 420,
+                    "height": 110,
+                    "left": -41,
+                    "right": 453,
+                    "top": 309,
+                    "width": 494
+                  },
+                  "lhId": "page-0-DIV",
+                  "nodeLabel": "A boatman passes a garden pavilion on a river between the hills.",
+                  "path": "1,HTML,1,BODY,2,MAIN,0,DIV,0,SECTION,0,DIV,3,DIV",
+                  "selector": "div.anthology > section#poems > div.frontispiece > div.riverside",
+                  "snippet": "<div class=\"riverside\" role=\"img\" aria-label=\"A boatman passes a garden pavilion on a river between the hills.\">",
+                  "type": "node"
                 }
               ],
               "score": 0,
-              "title": "Improve image delivery"
+              "title": "LCP request discovery"
             },
             {
               "category": "performance",
@@ -2417,56 +3030,70 @@
               "id": "render-blocking-insight",
               "items": [
                 {
-                  "totalBytes": 2210,
-                  "url": "https://mohdsaifhussain.github.io/css/maps.css?v=1"
+                  "totalBytes": 9197,
+                  "url": "https://mohdsaifhussain.github.io/css/reader.css?v=4"
                 },
                 {
-                  "totalBytes": 13525,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
-                  "wastedMs": 300
+                  "totalBytes": 13626,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9"
                 }
               ],
-              "score": 0,
+              "score": 0.5,
               "title": "Render blocking requests"
             },
             {
               "category": "performance",
               "id": "interactive",
-              "score": 0.99,
+              "score": 0.81,
               "title": "Time to Interactive"
             },
             {
               "category": "performance",
-              "id": "render-blocking-resources",
-              "items": [
-                {
-                  "totalBytes": 13525,
-                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=7",
-                  "wastedMs": 150
-                }
-              ],
-              "score": 0,
-              "title": "Eliminate render-blocking resources"
+              "id": "max-potential-fid",
+              "score": 0.93,
+              "title": "Max Potential First Input Delay"
             },
             {
               "category": "performance",
-              "id": "unminified-javascript",
+              "id": "unused-css-rules",
               "items": [
                 {
-                  "totalBytes": 10350,
-                  "url": "https://mohdsaifhussain.github.io/js/sculpture.js?v=4",
-                  "wastedBytes": 2497,
-                  "wastedPercent": 24.12636838817844
-                },
-                {
-                  "totalBytes": 8442,
-                  "url": "https://mohdsaifhussain.github.io/js/viewer.js?v=1",
-                  "wastedBytes": 2197,
-                  "wastedPercent": 26.02068380026241
+                  "totalBytes": 13427,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
+                  "wastedBytes": 10389,
+                  "wastedPercent": 77.374188668625
                 }
               ],
               "score": 0.5,
-              "title": "Minify JavaScript"
+              "title": "Reduce unused CSS"
+            },
+            {
+              "category": "performance",
+              "id": "prioritize-lcp-image",
+              "items": [
+                {
+                  "node": {
+                    "boundingRect": {
+                      "bottom": 420,
+                      "height": 110,
+                      "left": -41,
+                      "right": 453,
+                      "top": 309,
+                      "width": 494
+                    },
+                    "lhId": "page-0-DIV",
+                    "nodeLabel": "A boatman passes a garden pavilion on a river between the hills.",
+                    "path": "1,HTML,1,BODY,2,MAIN,0,DIV,0,SECTION,0,DIV,3,DIV",
+                    "selector": "div.anthology > section#poems > div.frontispiece > div.riverside",
+                    "snippet": "<div class=\"riverside\" role=\"img\" aria-label=\"A boatman passes a garden pavilion on a river between the hills.\">",
+                    "type": "node"
+                  },
+                  "url": "https://mohdsaifhussain.github.io/assets/img/river-day.webp",
+                  "wastedMs": 0
+                }
+              ],
+              "score": 0.5,
+              "title": "Preload Largest Contentful Paint image"
             },
             {
               "category": "performance",
@@ -2479,9 +3106,9 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 66654,
-                  "url": "https://mohdsaifhussain.github.io/assets/img/projects.webp",
-                  "wastedBytes": 61099.5
+                  "totalBytes": 372037,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/kyoto-day.webp",
+                  "wastedBytes": 341033.9166666666
                 },
                 {
                   "cacheHitProbability": 0.08333333333333333,
@@ -2490,42 +3117,42 @@
                     "max-age": 600,
                     "type": "debugdata"
                   },
-                  "totalBytes": 33902,
+                  "totalBytes": 275660,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/river-day.webp",
+                  "wastedBytes": 252688.3333333333
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 201852,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/pavilion-day.webp",
+                  "wastedBytes": 185031
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 120747,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/NotoNastaliqUrdu-Regular.woff2",
+                  "wastedBytes": 110684.75
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 33969,
                   "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
-                  "wastedBytes": 31076.833333333332
-                },
-                {
-                  "cacheHitProbability": 0.08333333333333333,
-                  "cacheLifetimeMs": 600000,
-                  "debugData": {
-                    "max-age": 600,
-                    "type": "debugdata"
-                  },
-                  "totalBytes": 32618,
-                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
-                  "wastedBytes": 29899.833333333332
-                },
-                {
-                  "cacheHitProbability": 0.08333333333333333,
-                  "cacheLifetimeMs": 600000,
-                  "debugData": {
-                    "max-age": 600,
-                    "type": "debugdata"
-                  },
-                  "totalBytes": 20241,
-                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
-                  "wastedBytes": 18554.25
-                },
-                {
-                  "cacheHitProbability": 0.08333333333333333,
-                  "cacheLifetimeMs": 600000,
-                  "debugData": {
-                    "max-age": 600,
-                    "type": "debugdata"
-                  },
-                  "totalBytes": 20217,
-                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Regular.woff2",
-                  "wastedBytes": 18532.25
+                  "wastedBytes": 31138.25
                 }
               ],
               "score": 0.5,
@@ -2540,7 +3167,7 @@
                   "value": {
                     "granularity": 1,
                     "type": "numeric",
-                    "value": 1829
+                    "value": 1056
                   }
                 },
                 {
@@ -2553,343 +3180,1135 @@
                       "top": 0,
                       "width": 0
                     },
-                    "lhId": "1-81-path",
-                    "nodeLabel": "g > defs > g#dial-sector > path",
-                    "path": "1,HTML,1,BODY,2,MAIN,0,SECTION,1,DIV,0,DIV,1,svg,2,g,0,defs,0,g,0,path",
-                    "selector": "g > defs > g#dial-sector > path",
-                    "snippet": "<path d=\"M300 19v10\" transform=\"rotate(0.0 300 300)\" stroke-opacity=\"0.86\">",
+                    "lhId": "1-46-path",
+                    "nodeLabel": "g.torso > g.profile > g > path",
+                    "path": "1,HTML,1,BODY,2,MAIN,0,DIV,3,SECTION,2,DIV,0,DIV,1,DIV,3,DIV,0,svg,0,g,0,g,1,g,2,g,0,g,0,g,0,path",
+                    "selector": "g.torso > g.profile > g > path",
+                    "snippet": "<path d=\"M-24 -126Q-25 -157 -2 -164Q21 -168 26 -148L24 -137L32 -124L27 -123L26 -114\u2026\" stroke-width=\"1.45\" stroke=\"var(--pigment-dark)\" fill=\"var(--pigment-skin)\">",
                     "type": "node"
                   },
                   "statistic": "Maximum DOM Depth",
                   "value": {
                     "granularity": 1,
                     "type": "numeric",
-                    "value": 10
+                    "value": 16
                   }
                 },
                 {
                   "node": {
                     "boundingRect": {
-                      "bottom": 683,
-                      "height": 331,
-                      "left": 33,
-                      "right": 379,
-                      "top": 353,
-                      "width": 347
+                      "bottom": 0,
+                      "height": 0,
+                      "left": 0,
+                      "right": 0,
+                      "top": 0,
+                      "width": 0
                     },
-                    "lhId": "1-82-svg",
-                    "nodeLabel": "section.hero > div.studio > div.orbit > svg.stars",
-                    "path": "1,HTML,1,BODY,2,MAIN,0,SECTION,1,DIV,0,DIV,0,svg",
-                    "selector": "section.hero > div.studio > div.orbit > svg.stars",
-                    "snippet": "<svg class=\"stars\" viewBox=\"0 0 820 660\" fill=\"currentColor\" aria-hidden=\"true\">",
+                    "lhId": "1-47-g",
+                    "nodeLabel": "div.scene > div.scene > svg > g",
+                    "path": "1,HTML,1,BODY,2,MAIN,0,DIV,3,SECTION,2,DIV,0,DIV,1,DIV,1,DIV,0,svg,0,g",
+                    "selector": "div.scene > div.scene > svg > g",
+                    "snippet": "<g transform=\"translate(177 0)\">",
                     "type": "node"
                   },
                   "statistic": "Maximum Child Elements",
                   "value": {
                     "granularity": 1,
                     "type": "numeric",
-                    "value": 217
+                    "value": 16
                   }
                 }
               ],
               "score": 0.5,
               "title": "Avoid an excessive DOM size"
+            },
+            {
+              "category": "performance",
+              "id": "largest-contentful-paint-element",
+              "items": [
+                {
+                  "headings": [
+                    {
+                      "key": "node",
+                      "label": "Element",
+                      "valueType": "node"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "node": {
+                        "boundingRect": {
+                          "bottom": 420,
+                          "height": 110,
+                          "left": -41,
+                          "right": 453,
+                          "top": 309,
+                          "width": 494
+                        },
+                        "lhId": "page-0-DIV",
+                        "nodeLabel": "A boatman passes a garden pavilion on a river between the hills.",
+                        "path": "1,HTML,1,BODY,2,MAIN,0,DIV,0,SECTION,0,DIV,3,DIV",
+                        "selector": "div.anthology > section#poems > div.frontispiece > div.riverside",
+                        "snippet": "<div class=\"riverside\" role=\"img\" aria-label=\"A boatman passes a garden pavilion on a river between the hills.\">",
+                        "type": "node"
+                      }
+                    }
+                  ],
+                  "type": "table"
+                },
+                {
+                  "headings": [
+                    {
+                      "key": "phase",
+                      "label": "Phase",
+                      "valueType": "text"
+                    },
+                    {
+                      "key": "percent",
+                      "label": "% of LCP",
+                      "valueType": "text"
+                    },
+                    {
+                      "key": "timing",
+                      "label": "Timing",
+                      "valueType": "ms"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "percent": "15%",
+                      "phase": "TTFB",
+                      "timing": 693.688
+                    },
+                    {
+                      "percent": "43%",
+                      "phase": "Load Delay",
+                      "timing": 1977.7806160825348
+                    },
+                    {
+                      "percent": "36%",
+                      "phase": "Load Time",
+                      "timing": 1653.7322256445905
+                    },
+                    {
+                      "percent": "6%",
+                      "phase": "Render Delay",
+                      "timing": 268.4871582728747
+                    }
+                  ],
+                  "type": "table"
+                }
+              ],
+              "score": 0,
+              "title": "Largest Contentful Paint element"
             }
           ],
-          "lcp_ms": 2105.09,
-          "performance": 99,
+          "lcp_ms": 4593.688,
+          "performance": 83,
           "profile": "mobile",
           "seo": 100,
-          "tbt_ms": 0,
-          "transfer_bytes": 245358,
-          "url": "https://mohdsaifhussain.github.io/projects/"
+          "tbt_ms": 67.00000000000011,
+          "transfer_bytes": 1120326,
+          "url": "https://mohdsaifhussain.github.io/poetry/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1628.153,
-          "performance": 100,
+          "failed_audits": [
+            {
+              "category": "performance",
+              "id": "largest-contentful-paint",
+              "score": 0.65,
+              "title": "Largest Contentful Paint"
+            },
+            {
+              "category": "performance",
+              "id": "cache-insight",
+              "items": [
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/river-day.webp",
+                  "wastedBytes": 252680.0833333333
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/NotoNastaliqUrdu-Regular.woff2",
+                  "wastedBytes": 110759.91666666666
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
+                  "wastedBytes": 31137.333333333332
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
+                  "wastedBytes": 29943.833333333332
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
+                  "wastedBytes": 18668.833333333332
+                }
+              ],
+              "score": 0,
+              "title": "Use efficient cache lifetimes"
+            },
+            {
+              "category": "performance",
+              "id": "lcp-discovery-insight",
+              "items": [
+                {
+                  "items": {
+                    "eagerlyLoaded": {
+                      "label": "lazy load not applied",
+                      "value": true
+                    },
+                    "priorityHinted": {
+                      "label": "fetchpriority=high should be applied",
+                      "value": false
+                    },
+                    "requestDiscoverable": {
+                      "label": "Request is discoverable in initial document",
+                      "value": false
+                    }
+                  },
+                  "type": "checklist"
+                },
+                {
+                  "boundingRect": {
+                    "bottom": 420,
+                    "height": 110,
+                    "left": -41,
+                    "right": 453,
+                    "top": 309,
+                    "width": 494
+                  },
+                  "lhId": "page-0-DIV",
+                  "nodeLabel": "A boatman passes a garden pavilion on a river between the hills.",
+                  "path": "1,HTML,1,BODY,2,MAIN,0,DIV,0,SECTION,0,DIV,3,DIV",
+                  "selector": "div.anthology > section#poems > div.frontispiece > div.riverside",
+                  "snippet": "<div class=\"riverside\" role=\"img\" aria-label=\"A boatman passes a garden pavilion on a river between the hills.\">",
+                  "type": "node"
+                }
+              ],
+              "score": 0,
+              "title": "LCP request discovery"
+            },
+            {
+              "category": "performance",
+              "id": "network-dependency-tree-insight",
+              "score": 0,
+              "title": "Network dependency tree"
+            },
+            {
+              "category": "performance",
+              "id": "render-blocking-insight",
+              "items": [
+                {
+                  "totalBytes": 9234,
+                  "url": "https://mohdsaifhussain.github.io/css/reader.css?v=4"
+                },
+                {
+                  "totalBytes": 13613,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9"
+                }
+              ],
+              "score": 0.5,
+              "title": "Render blocking requests"
+            },
+            {
+              "category": "performance",
+              "id": "interactive",
+              "score": 0.92,
+              "title": "Time to Interactive"
+            },
+            {
+              "category": "performance",
+              "id": "unused-css-rules",
+              "items": [
+                {
+                  "totalBytes": 13427,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
+                  "wastedBytes": 10389,
+                  "wastedPercent": 77.374188668625
+                }
+              ],
+              "score": 0.5,
+              "title": "Reduce unused CSS"
+            },
+            {
+              "category": "performance",
+              "id": "prioritize-lcp-image",
+              "items": [
+                {
+                  "node": {
+                    "boundingRect": {
+                      "bottom": 420,
+                      "height": 110,
+                      "left": -41,
+                      "right": 453,
+                      "top": 309,
+                      "width": 494
+                    },
+                    "lhId": "page-0-DIV",
+                    "nodeLabel": "A boatman passes a garden pavilion on a river between the hills.",
+                    "path": "1,HTML,1,BODY,2,MAIN,0,DIV,0,SECTION,0,DIV,3,DIV",
+                    "selector": "div.anthology > section#poems > div.frontispiece > div.riverside",
+                    "snippet": "<div class=\"riverside\" role=\"img\" aria-label=\"A boatman passes a garden pavilion on a river between the hills.\">",
+                    "type": "node"
+                  },
+                  "url": "https://mohdsaifhussain.github.io/assets/img/river-day.webp",
+                  "wastedMs": 0
+                }
+              ],
+              "score": 0.5,
+              "title": "Preload Largest Contentful Paint image"
+            },
+            {
+              "category": "performance",
+              "id": "uses-long-cache-ttl",
+              "items": [
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 275651,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/river-day.webp",
+                  "wastedBytes": 252680.0833333333
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 120829,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/NotoNastaliqUrdu-Regular.woff2",
+                  "wastedBytes": 110759.91666666666
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 33968,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
+                  "wastedBytes": 31137.333333333332
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 32666,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
+                  "wastedBytes": 29943.833333333332
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 20366,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
+                  "wastedBytes": 18668.833333333332
+                }
+              ],
+              "score": 0.5,
+              "title": "Serve static assets with an efficient cache policy"
+            },
+            {
+              "category": "performance",
+              "id": "dom-size",
+              "items": [
+                {
+                  "statistic": "Total DOM Elements",
+                  "value": {
+                    "granularity": 1,
+                    "type": "numeric",
+                    "value": 1056
+                  }
+                },
+                {
+                  "node": {
+                    "boundingRect": {
+                      "bottom": 0,
+                      "height": 0,
+                      "left": 0,
+                      "right": 0,
+                      "top": 0,
+                      "width": 0
+                    },
+                    "lhId": "1-46-path",
+                    "nodeLabel": "g.torso > g.profile > g > path",
+                    "path": "1,HTML,1,BODY,2,MAIN,0,DIV,3,SECTION,2,DIV,0,DIV,1,DIV,3,DIV,0,svg,0,g,0,g,1,g,2,g,0,g,0,g,0,path",
+                    "selector": "g.torso > g.profile > g > path",
+                    "snippet": "<path d=\"M-24 -126Q-25 -157 -2 -164Q21 -168 26 -148L24 -137L32 -124L27 -123L26 -114\u2026\" stroke-width=\"1.45\" stroke=\"var(--pigment-dark)\" fill=\"var(--pigment-skin)\">",
+                    "type": "node"
+                  },
+                  "statistic": "Maximum DOM Depth",
+                  "value": {
+                    "granularity": 1,
+                    "type": "numeric",
+                    "value": 16
+                  }
+                },
+                {
+                  "node": {
+                    "boundingRect": {
+                      "bottom": 0,
+                      "height": 0,
+                      "left": 0,
+                      "right": 0,
+                      "top": 0,
+                      "width": 0
+                    },
+                    "lhId": "1-47-g",
+                    "nodeLabel": "div.scene > div.scene > svg > g",
+                    "path": "1,HTML,1,BODY,2,MAIN,0,DIV,3,SECTION,2,DIV,0,DIV,1,DIV,1,DIV,0,svg,0,g",
+                    "selector": "div.scene > div.scene > svg > g",
+                    "snippet": "<g transform=\"translate(177 0)\">",
+                    "type": "node"
+                  },
+                  "statistic": "Maximum Child Elements",
+                  "value": {
+                    "granularity": 1,
+                    "type": "numeric",
+                    "value": 16
+                  }
+                }
+              ],
+              "score": 0.5,
+              "title": "Avoid an excessive DOM size"
+            },
+            {
+              "category": "performance",
+              "id": "largest-contentful-paint-element",
+              "items": [
+                {
+                  "headings": [
+                    {
+                      "key": "node",
+                      "label": "Element",
+                      "valueType": "node"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "node": {
+                        "boundingRect": {
+                          "bottom": 420,
+                          "height": 110,
+                          "left": -41,
+                          "right": 453,
+                          "top": 309,
+                          "width": 494
+                        },
+                        "lhId": "page-0-DIV",
+                        "nodeLabel": "A boatman passes a garden pavilion on a river between the hills.",
+                        "path": "1,HTML,1,BODY,2,MAIN,0,DIV,0,SECTION,0,DIV,3,DIV",
+                        "selector": "div.anthology > section#poems > div.frontispiece > div.riverside",
+                        "snippet": "<div class=\"riverside\" role=\"img\" aria-label=\"A boatman passes a garden pavilion on a river between the hills.\">",
+                        "type": "node"
+                      }
+                    }
+                  ],
+                  "type": "table"
+                },
+                {
+                  "headings": [
+                    {
+                      "key": "phase",
+                      "label": "Phase",
+                      "valueType": "text"
+                    },
+                    {
+                      "key": "percent",
+                      "label": "% of LCP",
+                      "valueType": "text"
+                    },
+                    {
+                      "key": "timing",
+                      "label": "Timing",
+                      "valueType": "ms"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "percent": "17%",
+                      "phase": "TTFB",
+                      "timing": 601.5335
+                    },
+                    {
+                      "percent": "39%",
+                      "phase": "Load Delay",
+                      "timing": 1334.0100285811563
+                    },
+                    {
+                      "percent": "5%",
+                      "phase": "Load Time",
+                      "timing": 172.85211583481578
+                    },
+                    {
+                      "percent": "39%",
+                      "phase": "Render Delay",
+                      "timing": 1343.1378555840279
+                    }
+                  ],
+                  "type": "table"
+                }
+              ],
+              "score": 0,
+              "title": "Largest Contentful Paint element"
+            }
+          ],
+          "lcp_ms": 3451.5335,
+          "performance": 91,
           "profile": "mobile",
           "seo": 100,
-          "tbt_ms": 0,
-          "transfer_bytes": 153133,
-          "url": "https://mohdsaifhussain.github.io/experience/"
+          "tbt_ms": 13,
+          "transfer_bytes": 546287,
+          "url": "https://mohdsaifhussain.github.io/poetry/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1502.6855,
-          "performance": 100,
+          "failed_audits": [
+            {
+              "category": "performance",
+              "id": "first-contentful-paint",
+              "score": 0.99,
+              "title": "First Contentful Paint"
+            },
+            {
+              "category": "performance",
+              "id": "largest-contentful-paint",
+              "score": 0.64,
+              "title": "Largest Contentful Paint"
+            },
+            {
+              "category": "performance",
+              "id": "cache-insight",
+              "items": [
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/river-day.webp",
+                  "wastedBytes": 252703
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/NotoNastaliqUrdu-Regular.woff2",
+                  "wastedBytes": 110809.41666666666
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
+                  "wastedBytes": 31248.25
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
+                  "wastedBytes": 29895.25
+                },
+                {
+                  "cacheLifetimeMs": 600000,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
+                  "wastedBytes": 18600.083333333332
+                }
+              ],
+              "score": 0,
+              "title": "Use efficient cache lifetimes"
+            },
+            {
+              "category": "performance",
+              "id": "lcp-discovery-insight",
+              "items": [
+                {
+                  "items": {
+                    "eagerlyLoaded": {
+                      "label": "lazy load not applied",
+                      "value": true
+                    },
+                    "priorityHinted": {
+                      "label": "fetchpriority=high should be applied",
+                      "value": false
+                    },
+                    "requestDiscoverable": {
+                      "label": "Request is discoverable in initial document",
+                      "value": false
+                    }
+                  },
+                  "type": "checklist"
+                },
+                {
+                  "boundingRect": {
+                    "bottom": 420,
+                    "height": 110,
+                    "left": -41,
+                    "right": 453,
+                    "top": 309,
+                    "width": 494
+                  },
+                  "lhId": "page-0-DIV",
+                  "nodeLabel": "A boatman passes a garden pavilion on a river between the hills.",
+                  "path": "1,HTML,1,BODY,2,MAIN,0,DIV,0,SECTION,0,DIV,3,DIV",
+                  "selector": "div.anthology > section#poems > div.frontispiece > div.riverside",
+                  "snippet": "<div class=\"riverside\" role=\"img\" aria-label=\"A boatman passes a garden pavilion on a river between the hills.\">",
+                  "type": "node"
+                }
+              ],
+              "score": 0,
+              "title": "LCP request discovery"
+            },
+            {
+              "category": "performance",
+              "id": "network-dependency-tree-insight",
+              "score": 0,
+              "title": "Network dependency tree"
+            },
+            {
+              "category": "performance",
+              "id": "render-blocking-insight",
+              "items": [
+                {
+                  "totalBytes": 9188,
+                  "url": "https://mohdsaifhussain.github.io/css/reader.css?v=4"
+                },
+                {
+                  "totalBytes": 13582,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9"
+                }
+              ],
+              "score": 0.5,
+              "title": "Render blocking requests"
+            },
+            {
+              "category": "performance",
+              "id": "interactive",
+              "score": 0.92,
+              "title": "Time to Interactive"
+            },
+            {
+              "category": "performance",
+              "id": "unused-css-rules",
+              "items": [
+                {
+                  "totalBytes": 13427,
+                  "url": "https://mohdsaifhussain.github.io/css/site.css?v=9",
+                  "wastedBytes": 10389,
+                  "wastedPercent": 77.374188668625
+                }
+              ],
+              "score": 0,
+              "title": "Reduce unused CSS"
+            },
+            {
+              "category": "performance",
+              "id": "prioritize-lcp-image",
+              "items": [
+                {
+                  "node": {
+                    "boundingRect": {
+                      "bottom": 420,
+                      "height": 110,
+                      "left": -41,
+                      "right": 453,
+                      "top": 309,
+                      "width": 494
+                    },
+                    "lhId": "page-0-DIV",
+                    "nodeLabel": "A boatman passes a garden pavilion on a river between the hills.",
+                    "path": "1,HTML,1,BODY,2,MAIN,0,DIV,0,SECTION,0,DIV,3,DIV",
+                    "selector": "div.anthology > section#poems > div.frontispiece > div.riverside",
+                    "snippet": "<div class=\"riverside\" role=\"img\" aria-label=\"A boatman passes a garden pavilion on a river between the hills.\">",
+                    "type": "node"
+                  },
+                  "url": "https://mohdsaifhussain.github.io/assets/img/river-day.webp",
+                  "wastedMs": 0
+                }
+              ],
+              "score": 0.5,
+              "title": "Preload Largest Contentful Paint image"
+            },
+            {
+              "category": "performance",
+              "id": "uses-long-cache-ttl",
+              "items": [
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 275676,
+                  "url": "https://mohdsaifhussain.github.io/assets/img/river-day.webp",
+                  "wastedBytes": 252703
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 120883,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/NotoNastaliqUrdu-Regular.woff2",
+                  "wastedBytes": 110809.41666666666
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 34089,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Italic.woff2",
+                  "wastedBytes": 31248.25
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 32613,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/InstrumentSerif-Regular.woff2",
+                  "wastedBytes": 29895.25
+                },
+                {
+                  "cacheHitProbability": 0.08333333333333333,
+                  "cacheLifetimeMs": 600000,
+                  "debugData": {
+                    "max-age": 600,
+                    "type": "debugdata"
+                  },
+                  "totalBytes": 20291,
+                  "url": "https://mohdsaifhussain.github.io/assets/fonts/IBMPlexMono-Medium.woff2",
+                  "wastedBytes": 18600.083333333332
+                }
+              ],
+              "score": 0.5,
+              "title": "Serve static assets with an efficient cache policy"
+            },
+            {
+              "category": "performance",
+              "id": "dom-size",
+              "items": [
+                {
+                  "statistic": "Total DOM Elements",
+                  "value": {
+                    "granularity": 1,
+                    "type": "numeric",
+                    "value": 1056
+                  }
+                },
+                {
+                  "node": {
+                    "boundingRect": {
+                      "bottom": 0,
+                      "height": 0,
+                      "left": 0,
+                      "right": 0,
+                      "top": 0,
+                      "width": 0
+                    },
+                    "lhId": "1-46-path",
+                    "nodeLabel": "g.torso > g.profile > g > path",
+                    "path": "1,HTML,1,BODY,2,MAIN,0,DIV,3,SECTION,2,DIV,0,DIV,1,DIV,3,DIV,0,svg,0,g,0,g,1,g,2,g,0,g,0,g,0,path",
+                    "selector": "g.torso > g.profile > g > path",
+                    "snippet": "<path d=\"M-24 -126Q-25 -157 -2 -164Q21 -168 26 -148L24 -137L32 -124L27 -123L26 -114\u2026\" stroke-width=\"1.45\" stroke=\"var(--pigment-dark)\" fill=\"var(--pigment-skin)\">",
+                    "type": "node"
+                  },
+                  "statistic": "Maximum DOM Depth",
+                  "value": {
+                    "granularity": 1,
+                    "type": "numeric",
+                    "value": 16
+                  }
+                },
+                {
+                  "node": {
+                    "boundingRect": {
+                      "bottom": 0,
+                      "height": 0,
+                      "left": 0,
+                      "right": 0,
+                      "top": 0,
+                      "width": 0
+                    },
+                    "lhId": "1-47-g",
+                    "nodeLabel": "div.scene > div.scene > svg > g",
+                    "path": "1,HTML,1,BODY,2,MAIN,0,DIV,3,SECTION,2,DIV,0,DIV,1,DIV,1,DIV,0,svg,0,g",
+                    "selector": "div.scene > div.scene > svg > g",
+                    "snippet": "<g transform=\"translate(177 0)\">",
+                    "type": "node"
+                  },
+                  "statistic": "Maximum Child Elements",
+                  "value": {
+                    "granularity": 1,
+                    "type": "numeric",
+                    "value": 16
+                  }
+                }
+              ],
+              "score": 0.5,
+              "title": "Avoid an excessive DOM size"
+            },
+            {
+              "category": "performance",
+              "id": "largest-contentful-paint-element",
+              "items": [
+                {
+                  "headings": [
+                    {
+                      "key": "node",
+                      "label": "Element",
+                      "valueType": "node"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "node": {
+                        "boundingRect": {
+                          "bottom": 420,
+                          "height": 110,
+                          "left": -41,
+                          "right": 453,
+                          "top": 309,
+                          "width": 494
+                        },
+                        "lhId": "page-0-DIV",
+                        "nodeLabel": "A boatman passes a garden pavilion on a river between the hills.",
+                        "path": "1,HTML,1,BODY,2,MAIN,0,DIV,0,SECTION,0,DIV,3,DIV",
+                        "selector": "div.anthology > section#poems > div.frontispiece > div.riverside",
+                        "snippet": "<div class=\"riverside\" role=\"img\" aria-label=\"A boatman passes a garden pavilion on a river between the hills.\">",
+                        "type": "node"
+                      }
+                    }
+                  ],
+                  "type": "table"
+                },
+                {
+                  "headings": [
+                    {
+                      "key": "phase",
+                      "label": "Phase",
+                      "valueType": "text"
+                    },
+                    {
+                      "key": "percent",
+                      "label": "% of LCP",
+                      "valueType": "text"
+                    },
+                    {
+                      "key": "timing",
+                      "label": "Timing",
+                      "valueType": "ms"
+                    }
+                  ],
+                  "items": [
+                    {
+                      "percent": "17%",
+                      "phase": "TTFB",
+                      "timing": 600
+                    },
+                    {
+                      "percent": "36%",
+                      "phase": "Load Delay",
+                      "timing": 1263.4346788229457
+                    },
+                    {
+                      "percent": "5%",
+                      "phase": "Load Time",
+                      "timing": 191.8103962356065
+                    },
+                    {
+                      "percent": "41%",
+                      "phase": "Render Delay",
+                      "timing": 1447.7549249414478
+                    }
+                  ],
+                  "type": "table"
+                }
+              ],
+              "score": 0,
+              "title": "Largest Contentful Paint element"
+            }
+          ],
+          "lcp_ms": 3503,
+          "performance": 91,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 153095,
-          "url": "https://mohdsaifhussain.github.io/experience/"
+          "transfer_bytes": 546264,
+          "url": "https://mohdsaifhussain.github.io/poetry/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1502.818,
+          "lcp_ms": 1714.096,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
-          "tbt_ms": 0,
-          "transfer_bytes": 153123,
-          "url": "https://mohdsaifhussain.github.io/experience/"
-        },
-        {
-          "accessibility": 100,
-          "best-practices": 100,
-          "cls": 0,
-          "lcp_ms": 1862.317,
-          "performance": 100,
-          "profile": "mobile",
-          "seo": 100,
-          "tbt_ms": 0,
-          "transfer_bytes": 190921,
-          "url": "https://mohdsaifhussain.github.io/certifications/"
-        },
-        {
-          "accessibility": 100,
-          "best-practices": 100,
-          "cls": 0,
-          "lcp_ms": 1807.2530000000002,
-          "performance": 100,
-          "profile": "mobile",
-          "seo": 100,
-          "tbt_ms": 0,
-          "transfer_bytes": 190644,
-          "url": "https://mohdsaifhussain.github.io/certifications/"
-        },
-        {
-          "accessibility": 100,
-          "best-practices": 100,
-          "cls": 0,
-          "lcp_ms": 1803.692,
-          "performance": 100,
-          "profile": "mobile",
-          "seo": 100,
-          "tbt_ms": 0,
-          "transfer_bytes": 190733,
-          "url": "https://mohdsaifhussain.github.io/certifications/"
-        },
-        {
-          "accessibility": 100,
-          "best-practices": 100,
-          "cls": 0,
-          "lcp_ms": 1622.3220000000001,
-          "performance": 100,
-          "profile": "mobile",
-          "seo": 100,
-          "tbt_ms": 2.0000000000001137,
-          "transfer_bytes": 170122,
+          "tbt_ms": 15,
+          "transfer_bytes": 165377,
           "url": "https://mohdsaifhussain.github.io/audit/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1679.005,
+          "lcp_ms": 1681.5375,
+          "performance": 100,
+          "profile": "mobile",
+          "seo": 100,
+          "tbt_ms": 7,
+          "transfer_bytes": 165304,
+          "url": "https://mohdsaifhussain.github.io/audit/"
+        },
+        {
+          "accessibility": 100,
+          "best-practices": 100,
+          "cls": 0,
+          "lcp_ms": 1729,
           "performance": 100,
           "profile": "mobile",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 170125,
+          "transfer_bytes": 165303,
           "url": "https://mohdsaifhussain.github.io/audit/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 1677.3339999999998,
-          "performance": 100,
-          "profile": "mobile",
-          "seo": 100,
-          "tbt_ms": 10,
-          "transfer_bytes": 170103,
-          "url": "https://mohdsaifhussain.github.io/audit/"
-        },
-        {
-          "accessibility": 100,
-          "best-practices": 100,
-          "cls": 0,
-          "lcp_ms": 405.71950000000004,
+          "lcp_ms": 406.3175,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 227024,
+          "transfer_bytes": 228896,
           "url": "https://mohdsaifhussain.github.io/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 406.8025,
+          "lcp_ms": 444,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 227017,
+          "transfer_bytes": 228849,
           "url": "https://mohdsaifhussain.github.io/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 409.775,
+          "lcp_ms": 418.1245,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 226978,
+          "transfer_bytes": 228864,
           "url": "https://mohdsaifhussain.github.io/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 443.81,
+          "lcp_ms": 402.252,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 245353,
+          "transfer_bytes": 247408,
           "url": "https://mohdsaifhussain.github.io/projects/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 441.449,
+          "lcp_ms": 440.322,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 245436,
+          "transfer_bytes": 247344,
+          "url": "https://mohdsaifhussain.github.io/projects/"
+        },
+        {
+          "accessibility": 100,
+          "best-practices": 100,
+          "cls": 0.000959031984109716,
+          "lcp_ms": 375.51099999999997,
+          "performance": 100,
+          "profile": "desktop",
+          "seo": 100,
+          "tbt_ms": 0,
+          "transfer_bytes": 193234,
           "url": "https://mohdsaifhussain.github.io/projects/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 442.711,
+          "lcp_ms": 367.1125,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 245461,
-          "url": "https://mohdsaifhussain.github.io/projects/"
-        },
-        {
-          "accessibility": 100,
-          "best-practices": 100,
-          "cls": 0,
-          "lcp_ms": 364.7895,
-          "performance": 100,
-          "profile": "desktop",
-          "seo": 100,
-          "tbt_ms": 0,
-          "transfer_bytes": 153164,
+          "transfer_bytes": 155038,
           "url": "https://mohdsaifhussain.github.io/experience/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 364.30150000000003,
+          "lcp_ms": 382.8935,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 153132,
+          "transfer_bytes": 155068,
           "url": "https://mohdsaifhussain.github.io/experience/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 363.692,
+          "lcp_ms": 374.4355,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 153131,
+          "transfer_bytes": 155064,
           "url": "https://mohdsaifhussain.github.io/experience/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 402.918,
+          "lcp_ms": 367.45500000000004,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 190726,
+          "transfer_bytes": 192701,
           "url": "https://mohdsaifhussain.github.io/certifications/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 403.576,
+          "lcp_ms": 371.25800000000004,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 190728,
+          "transfer_bytes": 192627,
           "url": "https://mohdsaifhussain.github.io/certifications/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 403.51800000000003,
+          "lcp_ms": 372.21000000000004,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 190893,
+          "transfer_bytes": 192606,
           "url": "https://mohdsaifhussain.github.io/certifications/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 364.203,
+          "lcp_ms": 694.6715,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 170127,
+          "transfer_bytes": 1120337,
+          "url": "https://mohdsaifhussain.github.io/poetry/"
+        },
+        {
+          "accessibility": 100,
+          "best-practices": 100,
+          "cls": 0,
+          "lcp_ms": 640.046,
+          "performance": 100,
+          "profile": "desktop",
+          "seo": 100,
+          "tbt_ms": 0,
+          "transfer_bytes": 546234,
+          "url": "https://mohdsaifhussain.github.io/poetry/"
+        },
+        {
+          "accessibility": 100,
+          "best-practices": 100,
+          "cls": 0,
+          "lcp_ms": 640.3455,
+          "performance": 100,
+          "profile": "desktop",
+          "seo": 100,
+          "tbt_ms": 0,
+          "transfer_bytes": 546283,
+          "url": "https://mohdsaifhussain.github.io/poetry/"
+        },
+        {
+          "accessibility": 100,
+          "best-practices": 100,
+          "cls": 0,
+          "lcp_ms": 390,
+          "performance": 100,
+          "profile": "desktop",
+          "seo": 100,
+          "tbt_ms": 0,
+          "transfer_bytes": 165335,
           "url": "https://mohdsaifhussain.github.io/audit/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 361.877,
+          "lcp_ms": 375.15549999999996,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 170110,
+          "transfer_bytes": 165312,
           "url": "https://mohdsaifhussain.github.io/audit/"
         },
         {
           "accessibility": 100,
           "best-practices": 100,
           "cls": 0,
-          "lcp_ms": 363.15700000000004,
+          "lcp_ms": 375.866,
           "performance": 100,
           "profile": "desktop",
           "seo": 100,
           "tbt_ms": 0,
-          "transfer_bytes": 170116,
+          "transfer_bytes": 165281,
           "url": "https://mohdsaifhussain.github.io/audit/"
         }
       ],
@@ -2899,7 +4318,7 @@
       "worst": {
         "accessibility": 100,
         "best-practices": 100,
-        "performance": 99,
+        "performance": 91,
         "seo": 100
       }
     },
@@ -2910,8 +4329,8 @@
   },
   "gates": {
     "_generated": "Machine-written by tools/gate_status.py from real gate exit codes. NEVER hand-edited. A row with no producer is absent here and renders its declared basis on /audit, never a verification mark.",
-    "as_of": "2026-12-25T14:44:19Z",
-    "commit": "464c9a74188979126bef5fa2a8577b39c4445d77",
+    "as_of": "2026-12-27T01:03:04Z",
+    "commit": "a6d12972eb78d7c53647254bc2bd2c6a131ebecf",
     "results": {
       "anchored": {
         "conditions": "C-27, C-35",
@@ -2958,9 +4377,9 @@
     "axe": "0 violations",
     "cls": "0.000 (worst median)",
     "contrast": "dark: AA met; 7:1 met in full \u00b7 light: AA met; 7:1 met in full \u00b7 dark-hc: AA met; 7:1 met in full \u00b7 light-hc: AA met; 7:1 met in full",
-    "lcp": "2.10 s (worst median)",
-    "lighthouse": "99 / 100 / 100 / 100",
-    "transfer": "227,017 B",
+    "lcp": "3.50 s (worst median)",
+    "lighthouse": "91 / 100 / 100 / 100",
+    "transfer": "228,864 B",
     "validator": "0 errors"
   },
   "measured_against": "https://mohdsaifhussain.github.io (published origin)"
