@@ -77,22 +77,22 @@ jobs:
           BASE=https://mohdsaifhussain.github.io
           npx --yes @lhci/cli@0.15.1 collect \
             --url=$BASE/ --url=$BASE/projects/ --url=$BASE/experience/ \
-            --url=$BASE/certifications/ --url=$BASE/audit/ \
+            --url=$BASE/certifications/ --url=$BASE/poetry/ --url=$BASE/audit/ \
             --settings.formFactor=mobile --settings.screenEmulation.mobile=true \
             --numberOfRuns=3 || true
           npx --yes @lhci/cli@0.15.1 collect \
             --url=$BASE/ --url=$BASE/projects/ --url=$BASE/experience/ \
-            --url=$BASE/certifications/ --url=$BASE/audit/ \
+            --url=$BASE/certifications/ --url=$BASE/poetry/ --url=$BASE/audit/ \
             --settings.formFactor=desktop --settings.screenEmulation.disabled=true \
             --settings.preset=desktop --numberOfRuns=3 --additive || true
-          echo "lhr reports: $(ls .lighthouseci/lhr-*.json 2>/dev/null | wc -l)  (expect 30 = 5 pages x 2 profiles x 3 runs)"
+          echo "lhr reports: $(ls .lighthouseci/lhr-*.json 2>/dev/null | wc -l)  (expect 36 = 6 pages x 2 profiles x 3 runs)"
 
       - name: Validator against the live origin
         run: |
           BASE=https://mohdsaifhussain.github.io
           java -jar "$(npm root)/vnu-jar/build/dist/vnu.jar" --format json \
             --exit-zero-always $BASE/ $BASE/projects/ $BASE/experience/ \
-            $BASE/certifications/ $BASE/audit/ > vnu.json 2> vnu.stderr || true
+            $BASE/certifications/ $BASE/poetry/ $BASE/audit/ > vnu.json 2> vnu.stderr || true
           if [ ! -s vnu.json ] || ! python -c "import json;json.load(open('vnu.json'))" 2>/dev/null; then
             mv vnu.stderr vnu.json
           fi

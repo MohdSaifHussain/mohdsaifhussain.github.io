@@ -38,7 +38,7 @@ STATIC = ROOT / "static"
 ASSETS = ROOT / "assets"
 OUT = ROOT / "_site"
 
-DATA_FILES = ["profile", "projects", "experience", "certifications", "story", "poems"]
+DATA_FILES = ["profile", "projects", "experience", "certifications", "story", "poems", "roman"]
 
 BASE_URL = "https://mohdsaifhussain.github.io"
 
@@ -103,6 +103,9 @@ PAGES = [
      "Certifications", "/certifications/",
      "Certifications and completed courses. Entries appear only when completed "
      "and publicly verifiable."),
+    ("poetry.html.j2", "poetry/index.html", "poetry", "Poetry", "/poetry/",
+     "Selected poems by Mohd Saif Hussain in Urdu and English. Read each poem "
+     "stanza by stanza, with a summary and notes by the author."),
     ("audit.html.j2", "audit/index.html", "audit", "Audit", "/audit/",
      "This site's own report card: measured standards, charter checks, the "
      "complete list of shipped animations, and its declared limitations."),
@@ -115,6 +118,7 @@ NAV = [
     {"id": "projects",       "label": "02 PROJECTS",       "href": "/projects/"},
     {"id": "experience",     "label": "03 EXPERIENCE",     "href": "/experience/"},
     {"id": "certifications", "label": "04 CERTIFICATIONS", "href": "/certifications/"},
+    {"id": "poetry",         "label": "05 POETRY",         "href": "/poetry/"},
     {"id": "audit",          "label": "A / AUDIT",         "href": "/audit/"},
 ]
 
@@ -260,7 +264,40 @@ def load_data(data_dir: pathlib.Path | None = None) -> dict:
             data[name] = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as e:
             raise BuildRefused("DATA_MALFORMED", f"{shown}: {e}") from e
+    for work in data["poems"]:
+        guide = data["roman"].get(work["id"])
+        if guide:
+            apply_roman_reading(work, guide)
     return data
+
+
+def apply_roman_reading(work: dict, guide: dict) -> None:
+    """Assemble the reader and notes from the same phonetic text.
+
+    Keep the original source and English definitions intact. Each stage cites
+    the stanza numbers in the author's order, including non-adjacent excerpts.
+    """
+    readings = guide["stanzas"]
+    if ([len(s.splitlines()) for s in readings] !=
+            [len(s.splitlines()) for s in work["stanzas"]]):
+        raise BuildRefused("ROMAN_LINES", "Check the Roman Urdu line counts")
+    work["title"] = guide["title"]
+    for stage, key in zip(work["stages"], guide["stages"], strict=True):
+        numbers = key["stanzas"]
+        if not numbers or not all(1 <= n <= len(readings) for n in numbers):
+            raise BuildRefused("ROMAN_STANZA", "Invalid stage reference")
+        excerpt = "\n\n".join(readings[n - 1] for n in numbers)
+        stage["excerpt"] = '"' + excerpt + '"'
+        stage["heading"] = stage["heading"].split(" (", 1)[0] + " (" + key["label"] + ")"
+        words = []
+        for term, entry in zip(key["keywords"], stage["words"], strict=True):
+            _, sep, definition = entry.partition(" — ")
+            if not sep or term not in excerpt:
+                raise BuildRefused("ROMAN_WORD", "Check the stage glossary against the reading")
+            words.append(term + sep + definition)
+        stage["words"] = words
+        for old, new in guide["inline"].items():
+            stage["explanation"] = re.sub(r"\b" + re.escape(old) + r"\b", new, stage["explanation"])
 
 
 ASSET_REF = re.compile(r'(?:href|src)="(/[^"]*)"')
@@ -271,7 +308,7 @@ def gate_asset_refs(pages: dict[str, str], present: set[str]) -> list[tuple[str,
 
     Defect D-43: the site shipped with NO STYLESHEET and every test passed.
     `build_css()` was written but never called, so `/css/site.css` was
-    referenced by all five pages and present in none.
+    referenced by all pages and present in none.
 
     Defect D-44: the test written to catch that COULD NOT FAIL. It ran against
     the `site` fixture, which rebuilds — so deleting the file simply regenerated
@@ -622,6 +659,7 @@ def build() -> int:
     ctx_common = {
         "story": data["story"],
         "poems": data["poems"],
+        "roman": data["roman"],
         "illustrations": illustrations,
         "dial": Markup(portfolio_art.instrument()),
         "stars": Markup(portfolio_art.stars()),
@@ -651,6 +689,10 @@ def build() -> int:
         # name — visible as a dark title bar above a light page.
         # Ref, checked 2026-08-10: theme-color accepts a media attribute —
         # https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/theme-color
+        "book_color_dark": read_token(tokens_css, "--dark-book-paper"),
+        "book_color_light": read_token(tokens_css, "--light-book-paper"),
+        "poetry_pending": not any(row.get("url") == BASE_URL + "/poetry/"
+                                   for row in _lh.get("runs", [])),
         "theme_color_dark": read_token(tokens_css, "--dark-bg"),
         "theme_color_light": read_token(tokens_css, "--light-bg"),
         # Markup(), so the source quotes render literally as 'self' rather than

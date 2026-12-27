@@ -125,3 +125,16 @@ stable [GitHub Release](https://docs.github.com/en/repositories/releasing-projec
 from that existing tag. Include changes since v1.1.0, the measured record,
 open limitations and the comparison link. Check the public release, final
 tag, Pages deployment and local branch against the same revision.
+
+## 9. Six-page Poetry edition
+
+For the Poetry edition, apply the same protocol to all six pages. Check
+the Poetry index, each reader, both notes and the earlier Audit bookmarks.
+Check all five sculptures, including the completion of the Audit knot.
+The two themes, script-free reading, graphics fallback and reduced motion
+remain part of the checks.
+
+After approval and deployment, the live workflow must collect 36 reports
+(six pages, two profiles, three runs per cell). Verify every A1 result
+from that report. The negative control must detect six altered pages
+without unrelated failures. Preserve v2.0.0 and its candidate tags.

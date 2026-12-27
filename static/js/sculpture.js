@@ -714,8 +714,10 @@
       refresh();
       schedule();
     }
-    document.addEventListener("return-plate", returnPiece);
-    document.addEventListener("reset-art", () => begin(chapter));
+    if (key) key.addEventListener("click", () => {
+      returnPiece();
+      reset.focus({preventScroll: true});
+    });
     split.onclick = () => {
       expanded = !expanded;
       refresh();

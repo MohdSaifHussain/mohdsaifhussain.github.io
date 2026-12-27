@@ -1,0 +1,158 @@
+{# The two films share the miniature's pigments and figure drawing. #}
+{% macro blossom() -%}
+  <g fill="var(--pigment-gown)" stroke="var(--pigment-rim)" stroke-width="1.2">
+    {% for i in range(6) %}<path transform="rotate({{ 60*i }})" d="M0 0Q-13 -8 -6 -15Q-2 -19 0 -15Q5 -20 8 -12Q9 -7 0 0Z"/>{% endfor %}
+    <circle r="4.5" fill="var(--pigment-rim)" stroke="var(--pigment-brass)"/>
+  </g>
+{%- endmacro %}
+{% macro birds() -%}
+ <g class="swallows" fill="var(--pigment-dark)">
+  {% for i in range(4) %}
+  <g transform="translate({{ -i*53 }} {{ [0,-23,14,-7][i] }}) scale({{ [1,0.72,0.8,0.58][i] }})">
+    <path class="wings" d="M-21 -8Q-9 -9 0 0Q7 -10 23 -12Q12 -9 1 5Q-9 -5 -21 -8Z"/>
+  </g>
+  {% endfor %}
+ </g>
+{%- endmacro %}
+{% macro walkers(woman=false, poet=false) -%}
+ <g class="{{ 'traveller' if woman else 'poet-at-rest' if poet else 'stranger' }}">
+  <ellipse cy="1" rx="41" ry="5" opacity=".43" fill="var(--pigment-dark)"/>
+  <g class="walker" stroke="var(--pigment-dark)" stroke-width="2">
+   {% for i in range(2) %}
+   <g class="leg" {% if poet %}transform="rotate({{ 8 if i==0 else -8 }} 0 -86)"{% endif %} fill="{{ 'var(--pigment-ivory)' if not woman else 'var(--pigment-gown)' }}">
+    <path d="M-12 -89L-9 -43Q1 -37 10 -44L15 -90Z"/>
+    <g class="shin">
+     <path d="M-9 -48Q-13 -37 -5 -8H7Q16 -39 10 -49Z"/>
+     <path d="M-6 -11L-9 -2Q0 1 22 -2L24 -7Q13 -5 7 -12Z" fill="var(--pigment-dark)"/>
+    </g>
+   </g>
+   {% endfor %}
+   <g class="torso">
+    {% if not woman %}
+    <g class="profile">
+      <g transform="translate(6 -87) scale(.77)">{% include "_portrait.html.j2" %}
+      </g>
+    </g>
+    <path d="M-20 -173Q-35 -163 -29 -118L-38 -57Q-4 -44 34 -61L16 -113Q24 -150 9 -165L-4 -173Z" fill="var(--pigment-silk)"/>
+    <path d="M-36 -63Q-5 -51 31 -66M-33 -68Q-7 -57 30 -70M3 -168L16 -145L12 -114M-26 -104L-22 -70" fill="none" stroke="var(--pigment-rim)"/>
+    <path d="M-29 -112L17 -118L19 -105L-30 -101Z" fill="var(--pigment-gown)" stroke="var(--pigment-rim)" stroke-width="1.2"/>
+    <path class="scarf" d="M-9 -171L-16 -179Q-42 -167 -40 -119Q-41 -76 -66 -71Q-49 -62 -37 -79Q-26 -96 -30 -133Q-27 -160 -9 -171Z" fill="var(--pigment-gown)" stroke="var(--pigment-brass)"/>
+    <path d="M-13 -173Q7 -151 7 -116M-15 -170Q1 -146 2 -117" stroke="var(--pigment-rim)" fill="none"/>
+    {% else %}
+    <path d="M-10 -165Q-35 -150 -18 -108Q-51 -69 -58 -24Q-7 -5 43 -22Q35 -78 14 -110Q29 -147 10 -164Z" fill="var(--pigment-gown)"/>
+    <path d="M-54 -31Q-4 -13 42 -29M-53 -36Q-1 -18 41 -35M-22 -101Q-11 -96 21 -103M-18 -109Q1 -102 16 -109M-4 -95L-14 -34M12 -97L22 -34" fill="none" stroke="var(--pigment-rim)" stroke-width="2.4"/>
+    <g class="profile">
+      <path d="M-11 -164L-16 -194L4 -207Q18 -203 16 -191L23 -182L18 -181L15 -172L8 -171L8 -158Z" fill="var(--pigment-skin)"/>
+      <path d="M-13 -163Q-25 -189 -8 -202Q-1 -210 17 -199Q10 -193 1 -190L-3 -176Z" fill="var(--pigment-dark)"/>
+      <path d="M7 -187L13 -187M12 -176L16 -176" fill="none"/>
+      <path class="veil" d="M17 -199Q-1 -223 -20 -201C-31 -186 -30 -131 -85 -145Q-72 -115 -46 -114Q-10 -115 -8 -170Q-7 -199 17 -199Z" fill="var(--pigment-gown)" stroke="var(--pigment-rim)" stroke-width="2.4"/>
+      <path d="M11 -205Q-15 -207 -17 -177L-24 -146" fill="none" stroke="var(--pigment-rim)"/>
+      <circle cx="-2" cy="-174" r="3.7" fill="var(--pigment-rim)" stroke-width="1"/>
+    </g>
+    {% endif %}
+    <g class="gesture">
+      {% if poet %}
+      <g transform="translate(18 -136) rotate(11)">
+        <rect x="-19" y="-31" width="50" height="70" rx="2" fill="var(--pigment-gown)"/>
+        <path d="M-16 -27H28V34H-16ZM-12 -28V33" stroke="var(--pigment-rim)" fill="none" stroke-width="1.55"/>
+      </g>
+      {% elif not woman %}
+      <g class="rose">
+        <path d="M42 -126L57 -173" stroke="var(--pigment-silk)" stroke-width="3"/>
+        <path d="M49 -148Q43 -165 33 -164Q37 -150 49 -148M51 -152Q62 -167 73 -157Q57 -143 51 -152" fill="var(--pigment-leaf)" stroke-width=".8"/>
+        <g transform="translate(58 -175) scale(.9)">{{ blossom() }}</g>
+      </g>
+      {% endif %}
+      <path d="M28 -132L39 -139L52 -142Q58 -137 49 -133L52 -129Q48 -124 33 -121Z" fill="var(--pigment-skin)"/>
+      {% if poet %}
+      <g class="carried-quill" transform="translate(44 -134) rotate(-37) scale(.93) translate(-87.5 68)">
+        {% include "_quill.html.j2" %}
+      </g>
+      <path d="M36 -131Q39 -137 46 -137Q51 -137 49 -134L43 -131L40 -127" fill="var(--pigment-skin)" stroke-width="1.3"/>
+      {% endif %}
+      <path d="M-23 -148Q-19 -164 -8 -153L9 -127L29 -136L37 -119Q13 -102 -2 -103Q-22 -113 -23 -148" fill="{{ 'var(--pigment-gown)' if woman else 'var(--pigment-silk)' }}"/>
+      <path d="M-17 -139L-1 -110M24 -133L31 -115M19 -131L26 -111" fill="none" stroke="var(--pigment-rim)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+{%- endmacro %}
+{% macro gathering() -%}
+ <g class="gathering" stroke="var(--pigment-dark)" stroke-width="2">
+  {% for i in [2,1,0] %}
+   {% set robe = ['var(--pigment-cord)','var(--pigment-silk)','var(--pigment-brass)'][i] %}
+   <g transform="translate({{ i*64 }} {{ [0,-5,4][i] }}) scale({{ [1,1.09,0.98][i] }})">
+    <g class="critic">
+     <path d="M-13 -79L-18 -7L-32 -3L-30 0H-9L0 -52L11 0H26L21 -10L19 -79Z" fill="var(--pigment-dark)"/>
+     <path d="M-6 -163Q-32 -143 -25 -118L-33 -27Q4 -13 37 -28L23 -131Q19 -161 -6 -163Z" fill="{{ robe }}"/>
+     <path d="M-29 -37Q-2 -23 34 -37M-28 -43Q0 -32 32 -43M-25 -101L24 -96M-24 -108L23 -103M-16 -151L-11 -107" fill="none" stroke="var(--pigment-rim)"/>
+     <g class="critic-head">
+      <path d="M13 -148L13 -184L-13 -191L-22 -177L-28 -171H-22L-19 -162L-9 -160L-6 -150Z" fill="var(--pigment-skin)"/>
+      <path d="M-19 -181Q-29 -196 -8 -201Q21 -210 22 -186L15 -171L4 -169L1 -185Z" fill="{{ 'var(--pigment-ivory)' if i!=1 else 'var(--pigment-brass)' }}"/>
+      <path d="M18 -193L-21 -187M-15 -200L10 -178" fill="none" stroke="var(--pigment-brass)"/>
+      <path d="M-22 -166Q-7 -161 3 -177L12 -174L5 -156L-8 -146Z" fill="var(--pigment-dark)"/>
+      <path d="M-17 -176L-10 -174"/>
+      <path d="M-20 -166Q-13 -163 -10 -167" stroke="var(--pigment-ivory)" stroke-width="1.2" fill="none"/>
+     </g>
+     <g class="pointing">
+      <path d="M-44 -129L-62 -135L-83 -134L-63 -130L-61 -124L-42 -120Z" fill="var(--pigment-skin)"/>
+      <path d="M14 -140Q8 -154 -2 -141L-13 -123L-45 -133L-51 -115L-8 -100Q1 -101 13 -122" fill="{{ robe }}"/>
+      <path d="M-40 -129L-45 -114M-35 -127L-40 -112" stroke="var(--pigment-rim)"/>
+     </g>
+    </g>
+   </g>
+  {% endfor %}
+ </g>
+{%- endmacro %}
+{% macro drift() -%}
+ <g class="petals" stroke="var(--pigment-rim)" stroke-width=".8">
+ {% for n in range(14) %}
+  <path class="petal" d="M-7 0Q-2 -10 8 0Q1 6 -7 0Z" fill="{{ 'var(--pigment-gown)' if n%2 else 'var(--pigment-rim)' }}"/>
+ {% endfor %}
+ </g>
+{%- endmacro %}
+{% set urdu = work.id == "shour" %}
+<div class="summary-film" hidden role="group" aria-label="Illustrated summary" data-film="{{ work.id }}">
+  <div class="film-window" aria-hidden="true">
+    {% if urdu %}
+    <div class="scene terrace">
+      <svg viewBox="0 0 960 460" fill="none" stroke-linecap="round" stroke-linejoin="round">
+       {{ birds() }}
+       <g class="lantern" transform="translate(165 150)">
+        <path d="M0 -175V-35M0 8V33" stroke="var(--pigment-brass)" stroke-width="3"/>
+        <path d="M-15 -14L0 -38L15 -14L12 9L0 22L-12 9Z" fill="var(--pigment-brass)" stroke="var(--pigment-rim)" stroke-width="2"/>
+        <path d="M-9 -12H9L6 7H-6Z" fill="var(--pigment-rim)"/>
+       </g>
+       {{ gathering() }}
+       <g class="seated" transform="translate(337 417) scale(1.49)">{% include "_seated.html.j2" %}</g>
+       <g class="sprig" stroke="var(--pigment-leaf)" stroke-width="3.2">
+        <path d="M482 333Q562 317 568 240T662 146M543 297Q582 254 665 269M574 204Q557 170 520 164"/>
+        {% for x,y,r in [(524,318,12),(558,276,-24),(567,235,47),(580,197,-6),(603,167,62),(641,265,76),(606,267,-38),(550,176,-18)] %}
+        <g transform="translate({{x}} {{y}}) rotate({{r}})">
+         <path d="M0 0Q-33 -11 -26 -50Q5 -32 0 0ZM0 0Q6 -44 44 -26Q29 6 0 0Z" fill="var(--pigment-leaf)"/>
+         <path d="M-24 -46L0 0L37 -24" stroke="var(--pigment-rim)" stroke-width="1.25"/>
+        </g>
+        {% endfor %}
+        {% for x,y,k in [(584,235,1.15),(631,172,1.2),(523,163,1.58),(666,269,1.36),(664,143,1.9)] %}
+          <g transform="translate({{x}} {{y}}) scale({{k}})"><g class="bud">{{ blossom() }}</g></g>
+        {% endfor %}
+       </g>
+       {{ drift() }}
+      </svg>
+    </div>
+    {% include "_gatherings.html.j2" %}
+    {% else %}
+    <div class="scene kyoto">
+      <div class="scene canal"></div>
+      <canvas width="1920" height="920"></canvas>
+    </div>
+    {% endif %}
+  </div>
+  <div class="subtitle protected" translate="no" aria-live="polite" aria-atomic="true"></div>
+  <div class="film-controls">
+    <button type="button" class="film-play"><span>Pause</span></button>
+    <input class="film-position" type="range" min="0" max="{{ 35 if urdu else 48 }}" step="0.1" value="0" aria-label="Animation position in seconds">
+    <span class="film-time" aria-hidden="true"></span>
+    <button type="button" class="film-read">Read full summary {{ glyph('right') }}</button>
+  </div>
+</div>

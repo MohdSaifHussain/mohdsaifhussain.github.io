@@ -34,7 +34,7 @@ from tools.audit_evidence import release_problems  # noqa: E402
 
 SITE = ROOT / "_site"
 BASE = "https://mohdsaifhussain.github.io"
-PAGES = ["/", "/projects/", "/experience/", "/certifications/", "/audit/"]
+PAGES = ["/", "/projects/", "/experience/", "/certifications/", "/poetry/", "/audit/"]
 
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 EXEMPT_DOMAINS = ("users.noreply.github.com",)

@@ -39,7 +39,7 @@ sys.stderr.reconfigure(encoding="utf-8")
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 AXE = ROOT / "node_modules" / "axe-core" / "axe.min.js"
 
-PAGES = ["/", "/projects/", "/experience/", "/certifications/", "/audit/"]
+PAGES = ["/", "/projects/", "/experience/", "/certifications/", "/poetry/", "/audit/"]
 
 # P4.2. Both themes, every page. axe's colour-contrast rule evaluates what is
 # RENDERED, so a palette that only exists under a media query is a palette axe

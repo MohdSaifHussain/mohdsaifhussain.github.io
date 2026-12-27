@@ -27,20 +27,24 @@
 <link rel="icon" href="/assets/img/icon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<meta name="theme-color" content="{{ theme_color_dark }}" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="{{ theme_color_light }}" media="(prefers-color-scheme: light)">
-{# Tokens and the shared layout are cached together across all five pages. #}
-<link rel="stylesheet" href="/css/site.css?v=7">
+<meta name="theme-color" content="{{ book_color_dark if chapter == "poetry" else theme_color_dark }}" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="{{ book_color_light if chapter == "poetry" else theme_color_light }}" media="(prefers-color-scheme: light)">
+{# Tokens and the shared layout are cached together across all pages. #}
+<link rel="stylesheet" href="/css/site.css?v=9">
 {% if chapter in ("home","projects") %}
 <link rel="stylesheet" href="/css/maps.css?v=1">
-{% elif chapter == "audit" %}
-<link rel="stylesheet" href="/css/reader.css?v=1">
+{% elif chapter == "poetry" %}
+<link rel="stylesheet" href="/css/reader.css?v=4">
 {% endif %}
 {# Start the theme and first visible artwork alongside the sheet. #}
 <link rel="preload" href="/js/theme-init.js" as="script" fetchpriority="high">
+{% if chapter != 'poetry' %}
 <link rel="preload" href="/assets/img/{{ chapter }}.webp" as="image" fetchpriority="high">
+{% else %}
+<link rel="preload" href="/assets/fonts/NotoNastaliqUrdu-Regular.woff2" as="font" type="font/woff2" crossorigin>
+{% endif %}
 <link rel="preload" href="/assets/fonts/InstrumentSerif-Regular.woff2" as="font" type="font/woff2" crossorigin>
-{% if chapter in ("home", "certifications") %}
+{% if chapter in ("home", "certifications", "poetry") %}
 <link rel="preload" href="/assets/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
 {% endif %}
 <link rel="preload" href="/assets/fonts/IBMPlexMono-Medium.woff2" as="font" type="font/woff2" crossorigin>
@@ -78,17 +82,21 @@
       {% endfor %}
     </div>
     <div class="utilities">
+      {% if chapter == "poetry" %}
+      <button type="button" id="light" class="reading-mode" data-theme-toggle hidden title="Switch between Day and Midnight" aria-label="Day or Midnight reading mode" aria-pressed="false">
+        <span class="day">{{ glyph('sun') }}<span>Day</span></span>
+        <span class="midnight"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"><path d="M20.5 14.4A9.1 9.1 0 0 1 9.6 3.5a8.8 8.8 0 1 0 10.9 10.9Z"/></svg><span>Midnight</span></span>
+      </button>
+      {% else %}
       <button type="button" id="light" data-theme-toggle hidden title="Light mode" aria-label="Light mode" aria-pressed="false">{{ glyph('sun') }}</button>
+      {% endif %}
       <button type="button" id="contrast" data-contrast-toggle hidden title="High contrast" aria-label="High contrast" aria-pressed="false">{{ glyph('contrast') }}</button>
       <a href="{{ profile.links.github }}" rel="noopener noreferrer">GitHub {{ glyph('arrow') }}</a>
     </div>
-    {% if chapter == "audit" %}
-    <span class="reader-byline mono">{{ profile.name }}</span>
-    <a class="reader-close" href="#top">Back to Audit {{ glyph('close') }}</a>
-    {% endif %}
   </nav>
 </header>
 <main id="main" tabindex="-1">
+  {% if chapter != "poetry" %}
   <section class="hero frame" aria-label="Introduction">
     <div class="intro{{ ' inside' if current != 'index' }}" data-view="{{ chapter }}">
       {% if current != 'index' %}
@@ -100,6 +108,7 @@
     {% include '_story.html.j2' %}
     {% block facts %}{% endblock %}
   </section>
+  {% endif %}
   {% block content %}{% endblock %}
 </main>
 <footer class="frame">
@@ -109,7 +118,7 @@
   <a href="/audit/#privacy">Privacy &amp; permissions</a>
   <a class="colophon" href="/audit/#method">{{ colophon }}</a>
 </footer>
-<script src="/js/sculpture.js?v=4" defer></script>
-{% block scripts %}<script src="/js/interface.js?v=1" defer></script>{% endblock %}
+{% if chapter != "poetry" %}<script src="/js/sculpture.js?v=5" defer></script>{% endif %}
+{% block scripts %}<script src="/js/interface.js?v=5" defer></script>{% endblock %}
 </body>
 </html>

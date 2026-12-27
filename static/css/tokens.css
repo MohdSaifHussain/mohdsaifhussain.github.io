@@ -303,6 +303,9 @@
   /* A3.1 evidence reveal, and A3.5 view transition: zeroed at the token, so
      the pseudo-elements resolve instantly and navigation is a plain swap. */
   :root {
+    --title-settle: 0ms;
+    --stroke-time: 0ms;
+    --opening-time: 0ms;
     --motion-ui: 0ms;
     --motion-reveal: 0ms;
     --motion-vt:     0ms;
@@ -319,7 +322,7 @@
      insists on one of the two. */
   .xp-row,
   .receipt-rule, .studio.ready .dial>g, .studio.ready .stars,
-  h1 span, h1 em, .role, .actions, .lines p, dialog[open],
+  h1 span, h1 em, .role, .actions, .lines+.lines p, dialog[open],
   dialog[open]::backdrop, .proofmore[open] .morebody,
   .entry { animation: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
@@ -436,4 +439,115 @@
   --rule-mid:   var(--hc-rule-mid);
   --rule-faint: var(--hc-rule-faint);
   --w-mono:     500;
+}
+
+/* Printed colour pairs are tested alongside the portfolio palettes.
+   Only the Poetry document uses them. */
+:root {
+  --stanza-step: 4px;
+  --title-settle: 360ms;
+  --stroke-time: 2400ms;
+  --opening-time: 4800ms;
+  --opening-x: 0px;
+  --opening-y: 0px;
+  --opening-scale: 1;
+  --dark-book-paper: #101d31;
+  --dark-book-type: #f6edd8;
+  --dark-book-second: #c1cbd6;
+  --dark-book-wine: #f3c482;
+  --dark-book-edge: #425067;
+  --dark-book-rule: #8191a4;
+  --light-book-paper: #f9f4e9;
+  --light-book-type: #272120;
+  --light-book-second: #574940;
+  --light-book-wine: #822e38;
+  --light-book-edge: #d5cbb9;
+  --light-book-rule: #a99a85;
+}
+:root body[data-page="poetry"] {
+  --bg: var(--dark-book-paper);
+  --ink: var(--dark-book-type);
+  --body: var(--dark-book-second);
+  --accent: var(--dark-book-wine);
+  --hair: var(--dark-book-edge);
+  --line: var(--dark-book-rule);
+  --river-plate: url('/assets/img/river-midnight.webp');
+  --pavilion-plate: url('/assets/img/pavilion-midnight.webp');
+  --pigment-brass: #c09859;
+  --pigment-cord: #ac7a51;
+  --pigment-dark: #0b1927;
+  --pigment-gown: #a24c4c;
+  --pigment-ivory: #cbc7b3;
+  --pigment-leaf: #8cb1af;
+  --pigment-rim: #f8d496;
+  --pigment-silk: #39606b;
+  --pigment-skin: #bd7f57;
+  --celebration-scene: url('/assets/img/celebration-midnight.webp');
+  --friends-scene: url('/assets/img/friends-midnight.webp');
+  --school-scene: url('/assets/img/school-midnight.webp');
+  --terrace-scene: url('/assets/img/terrace-midnight.webp');
+  --kyoto-plate: url('/assets/img/kyoto-midnight.webp');
+  --dim: var(--dark-book-second);
+}
+@media(prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) body[data-page="poetry"] {
+  --bg: var(--light-book-paper);
+  --ink: var(--light-book-type);
+  --body: var(--light-book-second);
+  --accent: var(--light-book-wine);
+  --hair: var(--light-book-edge);
+  --line: var(--light-book-rule);
+  --river-plate: url('/assets/img/river-day.webp');
+  --pavilion-plate: url('/assets/img/pavilion-day.webp');
+  --pigment-brass: #936335;
+  --pigment-cord: #885033;
+  --pigment-dark: #302320;
+  --pigment-gown: #aa4432;
+  --pigment-ivory: #fbebca;
+  --pigment-leaf: #3f584e;
+  --pigment-rim: #efd597;
+  --pigment-silk: #325c5c;
+  --pigment-skin: #bf7b52;
+  --celebration-scene: url('/assets/img/celebration-day.webp');
+  --friends-scene: url('/assets/img/friends-day.webp');
+  --school-scene: url('/assets/img/school-day.webp');
+  --terrace-scene: url('/assets/img/terrace-day.webp');
+  --kyoto-plate: url('/assets/img/kyoto-day.webp');
+  --dim: var(--light-book-second);
+  }
+}
+:root[data-theme="light"] body[data-page="poetry"] {
+  --bg: var(--light-book-paper);
+  --ink: var(--light-book-type);
+  --body: var(--light-book-second);
+  --accent: var(--light-book-wine);
+  --hair: var(--light-book-edge);
+  --line: var(--light-book-rule);
+  --river-plate: url('/assets/img/river-day.webp');
+  --pavilion-plate: url('/assets/img/pavilion-day.webp');
+  --pigment-brass: #936335;
+  --pigment-cord: #885033;
+  --pigment-dark: #302320;
+  --pigment-gown: #aa4432;
+  --pigment-ivory: #fbebca;
+  --pigment-leaf: #3f584e;
+  --pigment-rim: #efd597;
+  --pigment-silk: #325c5c;
+  --pigment-skin: #bf7b52;
+  --celebration-scene: url('/assets/img/celebration-day.webp');
+  --friends-scene: url('/assets/img/friends-day.webp');
+  --school-scene: url('/assets/img/school-day.webp');
+  --terrace-scene: url('/assets/img/terrace-day.webp');
+  --kyoto-plate: url('/assets/img/kyoto-day.webp');
+  --dim: var(--light-book-second);
+}
+@media(prefers-contrast: more) {
+  :root:not([data-contrast="normal"]) body[data-page="poetry"] {
+    --line:var(--ink);
+    --hair:var(--ink);
+  }
+}
+:root[data-contrast="more"] body[data-page="poetry"] {
+  --line:var(--ink);
+  --hair:var(--ink);
 }

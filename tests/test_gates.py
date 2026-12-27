@@ -447,7 +447,7 @@ def test_exact_project_wording_in_both_viewers(site):
             assert field(card, "p", "mono-body") == entry["method"]
 
 
-def test_local_art_on_every_page_and_collection_only_on_audit(site):
+def test_five_sculptures_and_collection_only_on_poetry(site):
     from html import unescape
 
     poems = build.load_data()["poems"]
@@ -457,7 +457,19 @@ def test_local_art_on_every_page_and_collection_only_on_audit(site):
         doc = (site / path).read_text(encoding="utf-8")
         assert "Yet I Did" not in doc
         assert not re.search(r'id="(?:manuscript|appreciate|comment-open|share-open)"', doc)
-        if key == "audit":
+        assert 'data-nav="poetry"' in doc
+        if key == "poetry":
+            assert 'id="sculpture"' not in doc and 'sculpture.js' not in doc
+            assert 'class="riverside"' in doc
+            assert doc.count('class="miniature ') == len(poems)
+            assert 'class="miniature cherry-walk"' in doc
+            assert 'class="breeze-toggle"' in doc
+            assert 'class="miniature bridge"' not in doc
+            for scene in ("river", "pavilion", "kyoto", "terrace", "school", "friends", "celebration"):
+                for light in ("day", "midnight"):
+                    plate = f"assets/img/{scene}-{light}.webp"
+                    assert (site / plate).is_file()
+                    assert plate in (site / "css/site.css").read_text(encoding="utf-8")
             assert 'href="#poems"' in doc and 'id="library-title"' in doc
             assert doc.count('class="poetry reader-view"') == len(poems)
             for work in poems:
@@ -482,12 +494,48 @@ def test_local_art_on_every_page_and_collection_only_on_audit(site):
                             assert all(chunk in unescape(note) for chunk in chunks + stage.get("words", []))
                 assert work["rights"] in poem and work["byline"] in poem
         else:
-            assert "#poem" not in doc and 'class="reader-view' not in doc
+            assert 'class="poetry reader-view"' not in doc and 'id="library-title"' not in doc
+            if key == "audit":
+                for work in poems:
+                    for suffix in ("", "-summary", "-meaning"):
+                        fragment = work["id"] + suffix
+                        assert f'id="{fragment}" href="/poetry/#{fragment}"' in doc
             assert all(work["title"] not in doc for work in poems)
         assert build.COLOPHON in doc
-        assert f'data-art="{chapter}"' in doc and 'id="sculpture"' in doc
+        if key != "poetry":
+            assert f'data-art="{chapter}"' in doc and 'id="sculpture"' in doc
         assert doc.count('aria-current="page"') == 1
-        assert doc.count('aria-current="step"') == 1
+        assert doc.count('aria-current="step"') == int(key != "poetry")
+
+
+def test_roman_urdu_consistent_in_reader_and_four_stages(site):
+    """The text, quoted stanzas, keyword labels and explanations agree."""
+    from html import unescape
+
+    data = build.load_data()
+    guide = data["roman"]["shour"]
+    raw = json.loads((ROOT / "data/poems.json").read_text(encoding="utf-8"))[0]
+    work = data["poems"][0]
+    assert work["stanzas"] == raw["stanzas"]
+    assert work["summary"] == raw["summary"]
+    page = unescape((site / "poetry/index.html").read_text(encoding="utf-8"))
+    assert re.findall(r'<div class="roman-line"[^>]*>(.*?)</div>', page, re.S) == guide["stanzas"]
+    assert guide["title"] in page
+    for source, stage, refs in zip(raw["stages"], work["stages"], guide["stages"], strict=True):
+        text = "\n\n".join(guide["stanzas"][n - 1] for n in refs["stanzas"])
+        assert stage["excerpt"] == '"' + text + '"'
+        assert stage["note"] == source["note"]
+        assert [w.partition(" — ")[2] for w in stage["words"]] == [
+            w.partition(" — ")[2] for w in source["words"]
+        ]
+        for term in refs["keywords"]:
+            assert term in text and term + " — " in page
+        for old in guide["inline"]:
+            assert not re.search(r"\b" + re.escape(old) + r"\b", stage["explanation"])
+
+    guide["stages"][0]["keywords"][0] = "inconsistent spelling"
+    with pytest.raises(build.BuildRefused, match="ROMAN_WORD"):
+        build.apply_roman_reading(raw, guide)
 
 
 def test_nastaliq_supports_all_urdu_characters():
@@ -789,7 +837,7 @@ def test_exactly_one_reduced_motion_block_ships(site):
         linked = "\n".join((site / name[1:]).read_text(encoding="utf-8") for name in sheets)
         assert linked.count("prefers-reduced-motion") == 1, page
         assert (".flow-scene{" in linked) == ('class="diagram-wrap"' in html), page
-        assert ("NotoNastaliqUrdu-Regular.woff2" in linked) == ('id="poems"' in html), page
+        assert ("NotoNastaliqUrdu-Regular.woff2" in linked) == ('id="library-title"' in html), page
 
 
 def test_scrubbed_animation_never_publishes_a_millisecond_value():

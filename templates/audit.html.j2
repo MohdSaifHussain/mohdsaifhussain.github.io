@@ -2,11 +2,14 @@
 {% import '_macros.html.j2' as m %}
 {% block intro %}
       <div class="subline">Published site measurements</div>
-      <p class="when">{% if measured_as_of %}Last measured {{ measured_as_of }}.{% if gates_commit %} Build checks ran on <a class="mono-link" href="https://github.com/MohdSaifHussain/mohdsaifhussain.github.io/commit/{{ gates_commit }}" rel="noopener noreferrer">{{ gates_commit[:7] }}</a>.{% endif %} The animation list describes the current build.{% else %}The first published measurement is pending.{% endif %}</p>
-      <a class="read" href="#poems">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="18" height="18" aria-hidden="true"><path d="M3 4Q7 3 12 6Q17 3 21 4V19Q17 18 12 21Q7 18 3 19ZM12 6V21"/></svg>
-        Read Poems {{ glyph('right') }}
-      </a>
+      <p class="when">{% if measured_as_of %}Last measured {{ measured_as_of }}.{% if gates_commit %} Build checks ran on <a class="mono-link" href="https://github.com/MohdSaifHussain/mohdsaifhussain.github.io/commit/{{ gates_commit }}" rel="noopener noreferrer">{{ gates_commit[:7] }}</a>.{% endif %} {% if measured_as_of and poetry_pending %}This report does not yet cover the new Poetry page. {% endif %}The animation list describes the current build.{% else %}The first published measurement is pending.{% endif %}</p>
+      {# Legacy fragments still provide a usable link when scripts are disabled. #}
+      <div class="old-bookmarks">
+        {% for hash in ["poem", "poems"] %}<a id="{{ hash }}" href="/poetry/">Go to Poetry {{ glyph('right') }}</a>{% endfor %}
+        {% for work in poems %}{% for suffix in ["", "-meaning", "-summary"] %}
+        <a id="{{ work.id }}{{ suffix }}" href="/poetry/#{{ work.id }}{{ suffix }}">Go to Poetry {{ glyph('right') }}</a>
+        {% endfor %}{% endfor %}
+      </div>
 {% endblock %}
 {% block content %}
 <div data-view="{{ chapter }}" class="frame report">

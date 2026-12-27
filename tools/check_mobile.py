@@ -81,11 +81,21 @@ def check(page, base):
                         raise SystemExit(f"{label}: project overflow")
                     page.keyboard.press("Escape")
                     page.locator("dialog").wait_for(state="hidden")
-            if path != "/audit/":
-                if page.locator(".reader-view, .read, .advance, #engraving").count():
-                    raise SystemExit(f"{label}: poetry outside Audit")
+            nav = page.locator(".menu")
+            if nav.locator("a").count() != 6 or nav.evaluate("el => el.scrollWidth > el.clientWidth"):
+                raise SystemExit(f"{label}: missing or overflowing navigation")
+            if path != "/poetry/":
+                if page.locator(".reader-view, .read, .advance").count():
+                    raise SystemExit(f"{label}: poetry outside Poetry")
+                if path == "/audit/":
+                    artwork = page.locator(".studio")
+                    if artwork.locator("#engraving:visible").count():
+                        artwork.locator("#engraving").click()
+                        page.locator("body.returned").wait_for()
+                        page.reload()
+                    elif not artwork.locator(".poster:visible").count():
+                        raise SystemExit(f"{label}: no plate or static artwork")
                 continue
-            page.locator(".read").click()
             page.locator("body.browsing").wait_for()
             links = page.locator(".shelf-links a")
             if links.count() != 2:
@@ -113,13 +123,24 @@ def check(page, base):
                         raise SystemExit(f"{label}: incorrect stanza count")
                 if page.evaluate("document.documentElement.scrollWidth > innerWidth"):
                     raise SystemExit(f"{label}: poem overflow")
+                if reader.get_attribute("id") == "stranger-danger":
+                    artwork = reader.locator(".cherry-walk canvas")
+                    if not artwork.is_visible() or not artwork.evaluate(
+                        """c => c.getContext('2d').getImageData(0, 0, c.width, c.height)
+                            .data.some((x, i) => i % 4 === 3 && x > 0)"""
+                    ):
+                        raise SystemExit(f"{label}: missing Kyoto illustration")
+                    if reader.locator(".breeze-toggle").is_visible():
+                        raise SystemExit(f"{label}: petal motion enabled under reduced motion")
                 reader.locator(".restart").click()
                 reader.locator(".reader-bar a").click()
                 page.locator("body.browsing").wait_for()
+                if not link.evaluate("a => a === document.activeElement"):
+                    raise SystemExit(f"{label}: lost reader focus")
+            links.first.click()
+            page.locator(".poetry:visible").wait_for()
             page.keyboard.press("Escape")
-            page.locator("body:not(.reading)").wait_for()
-            if not page.locator(".read").evaluate("a => a === document.activeElement"):
-                raise SystemExit(f"{label}: lost reader focus")
+            page.locator("body.browsing").wait_for()
         print(f"{path} OK at 320, 375, 390, 900 and 1280px")
 
 

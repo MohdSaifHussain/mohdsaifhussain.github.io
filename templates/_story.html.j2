@@ -1,7 +1,4 @@
 {% set verse = story[chapter] %}
-{% if chapter == 'audit' %}
-    {% include '_library.html.j2' %}
-{% endif %}
     <div class="studio" role="group" aria-label="Interactive 3D sculpture">
       <div class="orbit">
         <svg class="stars" viewBox="0 0 820 660" fill="currentColor" aria-hidden="true">{{ stars }}</svg>
@@ -17,12 +14,12 @@
         {% endif %}
         <canvas id="sculpture" tabindex="0" role="img" aria-label="3D sculpture. Drag or use the arrow keys to rotate." width="720" height="720"></canvas>
         {% if chapter == "audit" %}
-        <button type="button" id="engraving" aria-label="Read poems" title="Read poems" hidden></button>
+        <button type="button" id="engraving" aria-label="Return the MSH plate" title="Return the MSH plate" hidden></button>
         {% endif %}
       </div>
       <div class="instrument">
         <div class="beats" role="group" aria-label="Chapters">
-          {% for item in nav %}
+          {% for item in nav if item.id != 'poetry' %}
           {% set label = item.label.rsplit(' ',1)[1]|title %}
           <a href="{{ item.href }}" data-beat="{{ item.href }}" {% if item.id == current %}aria-current="step"{% endif %} title="{{ label }}" aria-label="{{ label }}, chapter {{ loop.index }}"></a>
           {% endfor %}

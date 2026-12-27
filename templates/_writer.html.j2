@@ -1,0 +1,19 @@
+{# All joints share the coordinates of the original miniature. #}
+<div class="writer-slot">
+  <div class="opening-tools" hidden>
+    <div class="opening-choices" role="group" aria-label="Illustration lighting">
+      <button type="button" data-lighting="light" aria-pressed="false">{{ glyph('sun') }} Day</button>
+      <button type="button" data-lighting="dark" aria-pressed="false">
+        <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M20.5 14.4A9.1 9.1 0 0 1 9.6 3.5a8.8 8.8 0 1 0 10.9 10.9Z"/></svg> Midnight
+      </button>
+    </div>
+  </div>
+  <button class="skip-writing" type="button" hidden><span>Skip introduction {{ glyph('right') }}</span></button>
+  <div class="miniature pavilion" role="img" aria-label="A writer sits beside an open book overlooking the river.">
+    <svg aria-hidden="true" viewBox="0 0 720 670" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(264 547) scale(1.06)">
+      {% include "_seated.html.j2" %}
+    </g>
+    </svg>
+  </div>
+</div>

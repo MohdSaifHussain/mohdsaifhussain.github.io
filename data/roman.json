@@ -1,0 +1,77 @@
+{
+  "shour": {
+    "title": "Shu.uur",
+    "stanzas": [
+      "ha.nste vo mere shu.uur par,\nha.nste hai.n vo,\nmere jazba-e-jehd-o-amal par.",
+      "behosh, Gaafil vo.",
+      "mukammal-o-kaamil mai.n.",
+      "hazii.n mai.n,\nGazal-saraa.ii, shauq-o-zauq meraa.",
+      "haajii vo,\nha.nste merii hastii par.",
+      "qalb-e-zaar liye phirtaa mai.n anjuman, anjuman.\nshu.uur-o-suruur ye meraa.",
+      "hai, bas, ye aqiida meraa,\nKHudaa se na ko.ii shikva meraa.",
+      "ha.nste vo mere shu.uur par,\nmukammal-o-kaamil mai.n.",
+      "ye fan,\nhai shauq-o-zauq meraa."
+    ],
+    "stages": [
+      {
+        "label": "shikva / gila",
+        "stanzas": [
+          1,
+          2
+        ],
+        "keywords": [
+          "ha.nste",
+          "shu.uur",
+          "jazba-e-jehd-o-amal",
+          "behosh",
+          "Gaafil"
+        ]
+      },
+      {
+        "label": "dukh / dard",
+        "stanzas": [
+          4,
+          6
+        ],
+        "keywords": [
+          "hazii.n",
+          "Gazal-saraa.ii",
+          "shauq-o-zauq",
+          "qalb-e-zaar",
+          "anjuman, anjuman",
+          "suruur"
+        ]
+      },
+      {
+        "label": "baGaavat / KHud-daarii",
+        "stanzas": [
+          3,
+          5
+        ],
+        "keywords": [
+          "mukammal-o-kaamil",
+          "haajii",
+          "hastii"
+        ]
+      },
+      {
+        "label": "qubuuliyat / tasliim",
+        "stanzas": [
+          7,
+          8,
+          9
+        ],
+        "keywords": [
+          "aqiida",
+          "shikva",
+          "fan"
+        ]
+      }
+    ],
+    "inline": {
+      "shuoor": "shu.uur",
+      "suroor": "suruur",
+      "Haaji": "haajii"
+    }
+  }
+}

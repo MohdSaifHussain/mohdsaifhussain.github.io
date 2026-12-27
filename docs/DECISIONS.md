@@ -302,3 +302,23 @@ Starting with this change, credit Codex on commits it helps author using
 GitHub's [co-author trailer](https://docs.github.com/en/pull-requests/how-tos/commit-changes/creating-a-commit-with-multiple-authors)
 and the [Codex identity](https://github.com/codex). Keep earlier commits and
 release tags intact.
+
+## Poetry · 27 December 2026
+
+The owner selected the day and night journal design for a separate Poetry
+page. That direction supersedes the five-page layout
+in [STEP-14](decisions/STEP-14-V2-PORTFOLIO.md). The five sculptures stay
+in sequence. Their last plate now fits back into the knot on Audit itself.
+
+Poetry has its own URL, palette and a static riverside illustration.
+The two works and their notes continue to come from the original data.
+The reading direction sets the direction of the four-pixel stanza reveal.
+Reduced motion switches it off. Share actions send only the canonical
+Poetry link. Earlier Audit links lead to their matching views.
+
+The English reader uses the same characters and canal as its summary.
+Moving through the seven stanzas builds a breeze. Leaving the reader
+stops the animation. Returning from a note keeps the current stanza.
+Readers can pause the petals or request reduced motion for a still scene.
+The original poems and notes stay in their existing source file.
+Live measurements now cover all six pages. The v2.0.0 tag stays in place.

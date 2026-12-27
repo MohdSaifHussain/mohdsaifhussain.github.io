@@ -42,6 +42,10 @@ AAA_NORMAL, AAA_LARGE = 7.0, 4.5
 
 # (foreground token, background, px, bold, where it is used, handoff's claim)
 PAIRS = [
+    ("--book-type", "--book-paper", 16, False, "Poetry titles and stanzas", None),
+    ("--book-second", "--book-paper", 12, False, "Poetry byline, language and notes", None),
+    ("--book-wine", "--book-paper", 12, False, "Poetry links and accents", None),
+    ("--book-paper", "--book-wine", 14, False, "Poetry reading buttons", None),
     ("--ink",    "--bg", 62,   False, "display-xl — home identity line",      15.9),
     ("--ink",    "--bg", 34,   False, "display-lg — page h1",                 15.9),
     ("--ink",    "--bg", 17,   False, "wordmark-nav",                         15.9),

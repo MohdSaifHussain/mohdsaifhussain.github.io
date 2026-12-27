@@ -1,0 +1,184 @@
+{# The illustrations share a stage. Only the rooms dissolve, so the writer's
+   feet, book and face stay in the same place throughout the three scenes. #}
+{% macro guest(x, y, k, side, cloth, cut, setting) -%}
+  <g transform="translate({{x}} {{y}}) scale({{side*k}} {{k}})" color="var(--pigment-{{cloth}})">
+    <g class="guest">
+      <use href="#occasion-coat"/>
+      {% if setting == "school" %}
+        <path d="M-12 -122L11 -121L13 -104L5 -110L-2 -102Z" fill="var(--pigment-ivory)"/>
+        <path d="M6 -108L1 -102L7 -98L4 -71L13 -63L16 -71L12 -100L14 -103Z" fill="var(--pigment-gown)"/>
+      {% else %}
+        <path d="M-15 -121Q14 -107 9 -78M-11 -121Q17 -110 13 -82M2 -68V-8" stroke="var(--pigment-rim)" fill="none" stroke-width="2"/>
+      {% endif %}
+      <g class="guest-face">
+        <use href="#occasion-profile"/>
+        <use href="#occasion-{{cut}}"/>
+      </g>
+      <g class="guest-arm">
+        <use href="#occasion-sleeve"/>
+        {% if setting == "friends" %}
+          <use href="#occasion-cup" x="50" y="-79"/>
+        {% endif %}
+      </g>
+    </g>
+  </g>
+{%- endmacro %}
+{# Party guests have a standing pose, a turning pose and two independently planted feet. #}
+{% macro listener(x,y,dx,dy,k,cloth,cut,when,turn=false,cup=false) -%}
+ <g class="listener" transform="translate({{x}} {{y}}) scale({{k}})" color="var(--pigment-{{cloth}})"
+    data-step="{{dx}} {{dy}}" data-start="{{when}}" data-side="{{1 if x<460 else -1}}">
+   <ellipse class="foot-shadow" cy="1" rx="41" ry="4" stroke="none" opacity=".27" fill="var(--pigment-dark)"/>
+   {% for j in [-1,1] %}
+    <g class="foot">
+     <path d="M-11 -53L-8 -6H8L11 -53Z" fill="var(--pigment-ivory)"/>
+     <path d="M-9 -8H8Q12 -3 24 -4V0H-11Z" fill="var(--pigment-dark)"/>
+    </g>
+   {% endfor %}
+   <g class="stance">
+    <use href="#occasion-coat"/>
+    <path d="M-15 -121Q14 -107 9 -78M-11 -121Q17 -110 13 -82M2 -68V-8M-38 -19Q-6 -9 31 -20" fill="none" stroke="var(--pigment-rim)" stroke-width="1.7"/>
+    <g class="listener-profile">
+      <path d="M-12 -122L-13 -138Q-22 -165 2 -166Q21 -166 20 -148L26 -136L22 -135Q21 -119 8 -126L10 -116Q2 -112 -12 -122Z" fill="var(--pigment-skin)"/>
+      <path d="M9 -146L15 -146M13 -132H20" stroke-width="2"/>
+      <use href="#occasion-{{cut}}"/>
+    </g>
+    {% if turn %}
+    <g class="turning-face">
+      <path d="M-9 -115V-124Q-24 -132 -18 -155Q0 -173 18 -155Q24 -132 9 -124V-115Z" fill="var(--pigment-skin)"/>
+      <path d="M-13 -146H-7M7 -146H13M0 -144L-2 -138H1M-5 -132H5"/>
+      {% if cut=="turban" %}
+      <path d="M-21 -150L-24 -160Q-14 -177 1 -170Q24 -175 23 -151Z" fill="var(--pigment-ivory)"/>
+      <path d="M-20 -154L13 -167M-11 -166L16 -153" stroke="var(--pigment-brass)"/>
+      <path d="M-18 -141Q-14 -128 0 -128Q14 -128 18 -141Q14 -112 0 -114Q-14 -114 -18 -141Z" fill="var(--pigment-dark)"/>
+      {% else %}
+      <path d="M-18 -144Q-29 -160 -15 -166Q-10 -176 5 -170Q24 -173 20 -144L13 -157Q3 -151 -11 -155Z" fill="var(--pigment-dark)"/>
+      {% endif %}
+    </g>
+    {% endif %}
+    <g class="listener-arm">
+      <use href="#occasion-sleeve"/>
+      {% if cup %}<use href="#occasion-cup" x="50" y="-79"/>{% endif %}
+    </g>
+   </g>
+ </g>
+{%- endmacro %}
+<div class="scene memories">
+ <div class="scene school">
+  <svg viewBox="0 0 960 460" fill="none" stroke="var(--pigment-dark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+   <defs>
+    <g id="occasion-coat">
+      <path d="M-15 -122Q-36 -116 -31 -83L-41 -6Q-7 5 34 -7L25 -73Q28 -116 12 -119Z" fill="currentColor"/>
+      <path d="M-31 -77L23 -75M-39 -13Q-4 -2 33 -14M-22 -65L-25 -19" stroke="var(--pigment-rim)" stroke-width="1.4"/>
+    </g>
+    <g id="occasion-profile">
+      <path d="M-12 -122L-13 -138Q-22 -165 2 -166Q21 -166 20 -148L26 -136L22 -135Q21 -119 8 -126L10 -116Q2 -112 -12 -122Z" fill="var(--pigment-skin)"/>
+      <path d="M9 -146L15 -146M11 -134Q15 -129 20 -132" stroke-width="2"/>
+    </g>
+    <path id="occasion-crop" d="M-17 -135Q-32 -149 -18 -161Q-12 -177 4 -169Q20 -174 23 -158Q17 -152 0 -155L-4 -139L-10 -143L-11 -132Z" fill="var(--pigment-dark)"/>
+    <g id="occasion-braid">
+      <path d="M17 -156Q13 -171 -5 -169Q-29 -167 -21 -140L-26 -117L-35 -84Q-12 -86 -11 -128L-4 -144Q9 -150 17 -156Z" fill="var(--pigment-dark)"/>
+      <circle cx="-5" cy="-133" r="3" fill="var(--pigment-rim)"/>
+      <path d="M-14 -153Q-40 -176 -30 -126Q-20 -148 -14 -153" fill="var(--pigment-gown)"/>
+    </g>
+    <g id="occasion-scarf">
+      <path d="M21 -157Q5 -179 -16 -165Q-28 -158 -24 -139Q-22 -129 -47 -104Q-25 -108 -13 -122Q-7 -133 0 -150Z" fill="currentColor"/>
+      <path d="M14 -161Q-4 -157 -11 -137Q-14 -121 -37 -113" stroke="var(--pigment-rim)"/>
+      <circle cx="-1" cy="-132" r="3" fill="var(--pigment-rim)"/>
+    </g>
+    <g id="occasion-turban">
+      <path d="M-16 -135L-25 -153Q-22 -172 -3 -170Q19 -176 23 -156Q1 -155 -16 -135Z" fill="var(--pigment-ivory)"/>
+      <path d="M-23 -157L-11 -144M-21 -148L10 -167M-8 -169L9 -154" stroke="var(--pigment-brass)" stroke-width="1.7"/>
+      <path d="M-5 -143Q1 -125 21 -130Q17 -102 -3 -126Z" fill="var(--pigment-dark)"/>
+    </g>
+    <g id="occasion-sleeve">
+      <path d="M33 -78L47 -85L53 -82L62 -85Q68 -77 39 -68Z" fill="var(--pigment-skin)"/>
+      <path d="M-25 -96Q-32 -112 -13 -111Q-7 -111 -2 -92L12 -77L35 -85L42 -66Q13 -50 2 -55Q-21 -74 -25 -96Z" fill="currentColor"/>
+      <path d="M26 -80L32 -64M30 -81L37 -64M-20 -92L-5 -68" stroke="var(--pigment-rim)" stroke-width="1.7"/>
+    </g>
+    <g id="occasion-cup">
+      <path d="M-11 -16Q-28 -18 -12 -4" stroke="var(--pigment-rim)" stroke-width="3"/>
+      <path d="M-13 -17H13L8 0H-8Z" fill="var(--pigment-ivory)"/>
+      <ellipse cy="-17" rx="13" ry="3" fill="var(--pigment-cord)"/>
+    </g>
+    <g id="school-desk">
+      <path d="M8 13H271V104H8Z" fill="var(--pigment-cord)"/>
+      <path d="M15 -9H265L284 25H-4ZM-4 25H284V34H-4Z" fill="var(--pigment-brass)"/>
+      <path d="M16 42H262V95H16ZM21 47H257V90H21Z" stroke="var(--pigment-rim)" stroke-width="1.3"/>
+      {% for x in [72,207] %}
+        <g transform="translate({{x}} 3)">
+         <path d="M-46 -16Q-27 -21 0 -12Q22 -21 46 -16L57 14Q24 8 0 16Q-25 8 -57 14Z" fill="var(--pigment-ivory)"/>
+         <path d="M0 -12V15M-35 -7L-11 -5M-39 0L-22 1M10 -5L29 -7M13 3L39 0" stroke-width="1.3" stroke="var(--pigment-brass)"/>
+        </g>
+      {% endfor %}
+    </g>
+   </defs>
+   {% for x in [32,648] %}
+    <g transform="translate({{x}} 0)">
+      {{ guest(66,381,1.14,1,"silk","crop" if x==32 else "braid","school") }}
+      {{ guest(213,372,1.08,-1,"silk","braid" if x==32 else "crop","school") }}
+      <use href="#school-desk" y="311"/>
+    </g>
+   {% endfor %}
+  </svg>
+ </div>
+ <div class="scene friends">
+  <svg viewBox="0 0 960 460" fill="none" stroke="var(--pigment-dark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    {% for x in [177,783] %}
+      <g transform="translate({{x}} 0)">
+        <ellipse cy="391" rx="146" ry="10" fill="var(--pigment-dark)" opacity=".2"/>
+        {{ guest(0,333,1.02,1,"brass" if x==177 else "silk","turban" if x==177 else "crop","friends") }}
+        {{ guest(-103,390,1.24,1,"silk" if x==177 else "cord","crop" if x==177 else "turban","friends") }}
+        {{ guest(104,390,1.17,-1,"gown","scarf" if x==177 else "braid","friends") }}
+        <path d="M-98 320H98L108 390Q0 412 -109 390Z" fill="var(--pigment-silk)"/>
+        <path d="M-105 382Q0 402 105 382M-104 376Q0 396 104 376M-65 342L-72 372M65 342L72 372" stroke="var(--pigment-rim)"/>
+        <ellipse cy="320" rx="99" ry="22" fill="var(--pigment-ivory)"/>
+        <path d="M-5 311Q-20 282 -49 296Q-58 303 -67 286Q-55 321 -44 304M-26 298Q12 286 11 308" stroke="var(--pigment-brass)" stroke-width="5"/>
+        <path d="M-38 288Q-58 313 -39 323H-14Q2 305 -16 288L-23 284L-27 276L-31 284Z" fill="var(--pigment-brass)"/>
+        <path d="M-39 290H-16M-46 304Q-32 311 -9 304M-44 312H-10" stroke="var(--pigment-rim)"/>
+        <path d="M13 316H72L59 329H26Z" fill="var(--pigment-cord)"/>
+        {% for i in range(5) %}
+        <circle cx="{{ [34,50,25,41,59][i] }}" cy="{{ 301 if i<2 else 310 }}" r="8" fill="{{ 'var(--pigment-gown)' if i%2 else 'var(--pigment-rim)' }}"/>
+        {% endfor %}
+      </g>
+    {% endfor %}
+  </svg>
+ </div>
+ <div class="scene celebration">
+  <svg viewBox="0 0 960 460" fill="none" stroke="var(--pigment-dark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <g class="festive-lights" stroke="none" fill="var(--pigment-rim)">
+    {% for i in range(16) %}
+      <path transform="translate({{31+59*i}} {{[44,93,53,116,27,48,81][i%7]}})" d="M0 -10L2 -2L8 0L2 2L0 10L-2 2L-8 0L-2 -2Z"/>
+    {% endfor %}
+    </g>
+    {{ listener(878,362,-54,2,1.05,"cord","turban",19.8) }}
+    <g transform="translate(338 99) scale(.72)">
+    <path d="M627 321H910L927 402Q777 422 612 402Z" fill="var(--pigment-gown)"/>
+    <path d="M615 387Q764 406 923 387M616 394Q771 414 923 394M667 344L655 384M878 343L892 385" stroke="var(--pigment-rim)"/>
+    <ellipse cx="768" cy="324" rx="144" ry="19" fill="var(--pigment-ivory)"/>
+    <g transform="translate(766 324)">
+      <ellipse rx="82" ry="9" fill="var(--pigment-brass)"/>
+      <path d="M-67 -36H67V0Q0 10 -67 0ZM-45 -75H45V-36H-45Z" fill="var(--pigment-ivory)"/>
+      <path d="M-67 -34Q-50 -6 -34 -34Q-17 -6 0 -34Q17 -6 34 -34Q51 -6 67 -34M-45 -72L-30 -53L-15 -72L0 -53L15 -72L30 -53L45 -72" stroke="var(--pigment-gown)" stroke-width="3"/>
+      <path d="M-65 -6H65M-44 -42H44" stroke="var(--pigment-brass)" stroke-width="4"/>
+      {% for x in [-26,0,26] %}
+       <g transform="translate({{x}} -76)">
+        <path d="M0 0V-20" stroke="var(--pigment-gown)" stroke-width="6"/>
+        <path class="flame" d="M0 -20Q-11 -24 1 -40Q11 -21 0 -20Z" fill="var(--pigment-rim)" stroke="var(--pigment-brass)"/>
+       </g>
+      {% endfor %}
+    </g>
+    </g>
+    {{ listener(277,370,63,-4,1.12,"silk","turban",19.56,true) }}
+    {{ listener(628,376,-33,-6,1.16,"gown","crop",19.76,true) }}
+    {{ listener(186,388,42,15,1.21,"brass","crop",20.12,true) }}
+    {{ listener(778,412,-71,13,1.31,"silk","braid",20.36,false,true) }}
+    {{ listener(72,423,26,9,1.31,"gown","scarf",20.48,false,true) }}
+    {{ drift() }}
+  </svg>
+ </div>
+ <div class="scene witness">
+  <svg viewBox="0 0 960 460" fill="none" stroke-linecap="round" stroke-linejoin="round">
+   <g transform="translate(460 418) scale(1.49)">{{ walkers(poet=true) }}</g>
+  </svg>
+ </div>
+</div>
